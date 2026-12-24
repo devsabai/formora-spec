@@ -3,8 +3,8 @@
 - Status: **Not ready for normative release**
 - Reviewed: 2026-12-24
 - Candidates: Core 1.0.0, Document Extension 1.0.0, Sheet Extension 1.0.0
-- Latest CI: [Run #11 — success](https://github.com/devsabai/formora-spec/actions/runs/51593860412)
-- Verified commit: 1a9bc97661f3049970561dcdd2f615f3577277c2
+- Latest CI: [Run #13 — success](https://github.com/devsabai/formora-spec/actions/runs/51597883298)
+- Verified commit: 593f3330c249378da2c1bfdc8f455ae0d16b0c75
 
 ## Release gate assessment
 
@@ -12,12 +12,12 @@
 |---|---|---|
 | Accepted architecture | ADR-012 and ADR-023 reconciled | Pass |
 | Repository/discovery | README, FORMORA.md, index and index schema authored | Draft complete |
-| Core contract | Root, metadata, SemVer compatibility evaluator, transitive dependency resolver, preservation, and security contract described; 17 Core compatibility tests pass (30 total unit tests) | WP-1 complete; G1 passed. Independent interoperability review remains WP-7 |
-| Core validation | XSD and Schematron compile; compatibility and dependency semantic tests pass in CI Run #11 | Draft validation baseline passes |
-| Document contract | Complete content model, cardinality, referenceability, nested structures, and semantic rules; 14 Document semantic tests | WP-2 complete; G2 awaits Sheet contract |
-| Sheet contract | Data model, types, views and major behaviors described | **Blocker:** formula EBNF, precedence, coercion, function signatures and deterministic evaluation semantics incomplete |
+| Core contract | Root, metadata, SemVer compatibility evaluator, transitive dependency resolver, preservation, and security contract described; 17 Core compatibility tests pass | WP-1 complete; G1 passed. Independent interoperability review remains WP-7 |
+| Core validation | XSD and Schematron compile; Core, Document, and Sheet semantic tests pass in CI Run #13 | Draft validation baseline passes |
+| Document contract | Complete content model, cardinality, referenceability, nested structures, and semantic rules; 14 Document semantic tests | WP-2 complete; G2 passed jointly with WP-3 |
+| Sheet contract | Formula grammar, precedence, Decimal arithmetic, coercion, function signatures, date/time context, references, cycle rules, typed values, and formula vectors; 19 formula and 17 Sheet semantic tests | WP-3 complete; G2 passed. Style/rule/chart/pivot validation remains WP-4 |
 | Error registry/report | Initial registry and report schema authored; Schematron assertion IDs checked against registry | Draft; broader code/report behavior requires test review |
-| Conformance | Positive/negative fixtures, Core range vectors, dependency graph tests, and Document semantic suite pass in CI Run #11 | Initial suite passes; preservation Writer harness remains a blocker |
+| Conformance | Core range, Document semantic, Sheet formula, and Sheet semantic vectors pass in CI Run #13 | Initial suites pass; preservation Writer harness remains a blocker |
 | Preservation | Unknown namespace, comment, PI, CDATA and DTD fixtures authored | **Blocker:** no real preservation-capable Reader/Writer round-trip harness exists |
 | Security | Secure parser profile documented and CI parser configured | Draft; adversarial resource-limit, XInclude and external-access tests incomplete |
 | Independent interoperability | No independent third-party implementation has been tested | **Blocker** |
@@ -40,7 +40,25 @@
 - The specification defines the root envelope/order, addressable objects and references, nested content/cardinality, inline/block models, styles, lists, tables/grid spans, assets, Text Boxes, page/layout inheritance, headers/footers, footnotes/citations/generated content, extension points, and validation rules.
 - Added namespace-scoped semantic validation and regression coverage for foreign extension name collisions and malformed table column indexes.
 - 14 Document semantic tests and 31 total unit tests pass locally; CI Run #11 passed repository validation, including XSD/Schematron compilation and fixture checks.
-- G2 remains pending Sheet Extension completion and combined format-contract review.
+- G2 passed after WP-3 completed the Sheet format contract.
+
+## WP-3 completion record
+
+- Status: Complete — Sheet Formula Language and typed data semantic baseline implemented; G2 passed.
+- Commit: 593f3330c249378da2c1bfdc8f455ae0d16b0c75
+- CI: [Run #13 — success](https://github.com/devsabai/formora-spec/actions/runs/51597883298)
+- Published the Formula Language 1.0 grammar, precedence/associativity, strict typed operators, Decimal precision/range, Blank/error behavior, standard function catalogue, explicit fixed-offset date/time context, stable-ID references, named ranges, and cycle semantics.
+- Added a standard-library reference parser/evaluator and deterministic formula vectors. Parsing remains separate from evaluation; formulas are not executed on open or structural validation.
+- Added Sheet semantic validation for normalized names, typed values, required/unique fields, references, formula grammar/bindings/cycles, and default views.
+- 19 Formula tests and 17 Sheet semantic tests pass; 67 total unit tests pass locally. CI Run #13 passed the full repository validation job.
+- Remaining Sheet style/rule/chart/pivot binding validation is assigned to WP-4; actual preservation Writer behavior remains WP-5.
+
+## Gate assessment
+
+- G1 — Core Contract: **Passed** (WP-1).
+- G2 — Format Contracts: **Passed** (WP-2 and WP-3).
+- G3 — Validation & Diagnostics: Pending WP-4.
+- G4 — Conformance & Interoperability: Pending WP-5, WP-6, and WP-7.
 
 ## Decision
 
@@ -61,7 +79,7 @@ This is not a rejection of the approved roadmap. Phase 7's readiness assessment 
 ## Required work before release
 
 1. [x] Complete Document nested content models, cardinalities, references, and validation rules (WP-2; CI Run #11 passed).
-2. Complete the Sheet formula language: EBNF, precedence, typing/coercion, function signatures, date/time behavior, and deterministic test vectors.
+2. [x] Complete the Sheet formula language, typing/coercion, function signatures, date/time behavior, and deterministic test vectors (WP-3; CI Run #13 passed).
 3. [x] Implement and test Core version-range evaluation, compatibility checking, extension dependency resolution, and cycle detection (WP-1; CI Run #4 passed).
 4. Add a preservation-capable Reader/Writer round-trip harness for unknown elements/attributes/namespaces, comments, processing instructions, and CDATA character content.
 5. Complete adversarial security tests for DTD/entity expansion, XInclude, resource limits, and external access prohibition.
