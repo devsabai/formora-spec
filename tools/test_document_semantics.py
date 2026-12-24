@@ -28,6 +28,10 @@ class DocumentSemanticTests(unittest.TestCase):
         )
         self.assertNotIn("DOC-TABLE-010", self.codes(root))
 
+    def test_invalid_column_index_is_reported_without_raising(self):
+        root = document("<doc:table><doc:columns><doc:column index='x' width-mm='20'/></doc:columns><doc:row kind='body'><doc:cell/></doc:row></doc:table>")
+        self.assertIn("DOC-TABLE-008", self.codes(root))
+
     def test_row_span_reserves_grid_slot(self):
         root = document(
             '<doc:table><doc:columns><doc:column index="1" width-mm="20"/>'

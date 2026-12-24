@@ -65,6 +65,13 @@ def _num(value: str | None, default: float = 0.0) -> float:
         return default
 
 
+def _int(value: str | None, default: int = 0) -> int:
+    try:
+        return int(value) if value is not None else default
+    except (TypeError, ValueError):
+        return default
+
+
 def validate_document_semantics(root: Any) -> list[tuple[str, str]]:
     """Return stable (diagnostic code, message) pairs; empty means no semantic errors."""
     errors: list[tuple[str, str]] = []
@@ -341,13 +348,13 @@ def validate_document_semantics(root: Any) -> list[tuple[str, str]]:
         columns = _children(_children(table, "columns")[0], "column") if _children(table, "columns") else []
         explicit_count = len(columns)
         if columns:
-            indexes = [int(col.get("index", "0")) for col in columns]
+            indexes = [_int(col.get("index"), 0) for col in columns]
             if indexes != list(range(1, len(columns) + 1)):
-                add("DOC-TABLE-008", "Table column indexes MUST be consecutive from 1.")
+                add("DOC-TABLE-008", "Table column indexes MUST be valid, unique, and consecutive from 1.")
         props = _children(table, "table-properties")
         if props and props[0].get("layout") == "fixed" and not columns:
             add("DOC-TABLE-003", "Fixed-layout Table requires explicit columns.")
-        max_possible = explicit_count or sum(int(cell.get("column-span", "1")) for row in rows for cell in _children(row, "cell"))
+        max_possible = explicit_count or sum(max(1, _int(cell.get("column-span"), 1)) for row in rows for cell in _children(row, "cell"))
         grid: list[list[Any | None]] = [[None for _ in range(max_possible)] for _ in rows]
         for row_index, row in enumerate(rows):
             cursor = 0
@@ -429,7 +436,7 @@ def validate_document_semantics(root: Any) -> list[tuple[str, str]]:
             return
         layouts = _children(setup, "column-layout") if setup is not None else []
         if layouts:
-            count = int(layouts[0].get("count", "1"))
+            count = _int(layouts[0].get("count"), 1)
             spacing = _num(layouts[0].get("spacing-mm"))
             if (content_width - spacing * (count - 1)) / count <= 0:
                 add("DOC-PAGE-013", "Effective page width cannot accommodate the declared columns.")
