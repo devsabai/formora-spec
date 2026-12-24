@@ -248,5 +248,4 @@ def validate_coverage_matrix(
         for relative in area.get("artifacts", []) + area.get("testPaths", []):
             if not (repository_root / relative).is_file():
                 add(f"Coverage area {area_id!r} references missing artifact {relative!r}.")
-    return issues
-
+    return issues\n
