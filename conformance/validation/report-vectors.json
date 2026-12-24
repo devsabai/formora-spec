@@ -1,0 +1,10 @@
+{
+  "suiteVersion": "1.0.0",
+  "status": "draft",
+  "description": "Validation Report 1.0.0 conformance cases.",
+  "cases": [
+    {"id": "valid-read-report", "fixture": "validation/valid-report.xml", "expected": "valid"},
+    {"id": "invalid-read-report", "fixture": "validation/invalid-report.xml", "expected": "invalid"},
+    {"id": "indeterminate-write-report", "fixture": "validation/indeterminate-report.xml", "expected": "indeterminate"}
+  ]
+}

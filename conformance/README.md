@@ -16,5 +16,6 @@ Initial Draft fixtures for Core 1.0.0, Document Extension 1.0.0, and Sheet Exten
 - [Document](document/README.md): one root, section requirements, IDs, and page/document constructs.
 - [Sheet](sheet/README.md): table/record/value/view relationships.
 - [Preservation](preservation/README.md): unknown content, comments, processing instructions, CDATA, and safe refusal.
+- [Validation](validation/README.md): valid, invalid, and indeterminate Validation Report outcomes.
 
-Each fixture declares expected validity and the requirement/rule code it exercises. A conformance runner must record processor, version, schema set, Schematron set, and execution result.
+Each fixture declares expected validity and the diagnostic or conformance rule code it exercises. A conformance runner must record processor, version, schema set, Schematron set, and execution result.

@@ -1,20 +1,125 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:formora:core:1" xmlns:core="urn:formora:core:1" elementFormDefault="qualified" attributeFormDefault="unqualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:formora:core:1"
+           xmlns:core="urn:formora:core:1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:simpleType name="report-uuid-v4">
+    <xs:restriction base="xs:string">
+      <xs:length value="36"/>
+      <xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="report-version">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="1.0.0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="report-status">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="valid"/>
+      <xs:enumeration value="invalid"/>
+      <xs:enumeration value="indeterminate"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="validation-profile">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="read"/>
+      <xs:enumeration value="write"/>
+      <xs:enumeration value="calculation"/>
+      <xs:enumeration value="custom"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="stage-id">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="secure-parse"/>
+      <xs:enumeration value="core-envelope"/>
+      <xs:enumeration value="core-compatibility"/>
+      <xs:enumeration value="extension-dependencies"/>
+      <xs:enumeration value="xsd"/>
+      <xs:enumeration value="schematron"/>
+      <xs:enumeration value="semantic"/>
+      <xs:enumeration value="preservation"/>
+      <xs:enumeration value="formula-calculation"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="required-flag">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="true"/>
+      <xs:enumeration value="false"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="stage-status">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="passed"/>
+      <xs:enumeration value="failed"/>
+      <xs:enumeration value="skipped"/>
+      <xs:enumeration value="indeterminate"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="issue-severity">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="error"/>
+      <xs:enumeration value="warning"/>
+      <xs:enumeration value="info"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:element name="validation-report">
     <xs:complexType>
       <xs:sequence>
+        <xs:element name="processor" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:attribute name="name" type="xs:token" use="required"/>
+            <xs:attribute name="version" type="xs:token" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="stage" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="message" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="core:stage-id" use="required"/>
+            <xs:attribute name="status" type="core:stage-status" use="required"/>
+            <xs:attribute name="required" type="core:required-flag" use="required"/>
+            <xs:attribute name="duration-ms" type="xs:nonNegativeInteger" use="optional"/>
+            <xs:attribute name="started-at" type="xs:dateTime" use="optional"/>
+            <xs:attribute name="completed-at" type="xs:dateTime" use="optional"/>
+          </xs:complexType>
+        </xs:element>
         <xs:element name="issue" minOccurs="0" maxOccurs="unbounded">
           <xs:complexType>
-            <xs:sequence><xs:element name="message" type="xs:string"/></xs:sequence>
+            <xs:sequence>
+              <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
             <xs:attribute name="code" type="xs:token" use="required"/>
-            <xs:attribute name="severity" use="required"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="error"/><xs:enumeration value="warning"/><xs:enumeration value="info"/></xs:restriction></xs:simpleType></xs:attribute>
+            <xs:attribute name="severity" type="core:issue-severity" use="required"/>
+            <xs:attribute name="stage" type="core:stage-id" use="required"/>
             <xs:attribute name="location" type="xs:string" use="optional"/>
-            <xs:attribute name="target-ref" type="xs:string" use="optional"/>
+            <xs:attribute name="target-ref" type="core:report-uuid-v4" use="optional"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="summary">
+          <xs:complexType>
+            <xs:attribute name="error-count" type="xs:nonNegativeInteger" use="required"/>
+            <xs:attribute name="warning-count" type="xs:nonNegativeInteger" use="required"/>
+            <xs:attribute name="info-count" type="xs:nonNegativeInteger" use="required"/>
           </xs:complexType>
         </xs:element>
       </xs:sequence>
-      <xs:attribute name="schema-version" type="xs:string" use="required"/>
-      <xs:attribute name="status" use="required"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="valid"/><xs:enumeration value="invalid"/><xs:enumeration value="indeterminate"/></xs:restriction></xs:simpleType></xs:attribute>
+      <xs:attribute name="schema-version" type="core:report-version" use="required"/>
+      <xs:attribute name="status" type="core:report-status" use="required"/>
+      <xs:attribute name="profile" type="core:validation-profile" use="required"/>
+      <xs:attribute name="document-ref" type="core:report-uuid-v4" use="optional"/>
+      <xs:attribute name="generated-at" type="xs:dateTime" use="required"/>
     </xs:complexType>
   </xs:element>
 </xs:schema>

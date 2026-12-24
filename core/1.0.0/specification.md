@@ -23,17 +23,17 @@ An implementation MUST declare its Core/extension versions and conformance level
 
 ## 2. XML document profile
 
-**CORE-XML-001** Every Formora file MUST be an XML 1.0 document.
+**REQ-CORE-XML-001** Every Formora file MUST be an XML 1.0 document.
 
-**CORE-XML-002** Every Formora file MUST be encoded as UTF-8. A UTF-8 BOM MAY be accepted by a reader, but writers MUST emit UTF-8 without a BOM.
+**REQ-CORE-XML-002** Every Formora file MUST be encoded as UTF-8. A UTF-8 BOM MAY be accepted by a reader, but writers MUST emit UTF-8 without a BOM.
 
-**CORE-XML-003** Every Formora file MUST begin with the XML declaration `<?xml version="1.0" encoding="UTF-8"?>`. No whitespace, comment, or processing instruction may precede it.
+**REQ-CORE-XML-003** Every Formora file MUST begin with the XML declaration `<?xml version="1.0" encoding="UTF-8"?>`. No whitespace, comment, or processing instruction may precede it.
 
-**CORE-XML-004** A file MUST contain exactly one document element. Its expanded name MUST match a registered Formora root.
+**REQ-CORE-XML-004** A file MUST contain exactly one document element. Its expanded name MUST match a registered Formora root.
 
-**CORE-XML-005** Namespace prefixes are aliases. Implementations MUST identify vocabulary by namespace URI and local name, never by prefix spelling.
+**REQ-CORE-XML-005** Namespace prefixes are aliases. Implementations MUST identify vocabulary by namespace URI and local name, never by prefix spelling.
 
-**CORE-XML-006** A writer MUST NOT change the namespace URI or local name of unknown content.
+**REQ-CORE-XML-006** A writer MUST NOT change the namespace URI or local name of unknown content.
 
 The Core namespace is `urn:formora:core:1`. Document and Sheet namespaces are `urn:formora:document:1` and `urn:formora:sheet:1`.
 
@@ -61,15 +61,15 @@ The following is the canonical envelope shape (extension payload omitted):
 </document>
 ```
 
-**CORE-ROOT-001** Root `id` MUST be a UUID version 4.
+**REQ-CORE-ROOT-001** Root `id` MUST be a UUID version 4.
 
-**CORE-ROOT-002** Root `format-version` MUST be a valid three-component Semantic Version, with optional prerelease/build metadata per SemVer 2.0.0.
+**REQ-CORE-ROOT-002** Root `format-version` MUST be a valid three-component Semantic Version, with optional prerelease/build metadata per SemVer 2.0.0.
 
-**CORE-ROOT-003** Root `core-version-range` MUST use the Core Version Range grammar defined below.
+**REQ-CORE-ROOT-003** Root `core-version-range` MUST use the Core Version Range grammar defined below.
 
-**CORE-ROOT-004** The extension-owned root MUST NOT be replaced by a Core wrapper root.
+**REQ-CORE-ROOT-004** The extension-owned root MUST NOT be replaced by a Core wrapper root.
 
-**CORE-ROOT-005** A file MUST preserve its root ID when editing the same logical file.
+**REQ-CORE-ROOT-005** A file MUST preserve its root ID when editing the same logical file.
 
 ## 4. Semantic Version and compatibility range
 
@@ -107,15 +107,15 @@ Examples:
 
 A consumer MUST parse the complete range and compare versions using SemVer precedence, not lexical string ordering. Build metadata MUST be ignored for precedence.
 
-**CORE-VERSION-001** A consumer MUST use this grammar, not a package-manager-specific range dialect.
+**REQ-CORE-VERSION-001** A consumer MUST use this grammar, not a package-manager-specific range dialect.
 
-**CORE-VERSION-002** Before editing, a consumer MUST verify that the selected runtime Core version satisfies the root `core-version-range`.
+**REQ-CORE-VERSION-002** Before editing, a consumer MUST verify that the selected runtime Core version satisfies the root `core-version-range`.
 
-**CORE-VERSION-003** An invalid or unsatisfied Core range MUST prevent modification of the file.
+**REQ-CORE-VERSION-003** An invalid or unsatisfied Core range MUST prevent modification of the file.
 
-**CORE-VERSION-004** A syntactically valid but unsatisfiable range MUST be rejected.
+**REQ-CORE-VERSION-004** A syntactically valid but unsatisfiable range MUST be rejected.
 
-**CORE-VERSION-005** SemVer comparison MUST implement numeric and non-numeric prerelease precedence and ignore build metadata.
+**REQ-CORE-VERSION-005** SemVer comparison MUST implement numeric and non-numeric prerelease precedence and ignore build metadata.
 
 ## 5. Core metadata vocabulary
 
@@ -132,13 +132,13 @@ The optional `core:metadata` element contains portable descriptive/provenance me
 | `title` | 0..1 | Human-readable title |
 | `description` | 0..1 | Human-readable description |
 
-**CORE-META-001** Metadata is optional unless an owning extension makes a field mandatory.
+**REQ-CORE-META-001** Metadata is optional unless an owning extension makes a field mandatory.
 
-**CORE-META-002** Metadata values are descriptive. They MUST NOT be treated as proof of identity, authentication, authorization, ownership, or provenance integrity.
+**REQ-CORE-META-002** Metadata values are descriptive. They MUST NOT be treated as proof of identity, authentication, authorization, ownership, or provenance integrity.
 
-**CORE-META-003** Date-time metadata MUST include an explicit timezone offset or Z. Local timezone inference is prohibited.
+**REQ-CORE-META-003** Date-time metadata MUST include an explicit timezone offset or Z. Local timezone inference is prohibited.
 
-**CORE-META-004** A writer updating `modified-at` SHOULD use the actual modification instant and SHOULD update `last-modified-by` only when a meaningful actor identity is available.
+**REQ-CORE-META-004** A writer updating `modified-at` SHOULD use the actual modification instant and SHOULD update `last-modified-by` only when a meaningful actor identity is available.
 
 Unknown Core metadata children and attributes MUST be preserved under the unknown-content contract.
 
@@ -153,15 +153,15 @@ Each entry has:
 
 The extension owning the root is implicit and MUST NOT be redundantly declared as an additional extension. An entry MUST be unique by namespace URI within one manifest.
 
-**CORE-EXT-001** Every non-owning extension vocabulary used by a file MUST be declared in `core:extensions`.
+**REQ-CORE-EXT-001** Every non-owning extension vocabulary used by a file MUST be declared in `core:extensions`.
 
-**CORE-EXT-002** A required unsupported extension or a required extension outside its declared range MUST prevent editing of the file.
+**REQ-CORE-EXT-002** A required unsupported extension or a required extension outside its declared range MUST prevent editing of the file.
 
-**CORE-EXT-003** An optional unsupported extension MAY coexist with edits to supported content only if the writer can guarantee semantic preservation of all unsupported content.
+**REQ-CORE-EXT-003** An optional unsupported extension MAY coexist with edits to supported content only if the writer can guarantee semantic preservation of all unsupported content.
 
-**CORE-EXT-004** The `required` flag controls whether the file can be meaningfully edited without the extension; it never authorizes deletion of that extension's data.
+**REQ-CORE-EXT-004** The `required` flag controls whether the file can be meaningfully edited without the extension; it never authorizes deletion of that extension's data.
 
-**CORE-EXT-005** Duplicate namespace declarations or invalid ranges are validation errors.
+**REQ-CORE-EXT-005** Duplicate namespace declarations or invalid ranges are validation errors.
 
 ## 7. Extension dependency declarations
 
@@ -204,29 +204,29 @@ An unresolved optional dependency MUST be reported as a warning or stronger when
 5. Reject self-dependencies, duplicates, unresolved required dependencies, ambiguous selections, and cycles.
 6. Process the acyclic graph in deterministic topological order, with dependencies available before dependents.
 
-**CORE-DEP-001** Every extension release MUST publish its dependency manifest.
+**REQ-CORE-DEP-001** Every extension release MUST publish its dependency manifest.
 
-**CORE-DEP-002** An extension MUST NOT depend on itself.
+**REQ-CORE-DEP-002** An extension MUST NOT depend on itself.
 
-**CORE-DEP-003** The dependency graph MUST be acyclic.
+**REQ-CORE-DEP-003** The dependency graph MUST be acyclic.
 
-**CORE-DEP-004** An unsatisfied required dependency prevents conforming editing of dependent content.
+**REQ-CORE-DEP-004** An unsatisfied required dependency prevents conforming editing of dependent content.
 
-**CORE-DEP-005** A dependency manifest identity MUST match the extension ID, version, and namespace in the registry.
+**REQ-CORE-DEP-005** A dependency manifest identity MUST match the extension ID, version, and namespace in the registry.
 
-**CORE-DEP-006** Dependency namespaces MUST be unique within a manifest and resolve to an eligible artifact.
+**REQ-CORE-DEP-006** Dependency namespaces MUST be unique within a manifest and resolve to an eligible artifact.
 
-**CORE-DEP-007** Dependency ranges MUST be valid, satisfiable, and evaluated using Core Version Range rules.
+**REQ-CORE-DEP-007** Dependency ranges MUST be valid, satisfiable, and evaluated using Core Version Range rules.
 
-**CORE-DEP-008** A Draft dependency MUST be explicitly selected for the current operation.
+**REQ-CORE-DEP-008** A Draft dependency MUST be explicitly selected for the current operation.
 
-**CORE-DEP-009** The highest matching SemVer-precedence version MUST be selected; equal-precedence ambiguity MUST be rejected.
+**REQ-CORE-DEP-009** The highest matching SemVer-precedence version MUST be selected; equal-precedence ambiguity MUST be rejected.
 
-**CORE-DEP-010** Resolution MUST be transitive and MUST reject cycles before dependent semantics are used.
+**REQ-CORE-DEP-010** Resolution MUST be transitive and MUST reject cycles before dependent semantics are used.
 
-**CORE-DEP-011** An unavailable optional dependency MAY be bypassed only for supported content when semantic preservation is guaranteed.
+**REQ-CORE-DEP-011** An unavailable optional dependency MAY be bypassed only for supported content when semantic preservation is guaranteed.
 
-**CORE-DEP-012** If the machine-readable registry duplicates dependency information, that summary MUST exactly match the authoritative dependency manifest.
+**REQ-CORE-DEP-012** If the machine-readable registry duplicates dependency information, that summary MUST exactly match the authoritative dependency manifest.
 
 ## 8. Core data types
 
@@ -244,43 +244,43 @@ The owning extension declares the permitted type and constraints for each field/
 | Reference | Explicit typed reference to a stable identifier |
 | Null | Explicitly declared null state; never inferred from absence or empty string |
 
-**CORE-TYPE-001** A reader MUST distinguish absent, explicit null, empty string, and invalid/error values where the extension defines those states.
+**REQ-CORE-TYPE-001** A reader MUST distinguish absent, explicit null, empty string, and invalid/error values where the extension defines those states.
 
-**CORE-TYPE-002** Decimal values MUST preserve base-10 value semantics. Implementations MUST NOT silently round through binary floating-point.
+**REQ-CORE-TYPE-002** Decimal values MUST preserve base-10 value semantics. Implementations MUST NOT silently round through binary floating-point.
 
-**CORE-TYPE-003** Date-time values MUST NOT be interpreted using the reader's local timezone implicitly.
+**REQ-CORE-TYPE-003** Date-time values MUST NOT be interpreted using the reader's local timezone implicitly.
 
-**CORE-TYPE-004** Nullability MUST be declared by the owning element/attribute. Null MUST NOT be inferred from an empty string or omitted node.
+**REQ-CORE-TYPE-004** Nullability MUST be declared by the owning element/attribute. Null MUST NOT be inferred from an empty string or omitted node.
 
-**CORE-TYPE-005** UUID v4 MUST be used by default when a new addressable logical object ID is generated.
+**REQ-CORE-TYPE-005** UUID v4 MUST be used by default when a new addressable logical object ID is generated.
 
 ## 9. Identity and references
 
 Addressable logical objects have stable IDs. The owning extension declares which constructs are addressable and the scope of uniqueness. At minimum, IDs MUST be unique within one file.
 
-**CORE-ID-001** Editing or moving an existing logical object MUST preserve its ID.
+**REQ-CORE-ID-001** Editing or moving an existing logical object MUST preserve its ID.
 
-**CORE-ID-002** Duplicating an object as a new logical object MUST create a new ID for it and for copied addressable descendants.
+**REQ-CORE-ID-002** Duplicating an object as a new logical object MUST create a new ID for it and for copied addressable descendants.
 
-**CORE-ID-003** IDs MUST NOT be derived from labels, display names, row/column positions, page numbers, or ordering.
+**REQ-CORE-ID-003** IDs MUST NOT be derived from labels, display names, row/column positions, page numbers, or ordering.
 
-**CORE-REF-001** Internal references MUST use the reference syntax defined by the owning extension and resolve to exactly one target of the declared target type.
+**REQ-CORE-REF-001** Internal references MUST use the reference syntax defined by the owning extension and resolve to exactly one target of the declared target type.
 
-**CORE-REF-002** A dangling or ambiguous required internal reference is a validation error.
+**REQ-CORE-REF-002** A dangling or ambiguous required internal reference is a validation error.
 
-**CORE-REF-003** Cross-file references MUST use an explicitly specified external-reference form. Arbitrary paths and implicit filesystem resolution are prohibited.
+**REQ-CORE-REF-003** Cross-file references MUST use an explicitly specified external-reference form. Arbitrary paths and implicit filesystem resolution are prohibited.
 
-**CORE-REF-004** Deleting a referenced target MUST NOT silently retarget its references.
+**REQ-CORE-REF-004** Deleting a referenced target MUST NOT silently retarget its references.
 
 ## 10. Extension placement and namespace rules
 
-**CORE-PLACE-001** Extension vocabulary MAY appear only at extension points defined by Core or the owning extension.
+**REQ-CORE-PLACE-001** Extension vocabulary MAY appear only at extension points defined by Core or the owning extension.
 
-**CORE-PLACE-002** Each extension MUST document contributed elements, permitted parents, content models, ordering, and cardinality.
+**REQ-CORE-PLACE-002** Each extension MUST document contributed elements, permitted parents, content models, ordering, and cardinality.
 
-**CORE-PLACE-003** An extension MUST NOT redefine Core or another extension's semantics.
+**REQ-CORE-PLACE-003** An extension MUST NOT redefine Core or another extension's semantics.
 
-**CORE-PLACE-004** A writer MUST NOT move unknown content to an arbitrary location to satisfy validation.
+**REQ-CORE-PLACE-004** A writer MUST NOT move unknown content to an arbitrary location to satisfy validation.
 
 Namespace prefix spelling is not semantically significant. Namespace URI and local name are significant. Namespace bindings required by unknown QName-valued content must be retained.
 
@@ -299,15 +299,15 @@ A Preservation Reader/Writer MUST preserve:
 
 Prefix spelling and insignificant formatting whitespace MAY change only when meaning is unchanged. Attribute ordering and quote style are not semantic requirements. A writer MUST NOT remove or rewrite unknown content merely because it does not understand it.
 
-**CORE-PRES-001** Unknown XML information MUST be preserved semantically through a conforming preservation workflow.
+**REQ-CORE-PRES-001** Unknown XML information MUST be preserved semantically through a conforming preservation workflow.
 
-**CORE-PRES-002** Comments and processing instructions MUST be retained.
+**REQ-CORE-PRES-002** Comments and processing instructions MUST be retained.
 
-**CORE-PRES-003** CDATA character content MUST be retained exactly as character data.
+**REQ-CORE-PRES-003** CDATA character content MUST be retained exactly as character data.
 
-**CORE-PRES-004** If preservation cannot be guaranteed, the implementation MUST NOT save a destructive whole-document rewrite. It MUST provide read-only analysis or another non-destructive path.
+**REQ-CORE-PRES-004** If preservation cannot be guaranteed, the implementation MUST NOT save a destructive whole-document rewrite. It MUST provide read-only analysis or another non-destructive path.
 
-**CORE-PRES-005** A preservation implementation MUST retain the namespace context required to interpret unknown QName-valued content.
+**REQ-CORE-PRES-005** A preservation implementation MUST retain the namespace context required to interpret unknown QName-valued content.
 
 ## 12. Canonicalization
 
@@ -315,60 +315,69 @@ W3C Canonical XML 1.1 is the canonicalization algorithm. Formora does not define
 
 Canonicalization is used for deterministic comparison, hashing, and integrity-related operations; it does not require source files to be rewritten into canonical form.
 
-**CORE-C14N-001** Implementations MUST identify the canonicalization algorithm and options used for a digest/comparison.
+**REQ-CORE-C14N-001** Implementations MUST identify the canonicalization algorithm and options used for a digest/comparison.
 
-**CORE-C14N-002** If comments are in scope, implementations MUST use Canonical XML 1.1 with comments. A no-comments digest MUST NOT be represented as covering comments.
+**REQ-CORE-C14N-002** If comments are in scope, implementations MUST use Canonical XML 1.1 with comments. A no-comments digest MUST NOT be represented as covering comments.
 
 Canonicalization does not replace the preservation contract and does not guarantee semantic interpretation of extension content.
 
 ## 13. Validation architecture and diagnostics
 
 Validation has three severities:
-- `error`: mandatory rule violated or safe editing cannot proceed.
-- `warning`: concern that does not automatically block processing; rule-specific behavior applies.
-- `info`: informational result.
+- error: a mandatory rule is violated or the requested operation cannot safely proceed. The affected operation MUST NOT claim conformance or commit the affected invalid change. A safe read-only display MAY remain possible.
+- warning: a concern that does not automatically block reading or saving; it MUST be surfaced to the caller. A specific normative rule MAY require explicit confirmation.
+- info: an informational result that MUST NOT block an operation.
 
-XSD validates structure, namespace, cardinality, lexical datatypes, and structural constraints. Schematron validates semantic and cross-element rules. Prose defines processing obligations that cannot be fully machine-checked.
+XSD validates structure, namespace, cardinality, lexical datatypes, and structural constraints. Schematron validates semantic and cross-element rules. Format-specific semantic validators validate references, graph constraints, typed values, and other rules that cannot be expressed adequately in XSD/Schematron. Prose defines processing obligations that cannot be fully machine-checked.
 
-**CORE-VAL-001** A conforming validator MUST report stable rule codes and severity.
+**REQ-CORE-VAL-001** A conforming validator MUST report stable diagnostic codes and severity.
 
-**CORE-VAL-002** Programmatic decisions MUST use rule code and severity, never localized message text.
+**REQ-CORE-VAL-002** Programmatic decisions MUST use diagnostic code, severity, stage, and status, never localized message text.
 
-**CORE-VAL-003** XSD success MUST NOT be presented as proof of full conformance.
+**REQ-CORE-VAL-003** XSD success MUST NOT be presented as proof of full conformance.
 
-**CORE-VAL-004** A writer MUST validate the complete output before delivery.
+**REQ-CORE-VAL-004** A writer MUST validate the complete output before delivery.
 
-The normative validation report envelope is defined by [Validation Report](../../validation/reports/validation-report.md) and its XSD. The authoritative error-code registry is [error-codes.json](../../validation/error-codes/error-codes.json).
+The normative validation report structure, profiles, stage outcomes, and status semantics are defined by [Validation Report](../../validation/reports/validation-report.md), [Validation Report XSD](../../validation/reports/validation-report.xsd), and [Validation Report Schematron](../../validation/reports/validation-report.sch). The authoritative [Error Code Registry](../../validation/error-codes/error-codes.json) and its [JSON Schema](../../validation/error-codes/error-codes.schema.json) define diagnostic identity and severity.
 
 ## 14. Security profile
 
 XML is untrusted input.
 
-**CORE-SEC-001** DTD processing MUST be disabled.
+**REQ-CORE-SEC-001** DTD processing MUST be disabled.
 
-**CORE-SEC-002** External general and parameter entity resolution MUST be disabled.
+**REQ-CORE-SEC-002** External general and parameter entity resolution MUST be disabled.
 
-**CORE-SEC-003** External DTD retrieval and implicit network access MUST be prohibited.
+**REQ-CORE-SEC-003** External DTD retrieval and implicit network access MUST be prohibited.
 
-**CORE-SEC-004** XInclude MUST be disabled unless a future explicit specification defines a constrained safe profile.
+**REQ-CORE-SEC-004** XInclude MUST be disabled unless a future explicit specification defines a constrained safe profile.
 
-**CORE-SEC-005** Parsers MUST enforce resource limits appropriate to the environment, including input size, nesting depth, node count, attribute count, and processing time.
+**REQ-CORE-SEC-005** Parsers MUST enforce resource limits appropriate to the environment, including input size, nesting depth, node count, attribute count, and processing time.
 
-**CORE-SEC-006** Implementations MUST mitigate entity expansion and XML resource-exhaustion attacks.
+**REQ-CORE-SEC-006** Implementations MUST mitigate entity expansion and XML resource-exhaustion attacks.
 
-**CORE-SEC-007** Scripts, formulas, macros, embedded code, and instruction-like text are data during parsing and validation; they MUST NOT execute merely because a file is opened or validated.
+**REQ-CORE-SEC-007** Scripts, formulas, macros, embedded code, and instruction-like text are data during parsing and validation; they MUST NOT execute merely because a file is opened or validated.
 
-**CORE-SEC-008** External asset references MUST NOT trigger file or network access without explicit authorization and extension-defined safe resolution.
+**REQ-CORE-SEC-008** External asset references MUST NOT trigger file or network access without explicit authorization and extension-defined safe resolution.
 
 ## 15. Validation report
 
-A report contains:
-- Report schema version.
-- Overall status: `valid`, `invalid`, or `indeterminate`.
-- Zero or more issues.
-- Each issue has a stable code, severity, message, and optional location/target reference.
+Every validation operation MUST produce or make available a machine-readable Validation Report conforming to the Core Validation Report 1.0 contract.
 
-A report status of `valid` means no error-level issue was found by the declared validation profile. It does not claim unsupported extensions were interpreted. `indeterminate` is used when validation could not be completed, such as an unavailable required schema or unsupported required extension.
+The report identifies its schema version, validation profile, overall status, processor, ordered stage outcomes, diagnostic issues, and severity summary. Each issue has a stable registered code, severity, producing stage, human-readable message, and optional implementation-neutral location and stable target reference.
+
+The standard profiles are read, write, calculation, and custom:
+- read requires secure parse, Core envelope, Core compatibility, extension dependency resolution, XSD, Schematron, and semantic stages.
+- write additionally requires preservation capability assessment before a save.
+- calculation additionally requires explicit formula calculation; formula evaluation is not part of passive open or ordinary validation.
+- custom MUST declare which stages are required.
+
+Overall status is determined in this order:
+- invalid: at least one error-severity issue exists.
+- indeterminate: no error issue exists, but one or more required stages did not pass.
+- valid: no error issue exists and every required stage passed.
+
+A report MUST NOT claim valid when a required stage was skipped, unavailable, or indeterminate. A write operation MUST NOT proceed when preservation of unknown content cannot be guaranteed.
 
 ## 16. Versioning and extensibility
 
@@ -378,11 +387,11 @@ Core and each extension use independent SemVer sequences. Published artifacts ar
 - MINOR: backward-compatible additions.
 - PATCH: corrections that do not change published meaning or compatibility.
 
-**CORE-VER-001** Existing meanings MUST NOT be silently redefined within a compatible release line.
+**REQ-CORE-VER-001** Existing meanings MUST NOT be silently redefined within a compatible release line.
 
-**CORE-VER-002** A published release MUST NOT be modified in place.
+**REQ-CORE-VER-002** A published release MUST NOT be modified in place.
 
-**CORE-VER-003** A correction to published content MUST be issued as a new release.
+**REQ-CORE-VER-003** A correction to published content MUST be issued as a new release.
 
 Additions are permitted only at declared extension points or in a compatible new version. Extensions never override Core semantics.
 
@@ -412,3 +421,10 @@ A Core conformance suite MUST test:
 - [Core Schematron](schematron/core.sch)
 - [Core changelog](changelog.md)
 - [Core example](examples/core-envelope.xml)
+- [Validation Report specification](../../validation/reports/validation-report.md)
+- [Validation Report XSD](../../validation/reports/validation-report.xsd)
+- [Validation Report Schematron](../../validation/reports/validation-report.sch)
+- [Error Code Registry](../../validation/error-codes/error-codes.json)
+- [Error Code Registry JSON Schema](../../validation/error-codes/error-codes.schema.json)
+- [Error Code Registry](../../validation/error-codes/error-codes.json)
+- [Error Code Registry JSON Schema](../../validation/error-codes/error-codes.schema.json)

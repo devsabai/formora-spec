@@ -131,6 +131,7 @@
     "core/version-range-vectors.json",
     "document/semantic-vectors.json",
     "sheet/formula-vectors.json",
-    "sheet/semantic-vectors.json"
+    "sheet/semantic-vectors.json",
+    "validation/report-vectors.json"
   ]
 }

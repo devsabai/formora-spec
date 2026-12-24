@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<core:validation-report xmlns:core="urn:formora:core:1"
+                        schema-version="1.0.0" status="valid" profile="read"
+                        document-ref="550e8400-e29b-41d4-a716-446655440000"
+                        generated-at="2026-12-24T10:00:00Z">
+  <core:processor name="Formora Conformance Runner" version="1.0.0"/>
+  <core:stage id="secure-parse" status="passed" required="true"/>
+  <core:stage id="core-envelope" status="passed" required="true"/>
+  <core:stage id="core-compatibility" status="passed" required="true"/>
+  <core:stage id="extension-dependencies" status="passed" required="true"/>
+  <core:stage id="xsd" status="passed" required="true"/>
+  <core:stage id="schematron" status="passed" required="true"/>
+  <core:stage id="semantic" status="passed" required="true"/>
+  <core:summary error-count="0" warning-count="0" info-count="0"/>
+</core:validation-report>

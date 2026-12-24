@@ -6,10 +6,12 @@ import json
 from pathlib import Path
 
 from lxml import etree, isoschematron
+from jsonschema import Draft202012Validator
 
 from core_compatibility import CompatibilityError, parse_range, validate_dependency_graph, validate_root_compatibility
 from document_semantics import validate_document_semantics as check_document_semantics
 from sheet_semantics import validate_sheet_semantics as check_sheet_semantics
+from validation_contract import validate_coverage_matrix, validate_error_registry, validate_report
 
 ROOT = Path(__file__).resolve().parents[1]
 NS_SCH = {"sch": "http://purl.oclc.org/dsdl/schematron"}
@@ -23,8 +25,8 @@ PARSER = etree.XMLParser(
 )
 
 
-def fail(message: str) -> None:
-    print(f"ERROR: {message}")
+def fail(message: str, code: str = "CORE-VAL-001") -> None:
+    print(f"ERROR [{code}]: {message}")
     raise SystemExit(1)
 
 
@@ -59,7 +61,8 @@ def validate_schematron(schematron: isoschematron.Schematron, path: Path, expect
     if actual != expected:
         report = schematron.validation_report
         failures = report.xpath("//svrl:failed-assert/@id", namespaces=NS_SVRL) if report is not None else []
-        fail(f"Schematron expectation mismatch for {path.relative_to(ROOT)}: expected {expected}; failed rules={failures}")
+        code = failures[0] if failures else "CORE-VAL-001"
+        fail(f"Schematron expectation mismatch for {path.relative_to(ROOT)}: expected {expected}; failed rules={failures}", code)
 
 
 def validate_document_semantics_fixture(path: Path, expected: bool) -> None:
@@ -69,7 +72,8 @@ def validate_document_semantics_fixture(path: Path, expected: bool) -> None:
     diagnostics = check_document_semantics(root)
     actual = not diagnostics
     if actual != expected:
-        fail(f"Document semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}")
+        code = diagnostics[0][0] if diagnostics else "CORE-VAL-001"
+        fail(f"Document semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}", code)
 
 
 def validate_sheet_semantics_fixture(path: Path, expected: bool) -> None:
@@ -79,7 +83,8 @@ def validate_sheet_semantics_fixture(path: Path, expected: bool) -> None:
     diagnostics = check_sheet_semantics(root)
     actual = not diagnostics
     if actual != expected:
-        fail(f"Sheet semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}")
+        code = diagnostics[0][0] if diagnostics else "CORE-VAL-001"
+        fail(f"Sheet semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}", code)
 
 
 def main() -> None:
@@ -100,13 +105,13 @@ def main() -> None:
         fail("conformance/manifest.json selectedDrafts MUST be a list of namespace@version strings.")
     core_key = f"{core_entry['namespace']}@{core_entry['version']}"
     if core_entry.get("status") == "draft" and core_key not in selected_drafts:
-        fail("The Core Draft used by repository fixtures MUST be explicitly selected.")
+        fail("The Core Draft used by repository fixtures MUST be explicitly selected.", "CORE-DEP-008")
     try:
         dependency_warnings = validate_dependency_graph(ROOT, set(selected_drafts))
     except CompatibilityError as exc:
-        fail(f"Extension dependency validation failed: {exc}")
+        fail(f"Extension dependency validation failed: {exc}", exc.code)
     for warning in dependency_warnings:
-        print(f"WARNING: {warning}")
+        print(f"WARNING [{warning.code}]: {warning.message}")
 
     for entry in index.get("entries", []):
         if not (ROOT / entry["specification"]).is_file():
@@ -121,7 +126,26 @@ def main() -> None:
         if dependency_manifest and not (ROOT / dependency_manifest).is_file():
             fail(f"Index dependency manifest missing: {dependency_manifest}")
 
+    registry_schema_path = ROOT / "validation/error-codes/error-codes.schema.json"
+    registry_schema = json.loads(registry_schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(registry_schema)
     registry = json.loads((ROOT / "validation/error-codes/error-codes.json").read_text(encoding="utf-8"))
+    registry_errors = sorted(Draft202012Validator(registry_schema).iter_errors(registry), key=lambda item: str(list(item.path)))
+    if registry_errors:
+        fail(f"Error Code Registry schema validation failed: {registry_errors[0].message}")
+    registry_contract_errors = validate_error_registry(registry)
+    if registry_contract_errors:
+        fail(f"Error Code Registry contract validation failed: {registry_contract_errors}")
+    coverage_schema_path = ROOT / "validation/rules/coverage.schema.json"
+    coverage_schema = json.loads(coverage_schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(coverage_schema)
+    coverage_matrix = json.loads((ROOT / "validation/rules/coverage.json").read_text(encoding="utf-8"))
+    coverage_schema_errors = sorted(Draft202012Validator(coverage_schema).iter_errors(coverage_matrix), key=lambda item: str(list(item.path)))
+    if coverage_schema_errors:
+        fail(f"Validation coverage matrix schema validation failed: {coverage_schema_errors[0].message}")
+    coverage_contract_errors = validate_coverage_matrix(coverage_matrix, registry, ROOT)
+    if coverage_contract_errors:
+        fail(f"Validation coverage matrix contract failed: {coverage_contract_errors[:5]}")
     codes = [item["code"] for item in registry.get("codes", [])]
     if len(codes) != len(set(codes)):
         fail("Error Code Registry contains duplicate codes.")
@@ -150,13 +174,15 @@ def main() -> None:
         if tree.docinfo.doctype:
             fail(f"Unexpected DOCTYPE in {path.relative_to(ROOT)}")
         for value in tree.xpath("//@core-version-range | //@version-range"):
-            if not check_range(str(value)):
-                fail(f"Invalid or unsatisfiable Core version range {value!r} in {path.relative_to(ROOT)}")
+            try:
+                parse_range(str(value))
+            except CompatibilityError as exc:
+                fail(f"Invalid or unsatisfiable Core version range {value!r} in {path.relative_to(ROOT)}", exc.code)
         for value in tree.xpath("//@core-version-range"):
             try:
                 validate_root_compatibility(str(value), core_entry["version"])
             except CompatibilityError as exc:
-                fail(f"Core compatibility mismatch in {path.relative_to(ROOT)}: {exc}")
+                fail(f"Core compatibility mismatch in {path.relative_to(ROOT)}: {exc}", exc.code)
 
     schema_paths = [
         ROOT / "core/1.0.0/schemas/core.xsd",
@@ -175,6 +201,7 @@ def main() -> None:
         core_sch = isoschematron.Schematron(parse(ROOT / "core/1.0.0/schematron/core.sch"), store_report=True)
         doc_sch = isoschematron.Schematron(parse(ROOT / "extensions/document/1.0.0/schematron/document.sch"), store_report=True)
         sheet_sch = isoschematron.Schematron(parse(ROOT / "extensions/sheet/1.0.0/schematron/sheet.sch"), store_report=True)
+        report_sch = isoschematron.Schematron(parse(ROOT / "validation/reports/validation-report.sch"), store_report=True)
     except Exception as exc:
         fail(f"Schematron compilation failed: {exc}")
 
@@ -223,6 +250,15 @@ def main() -> None:
     validate_schematron(doc_sch, document_semantic_negatives[1], False)
     validate_schematron(sheet_sch, ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
     validate_sheet_semantics_fixture(ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
+    report_schema = schemas["validation-report.xsd"]
+    for report_name in ("valid-report.xml", "invalid-report.xml", "indeterminate-report.xml"):
+        report_path = ROOT / "conformance/validation" / report_name
+        validate_xsd(report_schema, report_path, True)
+        validate_schematron(report_sch, report_path, True)
+        report_diagnostics = validate_report(parse(report_path).getroot(), registry)
+        if report_diagnostics:
+            fail(f"Validation report contract failed for {report_path.relative_to(ROOT)}: {report_diagnostics}", report_diagnostics[0][0])
+
     formula_cycle = ROOT / "conformance/sheet/invalid-formula-cycle.fsheet"
     validate_xsd(sheet_schema, formula_cycle, True)
     validate_schematron(sheet_sch, formula_cycle, True)
@@ -236,7 +272,7 @@ def main() -> None:
         if not (ROOT / "conformance" / vector_path).is_file():
             fail(f"Semantic conformance vector file missing: {vector_path}")
 
-    print(f"PASS: index, registry, {parsed_count} XML-family files, four XSDs, three Schematron sets, and positive/negative fixtures.")
+    print(f"PASS: index, JSON Schema/registry/coverage, {parsed_count} XML-family files, four XSDs, four Schematron sets, validation reports, and positive/negative fixtures.")
     print("NOTE: Preservation round-trip behavior still requires a real Reader/Writer implementation harness.")
 
 

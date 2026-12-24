@@ -23,8 +23,8 @@ Both roots use Core vocabulary in `urn:formora:core:1`.
 2. The matching extension specification:
    - [Document Extension 1.0.0](extensions/document/1.0.0/specification.md)
    - [Sheet Extension 1.0.0](extensions/sheet/1.0.0/specification.md)
-3. For Sheet formulas, also consult the [Draft Formula Language](extensions/sheet/1.0.0/formula-language.md). It is incomplete and MUST NOT be treated as a released normative evaluator contract.
-4. Matching XSD and Schematron artifacts, linked from each extension and [Validation](validation/README.md).
+3. For Sheet formulas, also consult the [Sheet Formula Language 1.0 Draft](extensions/sheet/1.0.0/formula-language.md). It defines the current grammar, precedence, typed operators, functions, deterministic reference evaluator, and conformance vectors; it remains Draft until release gates pass.
+4. Matching XSD and Schematron artifacts, the [Validation Report contract](validation/reports/validation-report.md), the [Error Code Registry](validation/error-codes/error-codes.json), and the [Rule/Diagnostic Coverage Matrix](validation/rules/coverage.json).
 5. [Conformance suite](conformance/README.md) and [examples](examples/README.md).
 
 The machine-readable [spec-index.json](spec-index.json), described by [spec-index.schema.json](spec-index.schema.json), lists available versions, namespaces, status and artifact locations. Do not treat a Draft entry as a published normative release.
@@ -43,9 +43,9 @@ The machine-readable [spec-index.json](spec-index.json), described by [spec-inde
 
 ## 5. Validation
 
-Use the Core XSD plus the matching extension XSD, then run applicable Schematron rules. XSD success alone is not proof of full conformance. Programmatic handling uses stable rule codes and severity, not localized message text.
+Use the secure parse, Core envelope/compatibility, dependency, XSD, Schematron, and format-specific semantic stages in the declared Validation Report profile. A write profile additionally requires preservation capability assessment; a calculation profile is explicit and separate from opening. XSD success alone is not proof of full conformance. Programmatic handling uses stable diagnostic codes, severity, stage, and status, not localized message text.
 
-The repository CI runs schema/rule fixture checks. Preservation round-trip behavior requires an actual preservation-capable Reader/Writer harness and is not proven by XML schema validation.
+The repository CI runs unit/semantic tests, JSON Schema checks for the Error Code Registry and coverage matrix, XSD, Schematron, report-contract, and positive/negative fixture checks. The coverage matrix explicitly distinguishes covered, positive-only, implemented-untested, pending, and deprecated codes. Preservation round-trip behavior requires an actual preservation-capable Reader/Writer harness and is not proven by XML schema validation.
 
 ## 6. Current publication status
 

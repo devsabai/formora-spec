@@ -35,7 +35,7 @@
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "Core version range does not follow the Core 1.0 grammar or cannot be satisfied."
+      "meaning": "A Core version or version-range token does not follow the declared SemVer or range grammar."
     },
     {
       "code": "CORE-EXT-001",
@@ -385,14 +385,14 @@
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "A dependency namespace is duplicated or cannot be resolved to an eligible artifact."
+      "meaning": "An extension dependency namespace is declared more than once."
     },
     {
       "code": "CORE-DEP-007",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "A dependency version range is invalid, unsatisfiable, or does not match an eligible artifact."
+      "meaning": "A dependency version range is malformed or has no satisfying SemVer version."
     },
     {
       "code": "CORE-DEP-008",
@@ -425,9 +425,11 @@
     {
       "code": "CORE-VERSION-002",
       "severity": "error",
-      "status": "active",
+      "status": "deprecated",
       "owner": "core",
-      "meaning": "The selected runtime Core version does not satisfy the root Core compatibility range."
+      "meaning": "The selected runtime Core version does not satisfy the root Core compatibility range.",
+      "deprecatedIn": "1.0.0",
+      "replacedBy": "CORE-VERSION-005"
     },
     {
       "code": "CORE-VERSION-003",
@@ -453,16 +455,18 @@
     {
       "code": "CORE-DEP-003",
       "severity": "error",
-      "status": "active",
+      "status": "deprecated",
       "owner": "core",
-      "meaning": "The transitive extension dependency graph contains a cycle."
+      "meaning": "The transitive extension dependency graph contains a cycle.",
+      "deprecatedIn": "1.0.0",
+      "replacedBy": "CORE-DEP-010"
     },
     {
       "code": "CORE-DEP-004",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "A required extension dependency is unavailable or outside its declared version range."
+      "meaning": "A required extension dependency has no eligible artifact satisfying its valid version range."
     },
     {
       "code": "CORE-DEP-012",
@@ -1058,6 +1062,98 @@
       "status": "active",
       "owner": "sheet",
       "meaning": "The selected default view does not resolve to exactly one declared built-in view."
+    },
+    {
+      "code": "CORE-DEP-013",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An extension dependency manifest has unsupported syntax, duplicate keys, or an invalid field shape."
+    },
+    {
+      "code": "CORE-REPORT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A validation report contains a duplicate stage identifier."
+    },
+    {
+      "code": "CORE-REPORT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A validation issue refers to a stage that is not declared in the report."
+    },
+    {
+      "code": "CORE-REPORT-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Validation report summary counts do not match the issue list."
+    },
+    {
+      "code": "CORE-REPORT-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A report is marked invalid without at least one error-severity issue."
+    },
+    {
+      "code": "CORE-REPORT-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A report is marked valid despite an error issue or incomplete required stage."
+    },
+    {
+      "code": "CORE-REPORT-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A report is marked indeterminate inconsistently with its issues and required stages."
+    },
+    {
+      "code": "CORE-REPORT-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A report omits a required stage for its declared validation profile."
+    },
+    {
+      "code": "CORE-REPORT-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A validation report uses an unknown, retired, or severity-mismatched diagnostic code."
+    },
+    {
+      "code": "CORE-VAL-002",
+      "severity": "info",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A validation stage was intentionally skipped because it is outside the selected validation profile."
+    },
+    {
+      "code": "CORE-REPORT-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Validation stages do not follow the normative processing order."
+    },
+    {
+      "code": "CORE-REPORT-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Validation report generated-at does not include an explicit UTC offset."
+    },
+    {
+      "code": "CORE-REPORT-011",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "An optional validation stage was skipped without a matching informational diagnostic."
     }
-  ]
+  ],
+  "registrySchema": "error-codes.schema.json"
 }
