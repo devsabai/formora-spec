@@ -4,5 +4,5 @@
           core-version-range="&gt;=1.0.0 &lt;2.0.0">
   <core:metadata><core:title>Manifest fixture</core:title></core:metadata>
   <core:extensions><core:extension namespace="urn:formora:diagram:1" version-range="&gt;=1.0.0 &lt;2.0.0" required="false"/></core:extensions>
-  <sections><section id="550e8400-e29b-41d4-a716-446655440001"/></sections>
+  <sections><section id="550e8400-e29b-41d4-a716-446655440001"><body/></section></sections>
 </document>
