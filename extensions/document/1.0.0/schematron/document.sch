@@ -94,7 +94,7 @@
     </sch:rule>
     <sch:rule context="doc:numbering/doc:definition/doc:level">
       <sch:assert id="DOC-NUM-003" test="not(@level = preceding-sibling::doc:level/@level)">Numbering levels MUST be unique within a definition.</sch:assert>
-      <sch:assert id="DOC-NUM-004" test="@level = position()">Numbering levels MUST be contiguous and start at level 1.</sch:assert>
+      <sch:assert id="DOC-NUM-004" test="number(@level) = count(preceding-sibling::doc:level) + 1">Numbering levels MUST be contiguous and start at level 1.</sch:assert>
     </sch:rule>
     <sch:rule context="doc:numbering/doc:definition/doc:level[@format='custom']">
       <sch:assert id="DOC-NUM-005" test="string-length(normalize-space(@marker-text)) &gt; 0">Custom numbering levels require non-empty marker-text.</sch:assert>

@@ -33,6 +33,9 @@
     <doc:definition id="00000000-0000-4000-8000-000000000030" name="Decimal List">
       <doc:level level="1" format="decimal" start-at="1" suffix="." marker-indent-mm="0" text-indent-mm="5"/>
     </doc:definition>
+    <doc:definition id="00000000-0000-4000-8000-000000000031" name="Alpha List">
+      <doc:level level="1" format="lower-alpha" suffix=")"/>
+    </doc:definition>
   </doc:numbering>
   <doc:citation-sources>
     <doc:source id="00000000-0000-4000-8000-000000000040" type="book">
