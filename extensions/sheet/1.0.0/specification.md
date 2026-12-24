@@ -23,7 +23,7 @@ Root expanded name: `{urn:formora:sheet:1}sheet`. Required unqualified attribute
 Optional `default-view`: `grid`, `kanban`, or `gantt`.
 
 Root content order:
-1. optional `core:metadata`;
+1. exactly one required `core:metadata`, with exactly one non-empty `core:title`;
 2. optional `core:extensions`;
 3. `schema`;
 4. `data`;
@@ -33,26 +33,19 @@ Root content order:
 8. optional `analysis`;
 9. optional `references`.
 
-The old extension-local `metadata` container is replaced by Core's `core:metadata`. Sheet-specific descriptive metadata uses Core metadata fields where semantics match.
+The old extension-local `metadata` container is replaced by Core's `core:metadata`. Sheet-specific descriptive metadata uses Core metadata fields.
 
 ## 3. Identity and references
 
-- Sheet root, tables, fields, records, views, styles, rules, charts, pivots, and named ranges have stable UUID v4 IDs when independently addressable.
-- IDs are unique within one Sheet.
-- Renaming, sorting, filtering, grouping, or moving an existing object preserves its ID.
-- Copying a logical object creates new IDs for it and copied addressable descendants.
-- References bind to IDs, never visible labels, row indexes, column letters, or positions.
-- Deleting referenced fields/records requires explicit confirmation; references remain detectably unresolved and are never silently retargeted.
-- A copied Sheet gets a new root ID and new IDs for contained addressable objects.
+Sheet root, tables, fields, records, views, styles, rules, charts, pivots, and named ranges have stable UUID v4 IDs when independently addressable. IDs are unique within one Sheet. Renaming, sorting, filtering, grouping, or moving an existing object preserves its ID. Copying a logical object creates new IDs for it and copied addressable descendants. References bind to IDs, never visible labels, row indexes, column letters, or positions. Deleting referenced fields/records requires explicit confirmation; references remain detectably unresolved and are never silently retargeted. A copied Sheet gets a new root ID and new IDs for contained addressable objects.
+
+Enum option `option/@id` values are stable field-local tokens (for example `todo`), not addressable object UUIDs; they are unique only within their owning field and are excluded from the Sheet-wide logical object ID namespace.
 
 ## 4. Schema and field types
 
 A Sheet's `schema` contains one or more named `table` definitions. Each table has unique ID and name and one or more `field` definitions. Field IDs are stable across rename/reorder. Field names are unique within a table after Unicode normalization and case-insensitive comparison.
 
-Format 1.0 field types:
-- `text`, `rich-text`, `integer`, `decimal`, `boolean`;
-- `date`, `time`, `date-time`, `duration`, `currency`, `percent`;
-- `url`, `email`, `enum`, `reference`, `attachment-ref`.
+Format 1.0 field types: `text`, `rich-text`, `integer`, `decimal`, `boolean`, `date`, `time`, `date-time`, `duration`, `currency`, `percent`, `url`, `email`, `enum`, `reference`, and `attachment-ref`.
 
 Booleans serialize as true/false. Decimal values use base-10 semantics. Date/time values use ISO 8601 with explicit timezone for date-time. Currency stores amount and ISO 4217 code together. Percent stores a decimal ratio (0.15 means 15%). Enum values store stable option IDs, not labels.
 
@@ -62,28 +55,17 @@ Field properties include required, description, default, formula, unique, hidden
 
 `data` contains exactly one `table-data` for every table in `schema`; each `table-data` has a table reference and records. Each record has a unique UUID v4 ID. Each value identifies a field by `field-ref`.
 
-A value may be:
-- absent: no value element;
-- explicit null: `nil="true"`;
-- empty string: present value with zero-length character content;
-- non-empty typed value;
-- formula error: a typed calculation result, not silently coerced to zero or empty text.
-
-A record cannot contain duplicate values for the same field. Every field reference must resolve in the owning table. Formula fields do not store authoritative calculated values; any cache must be explicitly marked disposable and tied to a calculation version.
+A value may be absent, explicit null (`nil="true"`), an empty string, a non-empty typed value, or a formula error. These states are distinct. A record cannot contain duplicate values for the same field. Every field reference must resolve in the owning table. Formula fields do not store authoritative calculated values; any cache must be explicitly marked disposable and tied to a calculation version.
 
 ## 6. Formula language and execution safety
 
-Formulas are deterministic, side-effect-free expressions. They are not JavaScript, Python, shell commands, macros, or arbitrary code. Formula references bind to stable IDs in the parsed representation.
+Formulas are deterministic, side-effect-free expressions. They are not JavaScript, Python, shell commands, macros, or arbitrary code. Formula references bind to stable IDs in the parsed representation. Parsing XML, validating a Sheet, or opening a file MUST NOT evaluate formulas.
 
-Reference forms:
-- Same-record field: `[@field-id]`.
-- Table field: `TableName[field-id]`.
-- Named range: `RangeName`.
-- Function call: `FUNCTION(argument, ...)`; string literals use double quotes and decimal separator is dot.
+Reference forms include same-record field `[@field-id]`, table field `TableName[field-id]`, named range `RangeName`, and function calls `FUNCTION(argument, ...)`. String literals use double quotes and the canonical decimal separator is a dot.
 
-Supported functions include arithmetic/comparison, SUM/AVERAGE/MIN/MAX/COUNT/COUNTA, IF/IFS/AND/OR/NOT/IFERROR, CONCAT/TEXTJOIN/LEFT/RIGHT/MID/LEN/TRIM/UPPER/LOWER/SUBSTITUTE, DATE/TODAY/NOW/YEAR/MONTH/DAY/DATEDIF, XLOOKUP/INDEX/MATCH, and conditional aggregation SUMIF/SUMIFS/COUNTIF/COUNTIFS/AVERAGEIF/AVERAGEIFS.
+Supported function groups include arithmetic/comparison, aggregation (SUM, AVERAGE, MIN, MAX, COUNT, COUNTA), logic (IF, IFS, AND, OR, NOT, IFERROR), text, date/time, lookup, and conditional aggregation. Circular dependencies are errors; iterative calculation is not part of 1.0. Formula errors include `#REF!`, `#VALUE!`, `#DIV/0!`, `#NAME?`, `#NUM!`, `#N/A`, and `#CYCLE!`. TODAY/NOW use an explicit calculation timestamp and timezone context. External-data functions and custom scripts are excluded.
 
-Circular dependencies are errors; iterative calculation is not part of 1.0. Formula errors include `#REF!`, `#VALUE!`, `#DIV/0!`, `#NAME?`, `#NUM!`, `#N/A`, and `#CYCLE!`. TODAY/NOW use an explicit calculation timestamp and timezone context. External-data functions and custom scripts are excluded. Formula evaluation is a separate explicit operation; parsing or validating XML MUST NOT evaluate formulas.
+The [Draft Formula Language](formula-language.md) provides an initial EBNF. It remains incomplete: operator precedence, coercion, date/time arithmetic, range/array semantics, and function-by-function signatures/results still require normative definition and test vectors. This is a release-blocking requirement.
 
 ## 7. Validation rules
 
@@ -119,13 +101,14 @@ References target records/fields by stable ID within the same Sheet. Cross-Sheet
 
 ## 13. Validation and compatibility
 
-A conforming Sheet validator checks root/version, singleton containers and order, unique IDs, table/field/record/value relationships, typed values, formula grammar/bindings/cycles, view/default consistency, style/rule/chart/pivot references, asset paths, and unknown-content preservation.
+A conforming Sheet validator checks root/version, Core metadata/title, singleton containers and order, unique IDs, table/field/record/value relationships, typed values, formula grammar/bindings/cycles, view/default consistency, style/rule/chart/pivot references, asset paths, and unknown-content preservation.
 
 This extension requires Core `>=1.0.0 <2.0.0`. It MUST NOT silently migrate or change format-version. Unsupported major/Core compatibility prevents editing. Older supported versions may be saved only without introducing unsupported constructs.
 
-## 14. Example and artifacts
+## 14. Artifacts
 
 - [Basic Sheet XML](examples/basic.fsheet)
+- [Draft Formula Language](formula-language.md)
 - [Sheet XSD](schemas/sheet.xsd)
 - [Sheet Schematron](schematron/sheet.sch)
 - [Changelog](changelog.md)

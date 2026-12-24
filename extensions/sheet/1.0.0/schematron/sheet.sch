@@ -6,11 +6,11 @@
     <sch:rule context="sheet:sheet">
       <sch:assert id="SHEET-ROOT-001" test="@format-version = '1.0.0'">Draft Sheet 1.0.0 profile requires format-version 1.0.0.</sch:assert>
       <sch:assert id="SHEET-ROOT-002" test="count(sheet:schema)=1 and count(sheet:data)=1 and count(sheet:views)=1">Sheet MUST contain exactly one schema, data, and views container.</sch:assert>
-      <sch:assert id="SHEET-ROOT-003" test="count(core:metadata) &lt;= 1 and count(core:extensions) &lt;= 1">Core metadata and extensions containers are singleton.</sch:assert>
+      <sch:assert id="SHEET-ROOT-003" test="count(core:metadata)=1 and count(core:extensions) &lt;= 1 and count(core:metadata/core:title)=1 and normalize-space(core:metadata/core:title)!=''">Sheet MUST contain one Core metadata block with one non-empty title.</sch:assert>
       <sch:assert id="SHEET-ROOT-004" test="not(@default-view) or @default-view='grid' or @default-view='kanban' or @default-view='gantt'">default-view MUST be grid, kanban, or gantt.</sch:assert>
       <sch:assert id="SHEET-ROOT-005" test="sheet:schema/following-sibling::sheet:data and sheet:data/following-sibling::sheet:views">schema, data, and views MUST appear in canonical order.</sch:assert>
       <sch:assert id="SHEET-ROOT-006" test="not(@default-view) or @default-view = sheet:views/sheet:view/@type">The root default-view MUST match a declared view.</sch:assert>
-      <sch:assert id="SHEET-ROOT-007" test="not(core:metadata) or (core:metadata/following-sibling::sheet:schema and (not(core:extensions) or core:metadata/following-sibling::core:extensions))">Core metadata MUST precede extension manifest and Sheet payload.</sch:assert>
+      <sch:assert id="SHEET-ROOT-007" test="core:metadata/following-sibling::sheet:schema and (not(core:extensions) or core:metadata/following-sibling::core:extensions)">Core metadata MUST precede extension manifest and Sheet payload.</sch:assert>
       <sch:assert id="SHEET-ROOT-008" test="not(core:extensions) or core:extensions/following-sibling::sheet:schema">Core extensions MUST precede Sheet payload.</sch:assert>
     </sch:rule>
     <sch:rule context="sheet:styles | sheet:rules | sheet:analysis | sheet:references">
@@ -24,9 +24,7 @@
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="tables">
-    <sch:rule context="sheet:schema">
-      <sch:assert id="SHEET-SCHEMA-001" test="count(sheet:table) &gt;= 1">Sheet schema MUST declare at least one table.</sch:assert>
-    </sch:rule>
+    <sch:rule context="sheet:schema"><sch:assert id="SHEET-SCHEMA-001" test="count(sheet:table) &gt;= 1">Sheet schema MUST declare at least one table.</sch:assert></sch:rule>
     <sch:rule context="sheet:table">
       <sch:assert id="SHEET-SCHEMA-002" test="not(preceding-sibling::sheet:table[translate(normalize-space(@name), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = translate(normalize-space(current()/@name), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')])">Table names MUST be unique after case-insensitive normalization.</sch:assert>
       <sch:assert id="SHEET-SCHEMA-003" test="count(sheet:field) &gt;= 1">Each table MUST define at least one field.</sch:assert>
@@ -35,12 +33,8 @@
       <sch:assert id="SHEET-SCHEMA-004" test="not(preceding-sibling::sheet:field[translate(normalize-space(@name), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = translate(normalize-space(current()/@name), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')])">Field names MUST be unique within a table after case-insensitive normalization.</sch:assert>
       <sch:assert id="SHEET-SCHEMA-005" test="@type='text' or @type='rich-text' or @type='integer' or @type='decimal' or @type='boolean' or @type='date' or @type='time' or @type='date-time' or @type='duration' or @type='currency' or @type='percent' or @type='url' or @type='email' or @type='enum' or @type='reference' or @type='attachment-ref'">Field type MUST be defined by Sheet 1.0.</sch:assert>
     </sch:rule>
-    <sch:rule context="sheet:option">
-      <sch:assert id="SHEET-OPTION-001" test="@id and not(@id = preceding-sibling::sheet:option/@id)">Enum option tokens MUST be present and unique within the field.</sch:assert>
-    </sch:rule>
-    <sch:rule context="sheet:data">
-      <sch:assert id="SHEET-DATA-001" test="count(sheet:table-data) = count(/sheet:sheet/sheet:schema/sheet:table)">There MUST be exactly one table-data for every declared table.</sch:assert>
-    </sch:rule>
+    <sch:rule context="sheet:option"><sch:assert id="SHEET-OPTION-001" test="@id and not(@id = preceding-sibling::sheet:option/@id)">Enum option tokens MUST be present and unique within the field.</sch:assert></sch:rule>
+    <sch:rule context="sheet:data"><sch:assert id="SHEET-DATA-001" test="count(sheet:table-data) = count(/sheet:sheet/sheet:schema/sheet:table)">There MUST be exactly one table-data for every declared table.</sch:assert></sch:rule>
     <sch:rule context="sheet:table-data">
       <sch:assert id="SHEET-DATA-002" test="@table-ref and /sheet:sheet/sheet:schema/sheet:table/@id = @table-ref">table-ref MUST resolve to a declared table.</sch:assert>
       <sch:assert id="SHEET-DATA-005" test="not(@table-ref = preceding-sibling::sheet:table-data/@table-ref)">A table MUST NOT have duplicate table-data entries.</sch:assert>
@@ -53,9 +47,7 @@
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="identifiers">
-    <sch:rule context="//*[@id and not(self::sheet:option)]">
-      <sch:assert id="SHEET-ID-001" test="not(@id = preceding::*/@id) and not(@id = ancestor::*/@id)">Addressable object IDs MUST be unique within the Sheet.</sch:assert>
-    </sch:rule>
+    <sch:rule context="//*[@id and not(self::sheet:option)]"><sch:assert id="SHEET-ID-001" test="not(@id = preceding::*/@id) and not(@id = ancestor::*/@id)">Addressable object IDs MUST be unique within the Sheet.</sch:assert></sch:rule>
   </sch:pattern>
   <sch:pattern id="views">
     <sch:rule context="sheet:views">
