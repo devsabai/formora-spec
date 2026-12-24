@@ -9,6 +9,7 @@ Public, versioned XML format standards for Formora Document and Sheet files.
 - Sheet Extension: [Sheet 1.0.0](extensions/sheet/1.0.0/specification.md)
 - Validation: [Validation artifacts](validation/README.md)
 - Conformance: [Conformance suite](conformance/README.md)
+- [Release readiness and current blockers](RELEASE-READINESS.md)
 
 ## Status
 
