@@ -11,3 +11,4 @@
 - Added Schematron rules and semantic validation for references, style/numbering graphs, page geometry, asset safety, table-grid occupancy, and Text Box restrictions.
 - Added advanced positive and targeted negative conformance fixtures, published semantic vectors, and 12 Document semantic unit tests.
 - Draft only; not a published normative release. Preservation-capable Writer round-trip and independent interoperability review remain open.
+- Scoped Document semantic validation to the Document namespace so unknown extension elements with colliding local names are preserved and not misinterpreted as Document vocabulary.

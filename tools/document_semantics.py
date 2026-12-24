@@ -45,7 +45,9 @@ TABLE_FORMAT = {"background", "border-color", "border-width-mm", "border-style",
 
 def _name(element: Any) -> str:
     tag = element.tag
-    return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
+    if isinstance(tag, str) and tag.startswith(DOC):
+        return tag[len(DOC):]
+    return ''
 
 
 def _children(element: Any, name: str) -> list[Any]:
@@ -388,7 +390,7 @@ def validate_document_semantics(root: Any) -> list[tuple[str, str]]:
     declared = {node.get("namespace") for node in list(manifest) if node.get("namespace")} if manifest is not None else set()
     for wrapper in [node for node in nodes if _name(node) in ("extension-content", "extension-inline")]:
         for child in list(wrapper):
-            if child.tag.startswith("{") and child.tag.split("}", 1)[0][1:] not in declared:
+            if isinstance(child.tag, str) and child.tag.startswith("{") and child.tag.split("}", 1)[0][1:] not in declared:
                 add("DOC-EXT-001", f"Extension namespace {child.tag.split('}', 1)[0][1:]!r} is not declared in core:extensions.")
 
     # Effective page geometry follows Document defaults, then Section, then page-rule overrides.

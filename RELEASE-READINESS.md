@@ -12,7 +12,7 @@
 |---|---|---|
 | Accepted architecture | ADR-012 and ADR-023 reconciled | Pass |
 | Repository/discovery | README, FORMORA.md, index and index schema authored | Draft complete |
-| Core contract | Root, metadata, SemVer compatibility evaluator, transitive dependency resolver, preservation, and security contract described; 17 Core compatibility tests pass (29 total unit tests) | WP-1 complete; G1 passed. Independent interoperability review remains WP-7 |
+| Core contract | Root, metadata, SemVer compatibility evaluator, transitive dependency resolver, preservation, and security contract described; 17 Core compatibility tests pass (30 total unit tests) | WP-1 complete; G1 passed. Independent interoperability review remains WP-7 |
 | Core validation | XSD and Schematron compile; compatibility and dependency semantic tests pass in CI Run #4 | Draft validation baseline passes |
 | Document contract | Main capability groups reconciled | **Blocker:** exhaustive nested content models, cardinality, referenceability and semantic rules incomplete |
 | Sheet contract | Data model, types, views and major behaviors described | **Blocker:** formula EBNF, precedence, coercion, function signatures and deterministic evaluation semantics incomplete |
@@ -29,7 +29,7 @@
 - Commit: `c0e7c47b7a0ae2333b46182b9820a9c50a76b5cc`
 - CI: [Run #4 — success](https://github.com/devsabai/formora-spec/actions/runs/51569090784)
 - Added deterministic SemVer/Core Version Range evaluation, prerelease/build precedence, satisfiability checks, transitive dependency resolution, explicit Draft selection, optional/required behavior, cycle detection, index/manifest consistency checks, and stable diagnostic codes.
-- 17 Core compatibility tests and 29 total unit tests passed locally. Full XML/XSD/Schematron validation is pending CI because lxml is unavailable in the local Serena environment.
+- 17 Core compatibility tests and 30 total unit tests passed locally. Full XML/XSD/Schematron validation is pending CI because lxml is unavailable in the local Serena environment.
 - Core remains Draft pending the independent interoperability review and the remaining release gates.
 
 ## Decision

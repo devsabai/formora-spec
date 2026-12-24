@@ -106,6 +106,10 @@ class DocumentSemanticTests(unittest.TestCase):
         ET.SubElement(footnote, f"{{{D}}}text-box")
         self.assertIn("DOC-FOOTNOTE-003", self.codes(root))
 
+    def test_foreign_extension_elements_are_not_validated_as_document_vocabulary(self):
+        root = document('<doc:extension-content><ext:table xmlns:ext="urn:vendor:extension"/></doc:extension-content>')
+        self.assertNotIn("DOC-TABLE-001", self.codes(root))
+
     def test_published_document_semantic_vectors(self):
         repository = Path(__file__).parents[1]
         vectors = json.loads((repository / "conformance/document/semantic-vectors.json").read_text(encoding="utf-8"))
