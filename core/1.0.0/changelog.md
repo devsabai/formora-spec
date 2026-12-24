@@ -8,3 +8,4 @@
 
 - Expanded Core compatibility with a normative SemVer range grammar, prerelease policy, satisfiability, and evaluation rules.
 - Specified transitive dependency resolution, explicit Draft selection, required/optional behavior, cycle rejection, and diagnostic codes.
+- Corrected dependency artifact selection to use full SemVer precedence, including prerelease ordering, rather than numeric MAJOR.MINOR.PATCH tuples only.

@@ -282,7 +282,11 @@ def validate_dependency_graph(
                     raise CompatibilityError(message)
                 warnings.append(message)
                 continue
-            matching.sort(key=lambda candidate: parse_version(candidate["version"]).core)
+            matching.sort(key=cmp_to_key(
+                lambda left, right: compare_versions(
+                    parse_version(left["version"]), parse_version(right["version"])
+                )
+            ))
             chosen = matching[-1]
             tied = [
                 candidate for candidate in matching

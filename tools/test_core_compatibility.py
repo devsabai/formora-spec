@@ -24,6 +24,11 @@ class SemVerTests(unittest.TestCase):
     def test_build_metadata_does_not_affect_precedence(self):
         self.assertEqual(compare_versions(parse_version("1.2.3+one"), parse_version("1.2.3+two")), 0)
 
+    def test_dependency_artifact_order_uses_full_semver_precedence(self):
+        versions = [parse_version(value) for value in ("1.0.1", "1.0.1-beta.2", "1.0.1-beta.11", "1.0.0")]
+        ordered = sorted(versions, key=cmp_to_key(compare_versions))
+        self.assertEqual([item.core + item.prerelease for item in ordered], [(1, 0, 0), (1, 0, 1, "beta", "2"), (1, 0, 1, "beta", "11"), (1, 0, 1)])
+
     def test_rejects_invalid_semver(self):
         for value in ("01.0.0", "1.0", "1.0.0-01", "1.0.0-", "1.0.0+"):
             with self.subTest(value=value), self.assertRaises(CompatibilityError):
