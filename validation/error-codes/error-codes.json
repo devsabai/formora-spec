@@ -974,6 +974,90 @@
       "status": "active",
       "owner": "document",
       "meaning": "Document semantic constraint failed: DOC-TEXTBOX-003."
+    },
+    {
+      "code": "SHEET-SCHEMA-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Table and Field names or formula identifiers are invalid or duplicate after the specified Unicode normalization and case-folding."
+    },
+    {
+      "code": "SHEET-DATA-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A Sheet value does not conform to its declared Field type lexical and structural rules."
+    },
+    {
+      "code": "SHEET-DATA-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A required Field is absent, null, or empty in a Record."
+    },
+    {
+      "code": "SHEET-DATA-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A unique Field contains duplicate non-Blank values in its Table."
+    },
+    {
+      "code": "SHEET-DATA-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A reference Field value does not resolve to a Record in its declared target Table."
+    },
+    {
+      "code": "SHEET-FORMULA-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A calculated Field formula does not conform to the Sheet Formula Language grammar."
+    },
+    {
+      "code": "SHEET-FORMULA-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A same-record formula Field reference does not resolve within the owning Table."
+    },
+    {
+      "code": "SHEET-FORMULA-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A table-column formula reference does not resolve to a Table and Field."
+    },
+    {
+      "code": "SHEET-FORMULA-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A named-range formula reference does not resolve to a declared named range."
+    },
+    {
+      "code": "SHEET-FORMULA-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A formula dependency graph contains a circular dependency."
+    },
+    {
+      "code": "SHEET-FORMULA-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A calculated Field contains stored values instead of a disposable calculation cache."
+    },
+    {
+      "code": "SHEET-VIEW-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "The selected default view does not resolve to exactly one declared built-in view."
     }
   ]
 }

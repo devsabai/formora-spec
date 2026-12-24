@@ -9,6 +9,7 @@ from lxml import etree, isoschematron
 
 from core_compatibility import CompatibilityError, parse_range, validate_dependency_graph, validate_root_compatibility
 from document_semantics import validate_document_semantics as check_document_semantics
+from sheet_semantics import validate_sheet_semantics as check_sheet_semantics
 
 ROOT = Path(__file__).resolve().parents[1]
 NS_SCH = {"sch": "http://purl.oclc.org/dsdl/schematron"}
@@ -69,6 +70,16 @@ def validate_document_semantics_fixture(path: Path, expected: bool) -> None:
     actual = not diagnostics
     if actual != expected:
         fail(f"Document semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}")
+
+
+def validate_sheet_semantics_fixture(path: Path, expected: bool) -> None:
+    root = parse(path).getroot()
+    if root.tag != "{urn:formora:sheet:1}sheet":
+        return
+    diagnostics = check_sheet_semantics(root)
+    actual = not diagnostics
+    if actual != expected:
+        fail(f"Sheet semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}")
 
 
 def main() -> None:
@@ -191,6 +202,7 @@ def main() -> None:
         validate_xsd(sheet_schema, path, True)
         validate_schematron(core_sch, path, True)
         validate_schematron(sheet_sch, path, True)
+        validate_sheet_semantics_fixture(path, True)
 
     validate_xsd(doc_schema, ROOT / "conformance/core/invalid-missing-core-range.xml", False)
     validate_schematron(core_sch, ROOT / "conformance/core/invalid-root-core-namespace.xml", False)
@@ -210,6 +222,11 @@ def main() -> None:
     validate_schematron(doc_sch, document_semantic_negatives[0], False)
     validate_schematron(doc_sch, document_semantic_negatives[1], False)
     validate_schematron(sheet_sch, ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
+    validate_sheet_semantics_fixture(ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
+    formula_cycle = ROOT / "conformance/sheet/invalid-formula-cycle.fsheet"
+    validate_xsd(sheet_schema, formula_cycle, True)
+    validate_schematron(sheet_sch, formula_cycle, True)
+    validate_sheet_semantics_fixture(formula_cycle, False)
 
     manifest = json.loads((ROOT / "conformance/manifest.json").read_text(encoding="utf-8"))
     for fixture in manifest.get("fixtures", []):

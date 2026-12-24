@@ -1,0 +1,20 @@
+{
+  "suiteVersion": "1.0.0",
+  "status": "draft",
+  "description": "Executable scalar formula conformance vectors for the Formora Sheet Formula Language 1.0 reference evaluator.",
+  "cases": [
+    {"id": "precedence-multiply-before-add", "formula": "1+2*3", "expected": "7"},
+    {"id": "precedence-parentheses", "formula": "(1+2)*3", "expected": "9"},
+    {"id": "power-right-associative", "formula": "2^3^2", "expected": "512"},
+    {"id": "unary-below-power", "formula": "-2^2", "expected": "-4"},
+    {"id": "negative-exponent", "formula": "2^-2", "expected": "0.25"},
+    {"id": "string-concatenation", "formula": "\"Form\"&\"ora\"", "expected": "Formora"},
+    {"id": "lazy-if", "formula": "IF(FALSE,1/0,5)", "expected": "5"},
+    {"id": "sum", "formula": "SUM(1,2,3)", "expected": "6"},
+    {"id": "average", "formula": "AVERAGE(2,4)", "expected": "3"},
+    {"id": "date", "formula": "DATE(2026,12,24)", "expected": "2026-12-24"},
+    {"id": "divide-by-zero", "formula": "1/0", "error": "#DIV/0!"},
+    {"id": "fractional-exponent", "formula": "2^1.5", "error": "#NUM!"},
+    {"id": "unknown-function", "formula": "UNSUPPORTED(1)", "error": "#NAME?"}
+  ]
+}
