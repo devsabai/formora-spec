@@ -1,0 +1,7 @@
+extension: sheet
+version: 1.0.0
+namespace: urn:formora:sheet:1
+dependencies:
+  - namespace: urn:formora:core:1
+    version-range: ">=1.0.0 <2.0.0"
+    required: true

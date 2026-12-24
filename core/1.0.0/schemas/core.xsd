@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:formora:core:1"
+           xmlns:core="urn:formora:core:1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+  <xs:annotation><xs:documentation>Formora Core XML Standard 1.0.0 structural schema. Semantic rules are supplemented by Schematron and the normative specification.</xs:documentation></xs:annotation>
+  <xs:simpleType name="uuid-v4"><xs:restriction base="xs:string"><xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="semver"><xs:restriction base="xs:string"><xs:pattern value="(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="version-range"><xs:restriction base="xs:token"><xs:minLength value="1"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="canonical-boolean"><xs:restriction base="xs:string"><xs:pattern value="true|false"/></xs:restriction></xs:simpleType>
+  <xs:element name="metadata">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="creator" type="xs:string" minOccurs="0"/>
+        <xs:element name="created-at" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="modified-at" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="last-modified-by" type="xs:string" minOccurs="0"/>
+        <xs:element name="application" type="xs:string" minOccurs="0"/>
+        <xs:element name="application-version" type="core:semver" minOccurs="0"/>
+        <xs:element name="title" type="xs:string" minOccurs="0"/>
+        <xs:element name="description" type="xs:string" minOccurs="0"/>
+        <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:anyAttribute namespace="##any" processContents="lax"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="extensions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="extension" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="namespace" type="xs:anyURI" use="required"/>
+            <xs:attribute name="version-range" type="core:version-range" use="required"/>
+            <xs:attribute name="required" type="core:canonical-boolean" use="required"/>
+            <xs:anyAttribute namespace="##any" processContents="lax"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:anyAttribute namespace="##any" processContents="lax"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

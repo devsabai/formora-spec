@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fs:sheet xmlns:fs="urn:formora:sheet:1"
+          xmlns:core="urn:formora:core:1"
+          id="550e8400-e29b-41d4-a716-446655440000"
+          format-version="1.0.0"
+          core-version-range="&gt;=1.0.0 &lt;2.0.0"
+          default-view="grid">
+  <core:metadata>
+    <core:created-at>2026-12-24T09:00:00Z</core:created-at>
+    <core:title>Project Tasks</core:title>
+    <core:description>Delivery work items</core:description>
+  </core:metadata>
+  <core:extensions/>
+  <fs:schema>
+    <fs:table id="550e8400-e29b-41d4-a716-446655440001" name="Tasks">
+      <fs:field id="550e8400-e29b-41d4-a716-446655440002" name="Title" type="text" required="true"/>
+      <fs:field id="550e8400-e29b-41d4-a716-446655440003" name="Status" type="enum">
+        <fs:options><fs:option id="todo" label="To do"/><fs:option id="doing" label="In progress"/><fs:option id="done" label="Done"/></fs:options>
+      </fs:field>
+      <fs:field id="550e8400-e29b-41d4-a716-446655440004" name="Start" type="date"/>
+      <fs:field id="550e8400-e29b-41d4-a716-446655440005" name="Due" type="date"/>
+      <fs:field id="550e8400-e29b-41d4-a716-446655440006" name="Progress" type="percent"/>
+    </fs:table>
+  </fs:schema>
+  <fs:data>
+    <fs:table-data table-ref="550e8400-e29b-41d4-a716-446655440001">
+      <fs:record id="550e8400-e29b-41d4-a716-446655440010">
+        <fs:value field-ref="550e8400-e29b-41d4-a716-446655440002">Design Login Page</fs:value>
+        <fs:value field-ref="550e8400-e29b-41d4-a716-446655440003">doing</fs:value>
+        <fs:value field-ref="550e8400-e29b-41d4-a716-446655440004">2026-12-20</fs:value>
+        <fs:value field-ref="550e8400-e29b-41d4-a716-446655440005">2026-12-25</fs:value>
+        <fs:value field-ref="550e8400-e29b-41d4-a716-446655440006">0.5</fs:value>
+      </fs:record>
+    </fs:table-data>
+  </fs:data>
+  <fs:views><fs:view id="550e8400-e29b-41d4-a716-446655440020" type="grid" name="Grid" table-ref="550e8400-e29b-41d4-a716-446655440001"><fs:config/></fs:view></fs:views>
+</fs:sheet>

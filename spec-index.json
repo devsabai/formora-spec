@@ -1,0 +1,12 @@
+{
+  "$schema": "spec-index.schema.json",
+  "schemaVersion": "1.0.0",
+  "specification": "Formora XML",
+  "repository": "https://github.com/devsabai/formora-spec",
+  "status": "draft",
+  "entries": [
+    {"id":"core","kind":"core","version":"1.0.0","status":"draft","namespace":"urn:formora:core:1","path":"core/1.0.0","specification":"core/1.0.0/specification.md","schemas":["core/1.0.0/schemas/core.xsd"],"schematron":["core/1.0.0/schematron/core.sch"],"dependencies":[],"compatibility":null},
+    {"id":"document","kind":"extension","version":"1.0.0","status":"draft","namespace":"urn:formora:document:1","path":"extensions/document/1.0.0","specification":"extensions/document/1.0.0/specification.md","schemas":["extensions/document/1.0.0/schemas/document.xsd"],"schematron":["extensions/document/1.0.0/schematron/document.sch"],"dependencies":[{"namespace":"urn:formora:core:1","versionRange":">=1.0.0 <2.0.0","required":true}],"compatibility":">=1.0.0 <2.0.0"},
+    {"id":"sheet","kind":"extension","version":"1.0.0","status":"draft","namespace":"urn:formora:sheet:1","path":"extensions/sheet/1.0.0","specification":"extensions/sheet/1.0.0/specification.md","schemas":["extensions/sheet/1.0.0/schemas/sheet.xsd"],"schematron":["extensions/sheet/1.0.0/schematron/sheet.sch"],"dependencies":[{"namespace":"urn:formora:core:1","versionRange":">=1.0.0 <2.0.0","required":true}],"compatibility":">=1.0.0 <2.0.0"}
+  ]
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fd:document xmlns:fd="urn:formora:document:1"
+             xmlns:core="urn:formora:core:1"
+             id="550e8400-e29b-41d4-a716-446655440100"
+             format-version="1.0.0"
+             core-version-range="&gt;=1.0.0 &lt;2.0.0">
+  <core:metadata>
+    <core:title>Project Requirements</core:title>
+    <core:created-at>2026-12-24T09:00:00Z</core:created-at>
+  </core:metadata>
+  <core:extensions/>
+  <fd:styles/>
+  <fd:numbering/>
+  <fd:sections>
+    <fd:section id="550e8400-e29b-41d4-a716-446655440101" start="next-page">
+      <fd:properties>
+        <fd:page-setup>
+          <fd:page-size preset="A4" width-mm="210" height-mm="297" orientation="portrait"/>
+          <fd:margins top-mm="25.4" right-mm="25.4" bottom-mm="25.4" left-mm="25.4"/>
+        </fd:page-setup>
+      </fd:properties>
+      <fd:headers/>
+      <fd:footers/>
+      <fd:body>
+        <fd:heading level="1">Introduction</fd:heading>
+        <fd:paragraph>This document describes the project requirements.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+  </fd:sections>
+</fd:document>
