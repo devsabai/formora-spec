@@ -2,15 +2,87 @@
   "suiteVersion": "1.0.0",
   "status": "draft",
   "fixtures": [
-    {"path":"core/valid-envelope.xml","expected":"valid","rules":["CORE-ROOT-001","CORE-ROOT-002","CORE-ROOT-003"]},
-    {"path":"core/invalid-missing-core-range.xml","expected":"invalid","rules":["CORE-ROOT-003"]},
-    {"path":"core/invalid-root-core-namespace.xml","expected":"invalid","rules":["CORE-ROOT-004"]},
-    {"path":"core/valid-extension-manifest.xml","expected":"valid","rules":["CORE-EXT-001"]},
-    {"path":"document/valid-basic.fdoc","expected":"valid","rules":["DOC-SEC-001"]},
-    {"path":"document/invalid-no-sections.fdoc","expected":"invalid","rules":["DOC-ROOT-002"]},
-    {"path":"sheet/valid-basic.fsheet","expected":"valid","rules":["SHEET-SCHEMA-001","SHEET-DATA-001","SHEET-VIEW-001"]},
-    {"path":"sheet/invalid-missing-table-data.fsheet","expected":"invalid","rules":["SHEET-DATA-001"]},
-    {"path":"preservation/unknown-content-roundtrip.xml","expected":"preserve","rules":["CORE-PRES-001","CORE-PRES-002","CORE-PRES-003"]},
-    {"path":"preservation/unsafe-doctype.xml","expected":"reject-or-disable-dtd","rules":["CORE-SEC-001"]}
+    {
+      "path": "core/valid-envelope.xml",
+      "expected": "valid",
+      "rules": [
+        "CORE-ROOT-001",
+        "CORE-ROOT-002",
+        "CORE-ROOT-003"
+      ]
+    },
+    {
+      "path": "core/invalid-missing-core-range.xml",
+      "expected": "invalid",
+      "rules": [
+        "CORE-ROOT-003"
+      ]
+    },
+    {
+      "path": "core/invalid-root-core-namespace.xml",
+      "expected": "invalid",
+      "rules": [
+        "CORE-ROOT-004"
+      ]
+    },
+    {
+      "path": "core/valid-extension-manifest.xml",
+      "expected": "valid",
+      "rules": [
+        "CORE-EXT-001"
+      ]
+    },
+    {
+      "path": "document/valid-basic.fdoc",
+      "expected": "valid",
+      "rules": [
+        "DOC-SEC-001"
+      ]
+    },
+    {
+      "path": "document/invalid-no-sections.fdoc",
+      "expected": "invalid",
+      "rules": [
+        "DOC-ROOT-002"
+      ]
+    },
+    {
+      "path": "sheet/valid-basic.fsheet",
+      "expected": "valid",
+      "rules": [
+        "SHEET-SCHEMA-001",
+        "SHEET-DATA-001",
+        "SHEET-VIEW-001"
+      ]
+    },
+    {
+      "path": "sheet/invalid-missing-table-data.fsheet",
+      "expected": "invalid",
+      "rules": [
+        "SHEET-DATA-001"
+      ]
+    },
+    {
+      "path": "preservation/unknown-content-roundtrip.xml",
+      "expected": "preserve",
+      "rules": [
+        "CORE-PRES-001",
+        "CORE-PRES-002",
+        "CORE-PRES-003"
+      ]
+    },
+    {
+      "path": "preservation/unsafe-doctype.xml",
+      "expected": "reject-or-disable-dtd",
+      "rules": [
+        "CORE-SEC-001"
+      ]
+    }
+  ],
+  "selectedDrafts": [
+    "urn:formora:core:1@1.0.0"
+  ],
+  "semanticVectors": [
+    "core/version-range-vectors.json"
   ]
 }

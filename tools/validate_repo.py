@@ -3,18 +3,15 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 from lxml import etree, isoschematron
 
+from core_compatibility import CompatibilityError, parse_range, validate_dependency_graph, validate_root_compatibility
+
 ROOT = Path(__file__).resolve().parents[1]
 NS_SCH = {"sch": "http://purl.oclc.org/dsdl/schematron"}
 NS_SVRL = {"svrl": "http://purl.oclc.org/dsdl/svrl"}
-RANGE_TOKEN = re.compile(
-    r"^(?:=|>=|>|<=|<)?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
-    r"(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
-)
 PARSER = etree.XMLParser(
     resolve_entities=False,
     load_dtd=False,
@@ -41,8 +38,11 @@ def parse(path: Path) -> etree._ElementTree:
 
 
 def check_range(value: str) -> bool:
-    tokens = value.split(" ")
-    return bool(tokens) and all(token and RANGE_TOKEN.fullmatch(token) for token in tokens)
+    try:
+        parse_range(value)
+        return True
+    except CompatibilityError:
+        return False
 
 
 def validate_xsd(schema: etree.XMLSchema, path: Path, expected: bool) -> None:
@@ -68,6 +68,24 @@ def main() -> None:
     if not schema_ref or not (ROOT / schema_ref).is_file():
         fail("spec-index.json must reference an existing JSON Schema.")
 
+    core_entries = [entry for entry in index.get("entries", []) if entry.get("kind") == "core"]
+    if len(core_entries) != 1:
+        fail("The index MUST contain exactly one Core artifact for this conformance run.")
+    core_entry = core_entries[0]
+    conformance_manifest = json.loads((ROOT / "conformance/manifest.json").read_text(encoding="utf-8"))
+    selected_drafts = conformance_manifest.get("selectedDrafts", [])
+    if not isinstance(selected_drafts, list) or any(not isinstance(item, str) for item in selected_drafts):
+        fail("conformance/manifest.json selectedDrafts MUST be a list of namespace@version strings.")
+    core_key = f"{core_entry['namespace']}@{core_entry['version']}"
+    if core_entry.get("status") == "draft" and core_key not in selected_drafts:
+        fail("The Core Draft used by repository fixtures MUST be explicitly selected.")
+    try:
+        dependency_warnings = validate_dependency_graph(ROOT, set(selected_drafts))
+    except CompatibilityError as exc:
+        fail(f"Extension dependency validation failed: {exc}")
+    for warning in dependency_warnings:
+        print(f"WARNING: {warning}")
+
     for entry in index.get("entries", []):
         if not (ROOT / entry["specification"]).is_file():
             fail(f"Index specification missing: {entry['specification']}")
@@ -75,6 +93,11 @@ def main() -> None:
             for relative in entry.get(key, []):
                 if not (ROOT / relative).is_file():
                     fail(f"Index artifact missing: {relative}")
+        dependency_manifest = entry.get("dependencyManifest")
+        if entry.get("kind") == "extension" and not dependency_manifest:
+            fail(f"Extension dependency manifest is not indexed: {entry['id']}")
+        if dependency_manifest and not (ROOT / dependency_manifest).is_file():
+            fail(f"Index dependency manifest missing: {dependency_manifest}")
 
     registry = json.loads((ROOT / "validation/error-codes/error-codes.json").read_text(encoding="utf-8"))
     codes = [item["code"] for item in registry.get("codes", [])]
@@ -106,7 +129,12 @@ def main() -> None:
             fail(f"Unexpected DOCTYPE in {path.relative_to(ROOT)}")
         for value in tree.xpath("//@core-version-range | //@version-range"):
             if not check_range(str(value)):
-                fail(f"Invalid Core version range {value!r} in {path.relative_to(ROOT)}")
+                fail(f"Invalid or unsatisfiable Core version range {value!r} in {path.relative_to(ROOT)}")
+        for value in tree.xpath("//@core-version-range"):
+            try:
+                validate_root_compatibility(str(value), core_entry["version"])
+            except CompatibilityError as exc:
+                fail(f"Core compatibility mismatch in {path.relative_to(ROOT)}: {exc}")
 
     schema_paths = [
         ROOT / "core/1.0.0/schemas/core.xsd",
@@ -160,6 +188,9 @@ def main() -> None:
     for fixture in manifest.get("fixtures", []):
         if not (ROOT / "conformance" / fixture["path"]).is_file():
             fail(f"Conformance fixture missing: {fixture['path']}")
+    for vector_path in manifest.get("semanticVectors", []):
+        if not (ROOT / "conformance" / vector_path).is_file():
+            fail(f"Semantic conformance vector file missing: {vector_path}")
 
     print(f"PASS: index, registry, {parsed_count} XML-family files, four XSDs, three Schematron sets, and positive/negative fixtures.")
     print("NOTE: Preservation round-trip behavior still requires a real Reader/Writer implementation harness.")

@@ -52,6 +52,22 @@
     {"code":"SHEET-VIEW-001","severity":"error","status":"active","owner":"sheet","meaning":"Sheet must contain exactly one Grid view."},
     {"code":"SHEET-VIEW-002","severity":"error","status":"active","owner":"sheet","meaning":"Sheet declares an unsupported view type."},
     {"code":"SHEET-VIEW-003","severity":"error","status":"active","owner":"sheet","meaning":"A built-in view type occurs more than once."},
-    {"code":"SHEET-VIEW-004","severity":"error","status":"active","owner":"sheet","meaning":"A view table reference does not resolve."}
+    {"code":"SHEET-VIEW-004","severity":"error","status":"active","owner":"sheet","meaning":"A view table reference does not resolve."},
+    {"code":"CORE-VERSION-004","severity":"error","status":"active","owner":"core","meaning":"A Core version range is syntactically valid but has no satisfying SemVer version."},
+    {"code":"CORE-VERSION-005","severity":"error","status":"active","owner":"core","meaning":"The selected Core version does not satisfy the document's declared compatibility range."},
+    {"code":"CORE-DEP-005","severity":"error","status":"active","owner":"core","meaning":"A dependency manifest identity does not match its registry entry."},
+    {"code":"CORE-DEP-006","severity":"error","status":"active","owner":"core","meaning":"A dependency namespace is duplicated or cannot be resolved to an eligible artifact."},
+    {"code":"CORE-DEP-007","severity":"error","status":"active","owner":"core","meaning":"A dependency version range is invalid, unsatisfiable, or does not match an eligible artifact."},
+    {"code":"CORE-DEP-008","severity":"error","status":"active","owner":"core","meaning":"A Draft dependency artifact was not explicitly selected for the current operation."},
+    {"code":"CORE-DEP-009","severity":"error","status":"active","owner":"core","meaning":"Dependency resolution is ambiguous because eligible artifacts have equal SemVer precedence."},
+    {"code":"CORE-DEP-010","severity":"error","status":"active","owner":"core","meaning":"The transitive extension dependency graph contains a cycle."},
+    {"code":"CORE-DEP-011","severity":"warning","status":"active","owner":"core","meaning":"An optional dependency is unavailable; its content must remain semantically preserved."},
+    {"code":"CORE-VERSION-002","severity":"error","status":"active","owner":"core","meaning":"The selected runtime Core version does not satisfy the root Core compatibility range."},
+    {"code":"CORE-VERSION-003","severity":"error","status":"active","owner":"core","meaning":"The file cannot be safely modified because its Core compatibility declaration is invalid or unsatisfied."},
+    {"code":"CORE-DEP-001","severity":"error","status":"active","owner":"core","meaning":"An extension release is missing its required dependency manifest."},
+    {"code":"CORE-DEP-002","severity":"error","status":"active","owner":"core","meaning":"An extension dependency manifest declares a self-dependency."},
+    {"code":"CORE-DEP-003","severity":"error","status":"active","owner":"core","meaning":"The transitive extension dependency graph contains a cycle."},
+    {"code":"CORE-DEP-004","severity":"error","status":"active","owner":"core","meaning":"A required extension dependency is unavailable or outside its declared version range."},
+    {"code":"CORE-DEP-012","severity":"error","status":"active","owner":"core","meaning":"The machine-readable registry dependency summary does not match the extension dependency manifest."}
   ]
 }

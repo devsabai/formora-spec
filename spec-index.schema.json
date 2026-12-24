@@ -3,30 +3,139 @@
   "$id": "https://formora.dev/spec-index.schema.json",
   "title": "Formora Specification Index",
   "type": "object",
-  "required": ["schemaVersion", "specification", "repository", "status", "entries"],
+  "required": [
+    "schemaVersion",
+    "specification",
+    "repository",
+    "status",
+    "entries"
+  ],
   "properties": {
-    "schemaVersion": {"type": "string"},
-    "specification": {"const": "Formora XML"},
-    "repository": {"type": "string", "format": "uri"},
-    "status": {"enum": ["draft", "released"]},
+    "schemaVersion": {
+      "type": "string"
+    },
+    "specification": {
+      "const": "Formora XML"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "released"
+      ]
+    },
     "entries": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "kind", "version", "status", "namespace", "path", "specification", "schemas", "schematron", "dependencies"],
+        "required": [
+          "id",
+          "kind",
+          "version",
+          "status",
+          "namespace",
+          "path",
+          "specification",
+          "schemas",
+          "schematron",
+          "dependencies"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "kind": {"enum": ["core", "extension"]},
-          "version": {"type": "string"},
-          "status": {"enum": ["draft", "released", "deprecated", "retired"]},
-          "namespace": {"type": "string"},
-          "path": {"type": "string"},
-          "specification": {"type": "string"},
-          "schemas": {"type": "array", "items": {"type": "string"}},
-          "schematron": {"type": "array", "items": {"type": "string"}},
-          "dependencies": {"type": "array"},
-          "compatibility": {"type": ["string", "null"]}
-        }
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "core",
+              "extension"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "released",
+              "deprecated",
+              "retired"
+            ]
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "specification": {
+            "type": "string"
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schematron": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "namespace",
+                "versionRange",
+                "required"
+              ],
+              "properties": {
+                "namespace": {
+                  "type": "string"
+                },
+                "versionRange": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "compatibility": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dependencyManifest": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "extension"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "dependencyManifest"
+              ]
+            }
+          }
+        ]
       }
     }
   }

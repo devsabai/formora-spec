@@ -73,29 +73,49 @@ The following is the canonical envelope shape (extension payload omitted):
 
 ## 4. Semantic Version and compatibility range
 
-Format versions follow Semantic Versioning 2.0.0. Comparison follows SemVer precedence; build metadata does not affect precedence.
+Format versions follow Semantic Versioning 2.0.0 (SemVer). A version MUST contain exactly three numeric core components: `MAJOR.MINOR.PATCH`. Core components MUST NOT contain leading zeroes. Optional prerelease and build identifiers are dot-separated non-empty ASCII alphanumeric/hyphen identifiers. Numeric prerelease identifiers MUST NOT contain leading zeroes; build identifiers may. Comparison follows SemVer precedence; build metadata does not affect precedence.
 
-Core Version Range 1.0 is deliberately constrained to avoid ecosystem-specific range interpretation:
+### 4.1 Core Version Range 1.0 grammar
 
-- A range is one or more comparator clauses separated by one or more ASCII spaces.
-- Each comparator is one of `=`, `>`, `>=`, `<`, or `<=`, immediately followed by a complete SemVer version.
-- If the operator is omitted, the comparator means exact equality.
-- All clauses are ANDed.
-- Empty ranges, commas, OR operators, wildcards, hyphen ranges, tilde, caret, partial versions, and implicit prerelease matching are invalid.
-- Prerelease versions are compared using SemVer precedence. A prerelease is not considered compatible with a stable range unless a comparator explicitly names a prerelease with the same major/minor/patch tuple.
-- A range is valid only if at least one SemVer version can satisfy all clauses.
+Core Version Range 1.0 is an intersection (logical AND) of one or more comparators:
+
+```ebnf
+range       = comparator, { " ", { " " }, comparator } ;
+comparator  = [ operator ], semver ;
+operator    = "=" | ">" | ">=" | "<" | "<=" ;
+semver      = core, [ "-", prerelease ], [ "+", build ] ;
+core        = numeric, ".", numeric, ".", numeric ;
+prerelease  = identifier, { ".", identifier } ;
+build       = identifier, { ".", identifier } ;
+identifier  = ( letter | digit | "-" ), { letter | digit | "-" } ;
+numeric     = "0" | nonzero-digit, { digit } ;
+```
+
+The separator is one or more ASCII space characters (U+0020). Tabs, line breaks, commas, OR operators, wildcards, hyphen ranges, tilde, caret, partial versions, and empty comparators are invalid. If the operator is omitted, it means exact equality. All comparators MUST be satisfied.
+
+A candidate prerelease version is eligible only if at least one comparator explicitly contains a prerelease version with the same MAJOR.MINOR.PATCH tuple. Once eligible, it MUST satisfy every comparator by normal SemVer precedence. Stable candidates are not subject to this prerelease admission rule.
+
+A range is valid only if at least one SemVer version can satisfy it. Syntactic validity alone is insufficient.
 
 Examples:
-- Valid: `>=1.0.0 <2.0.0`
-- Valid: `=1.0.0`
-- Valid: `>=1.2.0 <=1.9.4`
+- Valid: `>=1.0.0 <2.0.0`, `=1.0.0`, `>=1.2.0 <=1.9.4`
+- Valid: `>=1.1.0-beta <2.0.0`
 - Invalid: `^1.0.0`, `1.0`, `>=1.0.0 || <2.0.0`, `>=1.0.0, <2.0.0`
+- Unsatisfiable: `>1.0.0 <1.0.1`, `>1.0.0 <=1.0.0`
 
-**CORE-VERSION-001** A consumer MUST parse ranges using this grammar and MUST NOT substitute a package-manager-specific range dialect.
+### 4.2 Compatibility evaluation
 
-**CORE-VERSION-002** A consumer MUST verify that its supported Core version satisfies the file's declared range before editing.
+A consumer MUST parse the complete range and compare versions using SemVer precedence, not lexical string ordering. Build metadata MUST be ignored for precedence.
+
+**CORE-VERSION-001** A consumer MUST use this grammar, not a package-manager-specific range dialect.
+
+**CORE-VERSION-002** Before editing, a consumer MUST verify that the selected runtime Core version satisfies the root `core-version-range`.
 
 **CORE-VERSION-003** An invalid or unsatisfied Core range MUST prevent modification of the file.
+
+**CORE-VERSION-004** A syntactically valid but unsatisfiable range MUST be rejected.
+
+**CORE-VERSION-005** SemVer comparison MUST implement numeric and non-numeric prerelease precedence and ignore build metadata.
 
 ## 5. Core metadata vocabulary
 
@@ -145,7 +165,7 @@ The extension owning the root is implicit and MUST NOT be redundantly declared a
 
 ## 7. Extension dependency declarations
 
-Each published extension MUST provide a machine-readable dependency manifest alongside its specification. The initial YAML representation is:
+Each extension MUST publish a machine-readable `dependency.yaml` manifest alongside its specification. Its identity MUST exactly match the extension's registry entry:
 
 ```yaml
 extension: document
@@ -157,15 +177,56 @@ dependencies:
     required: true
 ```
 
-The manifest declares the extension identity/version and a list of namespace, version-range, and required tuples. Dependencies MUST resolve to published or explicitly selected draft artifacts. Cycles are prohibited. Implementations MUST detect cycles before relying on dependency semantics. Dependency order is topological; a graph with a cycle is invalid.
+The manifest uses a restricted UTF-8 YAML 1.2 profile: block mappings/sequences only, no aliases, anchors, tags, flow collections, or multiline scalars. The dependency range MUST be double-quoted and required MUST be an unquoted boolean. Its top-level mapping contains exactly `extension`, `version`, `namespace`, and `dependencies`. Each dependency mapping contains exactly `namespace`, `version-range`, and `required`. The latter MUST be a YAML boolean. Duplicate keys and unsupported YAML features MUST be rejected; implementations MUST use a safe, non-executing YAML parser.
+
+### 7.1 Artifact selection and resolution
+
+A dependency resolves to an artifact with the declared namespace and a version satisfying its range. Released artifacts are eligible automatically. A Draft artifact is eligible only when the consumer explicitly selects that exact namespace and version for the current operation. Presence in a repository or index MUST NOT implicitly select a Draft.
+
+If multiple eligible artifacts match, select the highest SemVer-precedence version. Build metadata does not affect precedence. If multiple artifacts have equal precedence (for example, differing only by build metadata), reject the ambiguous selection.
+
+Resolution is transitive: each selected dependency's own manifest MUST also be resolved. The resulting graph MUST be acyclic. Cycle detection MUST occur before dependent semantics are used. Traversal and selection MUST be deterministic and MUST NOT depend on filesystem enumeration order.
+
+### 7.2 Required and optional dependencies
+
+A missing or out-of-range required dependency makes the dependent extension unavailable for conforming editing. The implementation MUST stop editing content whose interpretation depends on it and report a stable diagnostic.
+
+A missing or out-of-range optional dependency does not by itself prevent editing supported content. Content belonging to that unavailable dependency MUST nevertheless be preserved semantically. If preservation cannot be guaranteed, the implementation MUST refuse a destructive save. The `required` flag never authorizes deleting dependency data.
+
+An unresolved optional dependency MUST be reported as a warning or stronger when preservation is at risk. An unresolved required dependency MUST be an error.
+
+### 7.3 Dependency graph algorithm
+
+1. Validate manifest identity, field types, namespace uniqueness, and range satisfiability.
+2. Resolve dependencies against eligible released artifacts and explicitly selected Draft artifacts.
+3. Recursively load and validate each resolved artifact's dependency manifest.
+4. Add a directed edge from each dependent artifact to its dependency.
+5. Reject self-dependencies, duplicates, unresolved required dependencies, ambiguous selections, and cycles.
+6. Process the acyclic graph in deterministic topological order, with dependencies available before dependents.
 
 **CORE-DEP-001** Every extension release MUST publish its dependency manifest.
 
 **CORE-DEP-002** An extension MUST NOT depend on itself.
 
-**CORE-DEP-003** The extension dependency graph MUST be acyclic.
+**CORE-DEP-003** The dependency graph MUST be acyclic.
 
-**CORE-DEP-004** An unsatisfied required dependency prevents conforming editing of content that depends on it.
+**CORE-DEP-004** An unsatisfied required dependency prevents conforming editing of dependent content.
+
+**CORE-DEP-005** A dependency manifest identity MUST match the extension ID, version, and namespace in the registry.
+
+**CORE-DEP-006** Dependency namespaces MUST be unique within a manifest and resolve to an eligible artifact.
+
+**CORE-DEP-007** Dependency ranges MUST be valid, satisfiable, and evaluated using Core Version Range rules.
+
+**CORE-DEP-008** A Draft dependency MUST be explicitly selected for the current operation.
+
+**CORE-DEP-009** The highest matching SemVer-precedence version MUST be selected; equal-precedence ambiguity MUST be rejected.
+
+**CORE-DEP-010** Resolution MUST be transitive and MUST reject cycles before dependent semantics are used.
+
+**CORE-DEP-011** An unavailable optional dependency MAY be bypassed only for supported content when semantic preservation is guaranteed.
+
+**CORE-DEP-012** If the machine-readable registry duplicates dependency information, that summary MUST exactly match the authoritative dependency manifest.
 
 ## 8. Core data types
 
