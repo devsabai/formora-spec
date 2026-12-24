@@ -77,12 +77,51 @@
       "rules": [
         "CORE-SEC-001"
       ]
+    },
+    {
+      "path": "document/valid-advanced.fdoc",
+      "expected": "valid",
+      "rules": [
+        "DOC-PAGE-002",
+        "DOC-STYLE-006",
+        "DOC-TABLE-008"
+      ]
+    },
+    {
+      "path": "document/invalid-broken-reference.fdoc",
+      "expected": "invalid",
+      "rules": [
+        "DOC-REF-001"
+      ]
+    },
+    {
+      "path": "document/invalid-unsafe-asset.fdoc",
+      "expected": "invalid",
+      "rules": [
+        "DOC-ASSET-001"
+      ]
+    },
+    {
+      "path": "document/invalid-style-cycle.fdoc",
+      "expected": "invalid",
+      "rules": [
+        "DOC-STYLE-007"
+      ]
+    },
+    {
+      "path": "document/invalid-table-grid.fdoc",
+      "expected": "invalid",
+      "rules": [
+        "DOC-TABLE-010",
+        "DOC-TABLE-011"
+      ]
     }
   ],
   "selectedDrafts": [
     "urn:formora:core:1@1.0.0"
   ],
   "semanticVectors": [
-    "core/version-range-vectors.json"
+    "core/version-range-vectors.json",
+    "document/semantic-vectors.json"
   ]
 }

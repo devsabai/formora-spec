@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc:document xmlns:doc="urn:formora:document:1" xmlns:core="urn:formora:core:1"
+              id="00000000-0000-4000-8000-000000000001"
+              format-version="1.0.0" core-version-range="&gt;=1.0.0 &lt;2.0.0">
+  <core:metadata>
+    <core:created-at>2026-12-24T10:00:00Z</core:created-at>
+    <core:title>Document Extension Conformance</core:title>
+  </core:metadata>
+  <core:extensions/>
+  <doc:properties>
+    <doc:page-setup>
+      <doc:page-size preset="A4" width-mm="210" height-mm="297" orientation="portrait"/>
+      <doc:margins top-mm="20" right-mm="20" bottom-mm="20" left-mm="20"/>
+      <doc:column-layout count="1" spacing-mm="0"/>
+      <doc:page-numbering mode="restart" start-at="1" format="decimal"/>
+    </doc:page-setup>
+  </doc:properties>
+  <doc:styles>
+    <doc:style id="00000000-0000-4000-8000-000000000020" name="Body" kind="paragraph" based-on="builtin:normal">
+      <doc:format font-family="Noto Sans" font-size-pt="11" alignment="justify" spacing-after-mm="3"/>
+    </doc:style>
+    <doc:style id="00000000-0000-4000-8000-000000000021" name="Emphasis" kind="character">
+      <doc:format font-style="italic" color="#204060"/>
+    </doc:style>
+    <doc:style id="00000000-0000-4000-8000-000000000022" name="Grid" kind="table">
+      <doc:format border-color="#808080" border-width-mm="0.2" border-style="solid"/>
+    </doc:style>
+    <doc:style id="00000000-0000-4000-8000-000000000023" name="Grid Cell" kind="cell">
+      <doc:format padding-mm="1.5"/>
+    </doc:style>
+  </doc:styles>
+  <doc:numbering>
+    <doc:definition id="00000000-0000-4000-8000-000000000030" name="Decimal List">
+      <doc:level level="1" format="decimal" start-at="1" suffix="." marker-indent-mm="0" text-indent-mm="5"/>
+    </doc:definition>
+  </doc:numbering>
+  <doc:citation-sources>
+    <doc:source id="00000000-0000-4000-8000-000000000040" type="book">
+      <doc:author>Example Author</doc:author>
+      <doc:title>Portable Document Models</doc:title>
+      <doc:publisher>Example Press</doc:publisher>
+      <doc:issued>2024-01-01</doc:issued>
+    </doc:source>
+  </doc:citation-sources>
+  <doc:sections>
+    <doc:section id="00000000-0000-4000-8000-000000000002" start="next-page" name="Main">
+      <doc:properties>
+        <doc:page-rules>
+          <doc:page-rule selector="first">
+            <doc:page-setup><doc:margins top-mm="25"/></doc:page-setup>
+          </doc:page-rule>
+          <doc:page-rule selector="boundary" boundary-ref="00000000-0000-4000-8000-000000000011">
+            <doc:page-setup><doc:margins left-mm="25"/></doc:page-setup>
+          </doc:page-rule>
+        </doc:page-rules>
+      </doc:properties>
+      <doc:headers>
+        <doc:header variant="default">
+          <doc:paragraph>Conformance — <doc:page-number/></doc:paragraph>
+        </doc:header>
+      </doc:headers>
+      <doc:footers><doc:footer variant="default"/></doc:footers>
+      <doc:body>
+        <doc:heading id="00000000-0000-4000-8000-000000000004" level="1">Overview</doc:heading>
+        <doc:paragraph id="00000000-0000-4000-8000-000000000003" style-ref="00000000-0000-4000-8000-000000000020">
+          A <doc:bold style-ref="00000000-0000-4000-8000-000000000021">portable</doc:bold> document with
+          <doc:reference target-ref="00000000-0000-4000-8000-000000000008" display="label">a table</doc:reference>,
+          <doc:cross-reference target-ref="00000000-0000-4000-8000-000000000004">its heading</doc:cross-reference>,
+          <doc:hyperlink href="https://example.org/specification">an external link</doc:hyperlink>,
+          <doc:citation source-ref="00000000-0000-4000-8000-000000000040" locator="p. 12"/>,
+          <doc:footnote-ref target-ref="00000000-0000-4000-8000-000000000012"/>.
+          <doc:bookmark id="00000000-0000-4000-8000-000000000005" name="overview"/>
+          <doc:index-entry main="Document" subentry="Conformance"/>
+        </doc:paragraph>
+        <doc:list id="00000000-0000-4000-8000-000000000006" definition-ref="00000000-0000-4000-8000-000000000030">
+          <doc:list-item id="00000000-0000-4000-8000-000000000007"><doc:paragraph>First item</doc:paragraph></doc:list-item>
+          <doc:list-item><doc:paragraph>Second item</doc:paragraph></doc:list-item>
+        </doc:list>
+        <doc:table id="00000000-0000-4000-8000-000000000008" style-ref="00000000-0000-4000-8000-000000000022">
+          <doc:caption>Example grid</doc:caption>
+          <doc:table-properties layout="fixed" width-mm="120"/>
+          <doc:columns><doc:column index="1" width-mm="60"/><doc:column index="2" width-mm="60"/></doc:columns>
+          <doc:row kind="header" repeat-on-pages="true">
+            <doc:cell style-ref="00000000-0000-4000-8000-000000000023" vertical-alignment="middle"><doc:paragraph>Key</doc:paragraph></doc:cell>
+            <doc:cell><doc:paragraph>Value</doc:paragraph></doc:cell>
+          </doc:row>
+          <doc:row kind="body">
+            <doc:cell><doc:paragraph>A</doc:paragraph></doc:cell>
+            <doc:cell><doc:paragraph>B</doc:paragraph></doc:cell>
+          </doc:row>
+        </doc:table>
+        <doc:image id="00000000-0000-4000-8000-000000000009" asset="assets/diagram.png" alt="A sample architecture diagram" width-mm="80" height-mm="45"/>
+        <doc:text-box id="00000000-0000-4000-8000-000000000010" width-mm="80" height-mm="30">
+          <doc:paragraph>Text Box content</doc:paragraph>
+        </doc:text-box>
+        <doc:table-of-contents title="Contents" min-level="1" max-level="3"/>
+        <doc:index title="Index" locale="en"/>
+        <doc:bibliography style="apa-7" title="References"/>
+        <doc:page-break id="00000000-0000-4000-8000-000000000011"/>
+        <doc:section-break/>
+      </doc:body>
+      <doc:footnotes>
+        <doc:footnote id="00000000-0000-4000-8000-000000000012">
+          <doc:paragraph>A footnote record.</doc:paragraph>
+        </doc:footnote>
+      </doc:footnotes>
+    </doc:section>
+    <doc:section id="00000000-0000-4000-8000-000000000013" start="odd-page" name="Appendix">
+      <doc:headers><doc:header variant="default" link-to-previous="true"/></doc:headers>
+      <doc:body><doc:heading level="1">Appendix</doc:heading><doc:paragraph>Additional material.</doc:paragraph></doc:body>
+    </doc:section>
+  </doc:sections>
+</doc:document>

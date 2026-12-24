@@ -8,6 +8,7 @@ from pathlib import Path
 from lxml import etree, isoschematron
 
 from core_compatibility import CompatibilityError, parse_range, validate_dependency_graph, validate_root_compatibility
+from document_semantics import validate_document_semantics as check_document_semantics
 
 ROOT = Path(__file__).resolve().parents[1]
 NS_SCH = {"sch": "http://purl.oclc.org/dsdl/schematron"}
@@ -58,6 +59,16 @@ def validate_schematron(schematron: isoschematron.Schematron, path: Path, expect
         report = schematron.validation_report
         failures = report.xpath("//svrl:failed-assert/@id", namespaces=NS_SVRL) if report is not None else []
         fail(f"Schematron expectation mismatch for {path.relative_to(ROOT)}: expected {expected}; failed rules={failures}")
+
+
+def validate_document_semantics_fixture(path: Path, expected: bool) -> None:
+    root = parse(path).getroot()
+    if root.tag != "{urn:formora:document:1}document":
+        return
+    diagnostics = check_document_semantics(root)
+    actual = not diagnostics
+    if actual != expected:
+        fail(f"Document semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}")
 
 
 def main() -> None:
@@ -164,6 +175,7 @@ def main() -> None:
         ROOT / "conformance/core/valid-envelope.xml",
         ROOT / "conformance/core/valid-extension-manifest.xml",
         ROOT / "conformance/document/valid-basic.fdoc",
+        ROOT / "conformance/document/valid-advanced.fdoc",
         ROOT / "conformance/preservation/unknown-content-roundtrip.xml",
     ]
     sheet_positive = [
@@ -174,6 +186,7 @@ def main() -> None:
         validate_xsd(doc_schema, path, True)
         validate_schematron(core_sch, path, True)
         validate_schematron(doc_sch, path, True)
+        validate_document_semantics_fixture(path, True)
     for path in sheet_positive:
         validate_xsd(sheet_schema, path, True)
         validate_schematron(core_sch, path, True)
@@ -181,7 +194,21 @@ def main() -> None:
 
     validate_xsd(doc_schema, ROOT / "conformance/core/invalid-missing-core-range.xml", False)
     validate_schematron(core_sch, ROOT / "conformance/core/invalid-root-core-namespace.xml", False)
-    validate_schematron(doc_sch, ROOT / "conformance/document/invalid-no-sections.fdoc", False)
+    no_sections = ROOT / "conformance/document/invalid-no-sections.fdoc"
+    validate_xsd(doc_schema, no_sections, False)
+    validate_schematron(doc_sch, no_sections, False)
+    validate_document_semantics_fixture(no_sections, False)
+    document_semantic_negatives = [
+        ROOT / "conformance/document/invalid-broken-reference.fdoc",
+        ROOT / "conformance/document/invalid-unsafe-asset.fdoc",
+        ROOT / "conformance/document/invalid-style-cycle.fdoc",
+        ROOT / "conformance/document/invalid-table-grid.fdoc",
+    ]
+    for path in document_semantic_negatives:
+        validate_xsd(doc_schema, path, True)
+        validate_document_semantics_fixture(path, False)
+    validate_schematron(doc_sch, document_semantic_negatives[0], False)
+    validate_schematron(doc_sch, document_semantic_negatives[1], False)
     validate_schematron(sheet_sch, ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
 
     manifest = json.loads((ROOT / "conformance/manifest.json").read_text(encoding="utf-8"))

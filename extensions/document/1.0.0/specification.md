@@ -1,93 +1,213 @@
 # Formora Document Extension 1.0.0
 
-- Status: Draft — initial public specification candidate
+- Status: Draft — complete content-model candidate; pending conformance and independent review
 - Extension version: 1.0.0
-- Namespace: `urn:formora:document:1`
-- File extension: `.fdoc`
-- Required dependency: Core `>=1.0.0 <2.0.0`
-- Source baseline: application repository Document Format 1.0 design specification
+- Namespace: urn:formora:document:1
+- File extension: .fdoc
+- Required dependency: Core >=1.0.0 <2.0.0
+- Source baseline: application repository Document Format 1.0 design specification and ADR-011/ADR-023
 
-## 1. Purpose
+## 1. Purpose and scope
 
-The Document Extension defines a portable, flow-based rich document model. A Document is one XML file with exactly one `document` root. It is not an application document object requiring a Formora runtime.
+The Document Extension defines a portable, flow-based rich-document data model. A .fdoc file is one XML document with exactly one Document root. XML is the canonical source of truth; pagination, line wrapping, generated page numbers, and generated navigation output are derived results.
 
-The extension retains the agreed Document 1.0 capability baseline: sections, page setup/layout, headers/footers, text and block content, tables, images, text boxes, references, bookmarks, citations, generated navigation, styles, numbering, and explicit page/section breaks. Rendering algorithms that do not affect canonical data meaning remain implementation-defined.
+Document 1.0 includes sections, page setup/layout, headers/footers, paragraphs/headings, inline formatting, lists/numbering, quotes, images, text boxes, tables, bookmarks/references/hyperlinks, footnotes, citations/bibliography, table of contents, index, styles, and explicit page/section breaks. Nested Text Boxes, Endnotes, collaboration annotations, comments, suggestions, macros, arbitrary code, and live external entities are excluded.
 
-## 2. Envelope and root
+## 2. Envelope and root content order
 
-The root expanded name is `{urn:formora:document:1}document`. Required unqualified attributes:
-- `id`: Core UUID v4, stable for the logical Document.
-- `format-version`: SemVer; this release is `1.0.0`.
-- `core-version-range`: Core Version Range; this release requires `>=1.0.0 <2.0.0`.
+The root expanded name is {urn:formora:document:1}document. Required unqualified attributes:
+- id: UUID v4 identifying the logical Document; preserved for the Document lifetime.
+- format-version: SemVer; this release is 1.0.0.
+- core-version-range: Core Version Range; this release requires >=1.0.0 <2.0.0.
 
-The root declares `xmlns:core="urn:formora:core:1"` and contains exactly one required `core:metadata`, an optional `core:extensions`, and extension payload in this order: `styles?`, `numbering?`, `sections`.
+The root declares the Core namespace and contains these children in this exact order:
+1. Exactly one core:metadata.
+2. Zero or one core:extensions.
+3. Zero or one doc:properties (Document default page setup).
+4. Zero or one doc:styles.
+5. Zero or one doc:numbering.
+6. Zero or one doc:citation-sources.
+7. Exactly one doc:sections containing one or more doc:section elements.
 
-The Core metadata container is required to preserve the former required Document metadata region. No particular metadata field is mandatory in Document 1.0. The former extension-local `metadata` container in pre-publication examples is replaced by `core:metadata`.
+A present styles or numbering container may be empty. A present citation-sources container MUST contain at least one source. The Core metadata vocabulary is defined by Core, not duplicated in this extension.
 
-## 3. Identity and references
+## 3. Identity and referenceability
 
-- Root Document ID is UUID v4 and stable for the Document lifetime.
-- Addressable Document elements carry stable UUID v4 IDs. The 1.0 model identifies sections, bookmarks, and referenceable content targets as addressable; the extension's referenceability table is authoritative.
-- Existing IDs are preserved when content is edited or moved.
-- A copied logical object receives a new ID for itself and copied addressable descendants.
-- IDs are unique within one Document.
-- References target stable IDs, never page number, display position, or text label.
-- Deleting a referenced target must leave references detectably broken; never silently retarget.
+The root Document id is mandatory. Element IDs are on-demand: an eligible element receives an id when it first becomes a reference target. Existing IDs MUST be preserved when content is edited or moved. Copying a logical object creates new IDs for the copied object and copied addressable descendants; it MUST NOT duplicate source IDs. IDs are opaque UUID v4 values and MUST be unique within the Document.
 
-## 4. Document content model
+| Target | ID rule | Supported reference |
+|---|---|---|
+| Section | Optional; required when referenced | Generic reference, cross-reference |
+| Paragraph, heading | Optional; required when referenced | Generic reference; heading also cross-reference |
+| List and list-item | Optional; required when referenced | Generic reference; list-item also cross-reference |
+| Image, text-box, table | Optional; required when referenced | Generic reference; image/table also cross-reference |
+| Bookmark | Required | Generic reference, cross-reference, hyperlink |
+| Page-break | Optional; required when used by a page-rule | Generic reference, internal hyperlink, page-rule |
+| Footnote | Required | footnote-ref only |
+| Custom style, numbering definition, citation source | Required | Their typed style/definition/source reference only |
+| Table row and cell | Not addressable in 1.0 | No direct reference |
 
-| Element | Cardinality | Meaning |
-|---|---:|---|
-| `styles` | 0..1 | Reusable paragraph, character, table, and cell styles |
-| `numbering` | 0..1 | Reusable list/numbering definitions |
-| `sections` | 1 | Ordered sections; at least one |
+A generic reference and internal hyperlink target an addressable content element. A cross-reference may target only a Section, Heading, List Item, Image, Table, or Bookmark. A footnote-ref targets a Footnote in the same Section. A citation targets a citation source. A style-ref targets a built-in or custom style; definition-ref targets a numbering definition; continue-from targets an earlier List instance. References MUST NOT use page numbers, display positions, or text labels as identity.
 
-Each `section` may define section start behavior, page properties, headers, footers, and a body. Header/footer content reuses supported document block and inline constructs. Header/footer variants include default, first-page, odd-page, and even-page; link-to-previous inheritance is supported.
+Deleting a referenced target MUST NOT silently delete or retarget its references. The unresolved reference remains detectable and is a validation error until explicitly repaired.
 
-Block categories include heading, paragraph, list, list-item, quote, image, text-box, table, bookmark, page-break, section-break, table-of-contents, index, index-entry, and footnote. Inline categories include text, bold, italic, underline, code, hyperlink, reference, citation, and footnote-reference.
+## 4. Structural content model
 
-The current XSD validates the shared envelope and root content sequence. It intentionally does not claim exhaustive validation of every nested block/inline content model. Those detailed content models and semantic constraints remain Draft requirements and must be completed before a normative release. Nested Text Box is excluded from 1.0.
+| Parent | Child | Cardinality and order | Content |
+|---|---|---|---|
+| document | core:metadata | 1, first | Core metadata |
+| document | core:extensions | 0..1, second | Core extension manifest |
+| document | properties | 0..1 | Document default page setup |
+| document | styles | 0..1 | Custom style definitions |
+| document | numbering | 0..1 | List numbering definitions |
+| document | citation-sources | 0..1 | Structured citation sources |
+| document | sections | 1, last | One or more Sections |
+| sections | section | 1..n | Section content |
+| section | properties | 0..1, first | Section page overrides and page rules |
+| section | headers | 0..1 | Header variants |
+| section | footers | 0..1 | Footer variants |
+| section | body | 1 | Ordered block content |
+| section | footnotes | 0..1, last | Section footnotes |
+| body | block element | 0..n | Supported block vocabulary |
+| paragraph/heading | format | 0..1, first | Direct formatting |
+| paragraph/heading | inline content | 0..n | Text and inline elements |
+| list | list-item | 1..n | List items |
+| list-item/quote/cell/text-box/footnote | block element | Per type | Nested supported blocks |
+| table | caption, table-properties, columns, row | Optional singletons then 1..n rows | Table structure |
+| row | cell | 1..n | Grid cells |
+| cell | format, block element | Optional format then 0..n blocks | Cell content |
+| text-box | restricted block element | 1..n | No nested Text Box |
+| headers | header | 0..4 | At most one per variant |
+| footers | footer | 0..4 | At most one per variant |
+| footnotes | footnote | 1..n | Footnote records |
+| citation-sources | source | 1..n | Citation source records |
 
-## 5. Tables, images, and text boxes
+A Section's children MUST follow properties, headers, footers, body, footnotes order. Body block elements are paragraph, heading, list, quote, image, text-box, table, table-of-contents, index, bibliography, page-break, section-break, and extension-content. page-break and section-break are body-level blocks only. A section-break is an authored boundary marker, MUST be the final block in its Section body, and MUST be followed by another Section; the following Section's start attribute determines the next section's start behavior.
 
-Tables contain ordered rows and cells, and support header/footer rows, caption, nested tables, spans, dimensions, alignment, padding, backgrounds, borders, fixed/auto layout, repeated header rows, and row pagination controls. Span ranges and row/column occupancy must be semantically valid.
+## 5. Paragraphs, headings, and inline content
 
-Image elements reference binary assets; image bytes are not embedded in Document XML. Supported media include PNG, JPEG, GIF, WebP, and SVG. Properties include dimensions, aspect ratio, crop, rotation, flip, opacity, alt text, caption, border, and placement/wrapping. Asset references are relative to an authorized Project asset area. Absolute paths, traversal outside that area, and implicit network retrieval are prohibited.
+Paragraph and Heading content is mixed XML content: literal character data and zero or more inline elements. An optional format child MUST be first. Heading requires level 1 through 6. Both may carry an on-demand id and a paragraph style-ref. Inline formatting wrappers, hyperlinks, references, cross-references, and index-entry markers may carry a character style-ref.
 
-A text box is a container, not a scalar string. It may contain supported paragraphs, headings, lists, images, and tables. Nested text boxes are excluded from 1.0.
+Inline elements:
+- text: explicit text wrapper; literal XML character data is also permitted.
+- bold, italic, underline, code: recursively contain inline content.
+- hyperlink: exactly one of href or target-ref. External href schemes are limited to http, https, and mailto. Opening an external link is an explicit user action; validation MUST NOT fetch it.
+- reference and cross-reference: target-ref is required; display is text, label, number, title, page, or label-number-title-page.
+- bookmark: empty anchor with required id and optional name.
+- footnote-ref: empty marker with required target-ref to a Footnote in the same Section.
+- citation: empty marker with required source-ref and optional locator, prefix, suffix, suppress-author.
+- index-entry: marker with required main and optional subentry, see, and see-also.
+- tab and line-break: empty inline controls.
+- page-number, total-pages, date-time: generated fields. page-number and total-pages are permitted only in Header/Footer content.
 
-## 6. Page setup and layout
+Inline wrappers preserve their child order. A serializer MUST NOT flatten formatting boundaries if doing so changes meaning.
 
-Page setup may be specified at Document default, Section override, or explicit Page override. Child values override only explicitly set properties; other properties inherit. Reset removes the override.
+## 6. Lists and numbering
 
-Supported properties include paper presets (ISO A0–A6, ISO B series, Letter, Legal, Tabloid, and custom dimensions), orientation, margins, gutter, page color/border, columns and spacing, header/footer distance and dimensions, and page numbering.
+A numbering container holds zero or more definitions. Each definition has a required UUID id, unique name, and one to nine levels. Levels are numbered consecutively from 1 and define format, marker-text, start-at, prefix, suffix, marker-indent-mm, text-indent-mm, font-family, and color.
 
-Canonical physical units for page geometry are millimeters. UI display units do not alter stored physical values. Flow layout is default; positioned layout is available for supported objects. Page-position rules and explicit page boundaries are distinct. Visual pagination and renderer geometry are not canonical identities.
+Marker formats are bullet, decimal, lower-alpha, upper-alpha, lower-roman, upper-roman, and custom. custom requires marker-text. Other formats MUST NOT use marker-text. Numbering definitions are independent of List instances so that multiple lists can reuse one definition.
 
-## 7. Styles, numbering, and references
+A List requires definition-ref and contains one or more List Items. List Items contain one or more supported nested blocks and may contain nested Lists. Nested List/Quote/Cell content excludes page-break, section-break, table-of-contents, index, and bibliography. Optional List attributes are id, style-ref, start-at, restart, and continue-from. continue-from MUST target an earlier List instance with an id; it is mutually exclusive with restart=true and start-at. start-at is used only when beginning or restarting a sequence. A List copy is a new instance and MUST NOT inherit the source instance id.
 
-Character and paragraph formatting are separate. Properties include font family/fallback, size, weight, style, color/highlight, alignment, line height, letter/word spacing, paragraph spacing, indentation, and tab stops.
+## 7. Styles and direct formatting
 
-Built-in styles include Normal, Title, Subtitle, and Heading 1–6. Document-defined styles may inherit from one base style; cycles are invalid. Direct formatting overrides only explicitly specified properties.
+Styles are stored inside the Document. A custom style has required UUID id, name, kind (paragraph, character, table, cell), one format child, and optional based-on. Paragraph, Heading, List, TOC, and Index use paragraph styles; inline formatting wrappers, hyperlinks, references, cross-references, and index-entry use character styles; Table uses table styles; Cell uses cell styles. Image and Text Box do not use style-ref. Style names are unique within a kind. based-on resolves to exactly one custom style or one built-in style and inheritance MUST be acyclic.
 
-List definitions are separate from list instances. Supported markers include bullets, Arabic, alphabetic, Roman, and custom text. Numbering supports nested levels, start/restart/continue behavior, prefixes/suffixes, and per-level formatting.
+Built-in style references are builtin:normal, builtin:title, builtin:subtitle, and builtin:heading-1 through builtin:heading-6. Built-ins are implicit and MUST NOT be redefined in styles. Custom styles are referenced by their UUID id.
 
-References are stable-ID links to supported targets. Cross references may display target label/number, title, and computed current page. Page values are derived by layout and must not be persisted as authoritative identity. Bookmarks are explicit stable-ID anchors. Hyperlinks may target internal bookmarks or external HTTP(S)/mailto destinations. External destinations are untrusted data and open only through explicit user action; validation does not fetch them. Citation sources, in-text citations, bibliography, table of contents, and index structures are represented as document data.
+A format element contains only explicitly overridden properties. Supported properties are font-family, font-fallback, font-size-pt, font-weight (normal, bold, or 100–900), font-style (normal or italic), color, highlight-color, underline (none, single, double, dotted), alignment, line-height, letter-spacing-pt, word-spacing-pt, spacing-before-mm, spacing-after-mm, indent-first-line-mm, indent-left-mm, indent-right-mm, keep-with-next, keep-lines-together, background, border-color, border-width-mm, border-style, and padding-mm. Character-only, paragraph-only, table-only, and cell-only property applicability is defined by style kind; a validator MUST reject properties outside the style kind's allowed set.
 
-## 8. Validation and error handling
+Direct formatting on an element overrides only the properties it explicitly supplies; all other values inherit from its style and applicable defaults. Formatting is locale-independent.
 
-A conforming Document validator checks exactly one Core metadata and sections container, at least one section, ordering and singleton cardinality, unique IDs, valid section/page/header/footer/body structure, table row/cell spans, references/bookmark targets, style inheritance cycles, numbering definitions, safe Project-relative asset paths, page measurements/enumerations, and unknown-content preservation.
+## 8. Tables
 
-A structural XSD pass is not sufficient to prove all semantic rules. See the Document Schematron and conformance fixtures. The nested Document content model and comprehensive semantic checks remain release-blocking work.
+A Table contains optional caption, optional table-properties, optional columns, and one or more rows. A table MUST contain at least one body row. Rows have required kind header, body, or footer; header rows precede body rows and footer rows follow all other rows. Only header rows may set repeat-on-pages=true. Row attributes include height-mm, allow-split, and repeat-on-pages.
 
-## 9. Compatibility and migration
+A Cell may contain an optional format followed by zero or more supported nested blocks; page/section breaks and generated TOC/index/bibliography blocks are prohibited in Cells. Cell attributes include row-span and column-span (positive integers, default 1), width-mm, height-mm, alignment, vertical-alignment (top, middle, bottom), and style-ref. Rows and cells are not referenceable in 1.0.
 
-Document versioning is independent from Core and Sheet. This release requires Core `>=1.0.0 <2.0.0`. A reader MUST NOT silently migrate or change `format-version`. A newer unsupported major or unsatisfied Core range prevents editing. Older supported versions may be saved without introducing unsupported constructs. Migration, when separately supported, is explicit, previewed, validated, and must not be lossy.
+Table properties include layout auto or fixed, width-mm, alignment, indent-mm, border-color, border-width-mm, and border-style. Fixed layout requires an explicit columns collection. Column indexes start at 1, are consecutive and unique; each column has a positive width-mm.
 
-## 10. Artifacts
+The table grid is evaluated top-to-bottom. Each cell occupies a rectangle of row-span by column-span beginning at the first unoccupied column in its row. Cell rectangles MUST NOT overlap, MUST remain within the table row/column bounds, and MUST NOT leave unoccupied holes in the rectangular grid. A row-span MUST NOT cross from header to body or body to footer. When columns are omitted, the grid width is the maximum occupied column count and every row MUST fill that grid through cells or active row spans. Nested Tables are permitted inside Cells.
 
-- [Document example](examples/basic.fdoc)
-- [Document XSD](schemas/document.xsd)
-- [Document Schematron](schematron/document.sch)
-- [Changelog](changelog.md)
-- [Conformance fixtures](../../../conformance/document/README.md)
+## 9. Images and assets
+
+An Image references an external binary asset; image bytes are not embedded in Document XML. Asset paths are relative to the Project and MUST begin with assets/. Absolute paths, URI schemes, backslashes, traversal segments, and paths outside the Project asset area are prohibited. Supported formats are PNG, JPEG, GIF, WebP, and SVG. SVG is untrusted data and MUST be sanitized or rendered in a non-executable mode; scripts, external entities, external resources, and event handlers MUST NOT execute or be fetched.
+
+Image attributes include asset (required), alt, decorative, width-mm, height-mm, crop-top/right/bottom/left (0..1 fractions), rotation-deg (0 inclusive to 360 exclusive), flip-horizontal, flip-vertical, opacity (0..1), anchor (inline, paragraph, page), wrap (inline, square, tight, top-bottom, behind-text, in-front-of-text), x-mm, y-mm, z-index, id, and style-ref. Non-decorative images require non-empty alt text. An inline anchor uses inline wrapping. Paragraph/page anchors use a non-inline wrapping mode. Caption is an optional inline-content child.
+
+If an asset is missing, the Image element remains in the source and a diagnostic is reported; the element MUST NOT be silently deleted. Renderer geometry and crop rendering algorithms are implementation-defined, but the authored values remain canonical.
+
+## 10. Text Boxes
+
+A Text Box is a block container, not a scalar string. It contains one or more paragraph, heading, list, quote, image, table, or extension-content blocks. Nested Text Boxes, page-break, section-break, footnote, table-of-contents, index, and bibliography are prohibited inside a Text Box.
+
+Attributes include id, style-ref, anchor (inline, paragraph, page), wrap, width-mm, height-mm, min-width-mm, max-width-mm, min-height-mm, max-height-mm, auto-fit, overflow (visible, clip, shrink), x-mm, y-mm, and z-index. Minimum dimensions MUST NOT exceed corresponding maximum dimensions. Positioned geometry is measured in millimeters. Collision resolution, text overflow and auto-fit algorithms are implementation-defined; the source attributes are not.
+
+## 11. Page setup and layout inheritance
+
+Page setup may be defined at Document default, Section override, or Section page-rule level. Inheritance is property-level: a child overrides only attributes/elements it explicitly supplies; all other properties inherit from the nearest applicable parent. Removing an override restores the inherited value.
+
+A page-setup contains zero or one of each: page-size, margins, column-layout, page-color, page-border, page-numbering. It MUST override at least one property. All lengths and positions use millimeters. Font sizes use points. Colors use #RRGGBB or #RRGGBBAA sRGB notation.
+
+page-size declares either a standard preset or preset=custom with width-mm and height-mm. Standard presets are ISO A0–A6, ISO B0–B6, Letter, Legal, and Tabloid. Portrait dimensions are:
+- A0 841×1189, A1 594×841, A2 420×594, A3 297×420, A4 210×297, A5 148×210, A6 105×148 mm.
+- B0 1000×1414, B1 707×1000, B2 500×707, B3 353×500, B4 250×353, B5 176×250, B6 125×176 mm.
+- Letter 215.9×279.4, Legal 215.9×355.6, Tabloid 279.4×431.8 mm.
+Landscape swaps width and height. If dimensions accompany a standard preset, they MUST equal the preset dimensions after orientation. Custom dimensions MUST be positive.
+
+margins may override top-mm, right-mm, bottom-mm, left-mm, and gutter-mm independently. Values are nonnegative; effective content width and height MUST remain positive. column-layout has count 1–12 and spacing-mm. page-color is a color value. page-border has color, width-mm, style, and padding-mm. page-numbering has mode continue or restart, start-at, format decimal/lower-roman/upper-roman/lower-alpha/upper-alpha, visible, prefix, and suffix. restart requires start-at; continue forbids start-at.
+
+A Section may contain page-rules. Each page-rule has selector first, odd, even, or boundary and one page-setup child. first/odd/even refer to page position within that Section. boundary requires boundary-ref to an identified page-break in the same Section and applies to the page following that break. Other selectors MUST NOT have boundary-ref. A selector may appear at most once; boundary targets MUST be unique. Matching precedence is boundary, then first, then odd/even. Page rules override the Section setup property-by-property.
+
+Section start is next-page (default), continuous, odd-page, or even-page. page-break creates an authored page boundary; automatic pagination is a renderer result and is not serialized. section-break is the authored boundary before the following Section. Rendered page numbers are not stable identities.
+
+## 12. Headers and Footers
+
+Headers and Footers are separate from Body but reuse supported block and inline content. Each optional headers/footers container contains zero to four variants: default, first-page, odd-page, even-page. A variant MUST occur at most once per Section.
+
+A header/footer has required variant and optional link-to-previous (default false). When link-to-previous=true, it MUST contain no local content, the Section MUST NOT be the first Section, and the immediately preceding Section MUST have the same variant in the corresponding header/footer container. When false or omitted, the region uses its own content; it does not implicitly inherit.
+
+Header/Footer blocks are paragraph, heading, list, quote, image, text-box, table, and extension-content. Page-number, total-pages, date-time, references, hyperlinks, and tab stops are supported inline. Page/section breaks, footnotes, generated TOC, index, and bibliography are not allowed in Header/Footer. Layout includes height via content, header/footer distance from page edge, columns via paragraph tab stops, alignment, border and background.
+
+## 13. Footnotes, citations, bibliography, TOC, and index
+
+Footnotes are stored in a Section-level footnotes container after body. Each footnote has required UUID id and one or more supported non-Text-Box blocks; nested Text Boxes, page/section breaks, and generated TOC/index/bibliography blocks are prohibited. footnote-ref is an inline marker and MUST target a footnote in the same Section. Footnote content MUST NOT contain another footnote reference. Footnote numbering and placement are generated by layout; Endnotes are excluded from 1.0.
+
+citation-sources is a Document-level collection. Each source has required UUID id, required type (book, journal-article, webpage, conference-paper, report, thesis, dataset, other), required title, and optional author, editor, container-title, publisher, publisher-place, issued, accessed, volume, issue, pages, edition, doi, url, isbn, issn, institution, report-number, language, note, and short-title. A citation source is canonical data; citation output is derived. In-text citation uses source-ref, optional locator, prefix, suffix, and suppress-author. Initial citation styles are apa-7, mla-8, chicago-17-author-date, and custom.
+
+bibliography is a generated block with required style and optional title. It MUST NOT serialize generated bibliography entries as authoritative source content. Its entries are regenerated from citation-sources and in-text citations.
+
+table-of-contents is a generated block with optional title, min-level (default 1), max-level (default 6), show-page-numbers (default true), hyperlinks (default true), and style-ref. It is generated from eligible headings. index is a generated block with optional title, locale, and style-ref; it is generated from explicit index-entry markers. Generated TOC, index, bibliography, and page numbers are derived output and MUST be refreshed from canonical source rather than treated as fixed authored page data.
+
+## 14. Extension points and unknown content
+
+Document 1.0 defines two explicit extension points:
+- extension-content is a block-level wrapper containing one or more elements from namespaces declared in core:extensions.
+- extension-inline is an inline wrapper containing one or more elements from namespaces declared in core:extensions.
+
+The namespace URI of each extension child MUST be declared in core:extensions. Extension content MUST remain at its original extension point and preserve namespace URI, element/attribute names and values, significant text, child order, comments, processing instructions, and CDATA character content. Prefixes and insignificant whitespace may change only when semantics are unchanged. If a reader/writer cannot guarantee semantic preservation, it MUST refuse a potentially lossy save. Unknown content is never permission to discard data.
+
+Foreign attributes from declared extensions may appear on Document elements. An implementation MUST preserve them even when it does not interpret them.
+
+## 15. Validation and error handling
+
+XSD validates the explicit structural content model, required attributes, enumerations, primitive types, and child order. Schematron validates singleton/cardinality rules, IDs, references, styles, numbering, page rules, image paths/accessibility, Text Box restrictions, table ordering/spans, citations, generated content, and extension namespace declarations. The table-grid occupancy algorithm in Section 8 is normative and requires semantic validation beyond XSD.
+
+Stable Document diagnostics are registered in the public Error Code Registry. A validation report identifies the stable code, severity, message, and affected element/location. A missing asset or broken reference is retained in source and reported. Validation MUST NOT fetch external hyperlinks or assets.
+
+## 16. Compatibility and migration
+
+Document versioning is independent of Core and Sheet. A reader MUST verify the root core-version-range and the Document format-version before editing. A newer unsupported major, invalid version, or unsatisfied Core range prevents editing. A compatible older Document may be saved without changing format-version or introducing unsupported constructs.
+
+Migration is explicit, previewed, validated, and recoverable. Opening a file MUST NOT silently migrate it. Forward or backward migration MUST preserve Document ID, existing addressable IDs, references, unknown content, and semantic data; if complete preservation cannot be guaranteed, migration is rejected.
+
+## 17. Conformance artifacts
+
+- Document XSD: schemas/document.xsd
+- Document Schematron: schematron/document.sch
+- Example: examples/basic.fdoc
+- Conformance fixtures: ../../../conformance/document/README.md
+- Changelog: changelog.md
+
+The schemas and tests are executable artifacts for this Draft. A passing structural/schema suite does not replace the preservation-capable Writer round-trip requirement in WP-5 or the independent implementation review in WP-7.

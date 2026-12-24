@@ -2,72 +2,978 @@
   "registryVersion": "1.0.0",
   "status": "draft",
   "codes": [
-    {"code":"CORE-ROOT-001","severity":"error","status":"active","owner":"core","meaning":"Root identity is missing or invalid."},
-    {"code":"CORE-ROOT-002","severity":"error","status":"active","owner":"core","meaning":"Root extension format version is missing or invalid."},
-    {"code":"CORE-ROOT-003","severity":"error","status":"active","owner":"core","meaning":"Core compatibility range is missing or invalid."},
-    {"code":"CORE-ROOT-004","severity":"error","status":"active","owner":"core","meaning":"The root element is not in its owning extension namespace."},
-    {"code":"CORE-VERSION-001","severity":"error","status":"active","owner":"core","meaning":"Core version range does not follow the Core 1.0 grammar or cannot be satisfied."},
-    {"code":"CORE-EXT-001","severity":"error","status":"active","owner":"core","meaning":"The owning extension is redundantly declared in the extension manifest."},
-    {"code":"CORE-EXT-005","severity":"error","status":"active","owner":"core","meaning":"An extension declaration is missing its namespace."},
-    {"code":"CORE-EXT-005-DUP","severity":"error","status":"active","owner":"core","meaning":"An extension namespace is declared more than once."},
-    {"code":"CORE-EXT-006","severity":"error","status":"active","owner":"core","meaning":"An extension namespace identifier is not an absolute URI."},
-    {"code":"CORE-META-003","severity":"error","status":"active","owner":"core","meaning":"A Core metadata date-time has no explicit timezone."},
-    {"code":"CORE-PRES-001","severity":"error","status":"active","owner":"core","meaning":"The operation cannot guarantee semantic preservation of unknown XML content."},
-    {"code":"CORE-PRES-002","severity":"error","status":"active","owner":"core","meaning":"Comments or processing instructions were not preserved."},
-    {"code":"CORE-PRES-003","severity":"error","status":"active","owner":"core","meaning":"CDATA character content was changed or lost."},
-    {"code":"CORE-SEC-001","severity":"error","status":"active","owner":"core","meaning":"Unsafe DTD or entity processing was enabled or detected."},
-    {"code":"CORE-VAL-001","severity":"error","status":"active","owner":"core","meaning":"Validation could not be completed or reported according to the declared profile."},
-    {"code":"DOC-ROOT-001","severity":"error","status":"active","owner":"document","meaning":"Document format version is unsupported or invalid."},
-    {"code":"DOC-ROOT-002","severity":"error","status":"active","owner":"document","meaning":"Document does not contain exactly one sections container."},
-    {"code":"DOC-ROOT-003","severity":"error","status":"active","owner":"document","meaning":"Document singleton containers are duplicated."},
-    {"code":"DOC-ROOT-004","severity":"error","status":"active","owner":"document","meaning":"Core metadata or extension manifest cardinality is invalid."},
-    {"code":"DOC-ORDER-001","severity":"error","status":"active","owner":"document","meaning":"Document styles container is out of canonical order."},
-    {"code":"DOC-ORDER-002","severity":"error","status":"active","owner":"document","meaning":"Document numbering container is out of canonical order."},
-    {"code":"DOC-SEC-001","severity":"error","status":"active","owner":"document","meaning":"Document must contain at least one section."},
-    {"code":"DOC-ID-001","severity":"error","status":"active","owner":"document","meaning":"Document contains duplicate logical identifiers."},
-    {"code":"SHEET-ROOT-001","severity":"error","status":"active","owner":"sheet","meaning":"Sheet format version is unsupported or invalid."},
-    {"code":"SHEET-ROOT-002","severity":"error","status":"active","owner":"sheet","meaning":"Sheet schema, data, or views container is missing or duplicated."},
-    {"code":"SHEET-ROOT-003","severity":"error","status":"active","owner":"sheet","meaning":"Sheet Core metadata/title or extension manifest cardinality is invalid."},
-    {"code":"SHEET-ROOT-004","severity":"error","status":"active","owner":"sheet","meaning":"Sheet default-view value is invalid."},
-    {"code":"SHEET-ROOT-005","severity":"error","status":"active","owner":"sheet","meaning":"Sheet top-level containers are not in canonical order."},
-    {"code":"SHEET-ROOT-006","severity":"error","status":"active","owner":"sheet","meaning":"Root default-view does not match a declared view."},
-    {"code":"SHEET-ROOT-007","severity":"error","status":"active","owner":"sheet","meaning":"Core metadata is not positioned before Sheet payload and extension manifest."},
-    {"code":"SHEET-ROOT-008","severity":"error","status":"active","owner":"sheet","meaning":"Core extension manifest is not positioned before Sheet payload."},
-    {"code":"SHEET-ROOT-009","severity":"error","status":"active","owner":"sheet","meaning":"Optional presentation/analysis containers do not follow views."},
-    {"code":"SHEET-ROOT-010","severity":"error","status":"active","owner":"sheet","meaning":"Rules container occurs after analysis or references."},
-    {"code":"SHEET-ROOT-011","severity":"error","status":"active","owner":"sheet","meaning":"Analysis container occurs after references."},
-    {"code":"SHEET-SCHEMA-001","severity":"error","status":"active","owner":"sheet","meaning":"Sheet schema contains no table definition."},
-    {"code":"SHEET-SCHEMA-002","severity":"error","status":"active","owner":"sheet","meaning":"Sheet table names are not unique after case-insensitive normalization."},
-    {"code":"SHEET-SCHEMA-003","severity":"error","status":"active","owner":"sheet","meaning":"A Sheet table contains no field definitions."},
-    {"code":"SHEET-SCHEMA-004","severity":"error","status":"active","owner":"sheet","meaning":"Field names are not unique within a table after case-insensitive normalization."},
-    {"code":"SHEET-SCHEMA-005","severity":"error","status":"active","owner":"sheet","meaning":"A field type is not supported by Sheet 1.0."},
-    {"code":"SHEET-OPTION-001","severity":"error","status":"active","owner":"sheet","meaning":"Enum option token is missing or duplicated within its field."},
-    {"code":"SHEET-DATA-001","severity":"error","status":"active","owner":"sheet","meaning":"Sheet data does not contain exactly one table-data for each table."},
-    {"code":"SHEET-DATA-002","severity":"error","status":"active","owner":"sheet","meaning":"A table reference does not resolve."},
-    {"code":"SHEET-DATA-003","severity":"error","status":"active","owner":"sheet","meaning":"A value does not identify its field."},
-    {"code":"SHEET-DATA-004","severity":"error","status":"active","owner":"sheet","meaning":"A value field reference does not resolve within its owning table."},
-    {"code":"SHEET-DATA-005","severity":"error","status":"active","owner":"sheet","meaning":"A table has duplicate table-data entries."},
-    {"code":"SHEET-DATA-006","severity":"error","status":"active","owner":"sheet","meaning":"A record contains duplicate values for one field."},
-    {"code":"SHEET-ID-001","severity":"error","status":"active","owner":"sheet","meaning":"Sheet contains duplicate addressable logical identifiers."},
-    {"code":"SHEET-VIEW-001","severity":"error","status":"active","owner":"sheet","meaning":"Sheet must contain exactly one Grid view."},
-    {"code":"SHEET-VIEW-002","severity":"error","status":"active","owner":"sheet","meaning":"Sheet declares an unsupported view type."},
-    {"code":"SHEET-VIEW-003","severity":"error","status":"active","owner":"sheet","meaning":"A built-in view type occurs more than once."},
-    {"code":"SHEET-VIEW-004","severity":"error","status":"active","owner":"sheet","meaning":"A view table reference does not resolve."},
-    {"code":"CORE-VERSION-004","severity":"error","status":"active","owner":"core","meaning":"A Core version range is syntactically valid but has no satisfying SemVer version."},
-    {"code":"CORE-VERSION-005","severity":"error","status":"active","owner":"core","meaning":"The selected Core version does not satisfy the document's declared compatibility range."},
-    {"code":"CORE-DEP-005","severity":"error","status":"active","owner":"core","meaning":"A dependency manifest identity does not match its registry entry."},
-    {"code":"CORE-DEP-006","severity":"error","status":"active","owner":"core","meaning":"A dependency namespace is duplicated or cannot be resolved to an eligible artifact."},
-    {"code":"CORE-DEP-007","severity":"error","status":"active","owner":"core","meaning":"A dependency version range is invalid, unsatisfiable, or does not match an eligible artifact."},
-    {"code":"CORE-DEP-008","severity":"error","status":"active","owner":"core","meaning":"A Draft dependency artifact was not explicitly selected for the current operation."},
-    {"code":"CORE-DEP-009","severity":"error","status":"active","owner":"core","meaning":"Dependency resolution is ambiguous because eligible artifacts have equal SemVer precedence."},
-    {"code":"CORE-DEP-010","severity":"error","status":"active","owner":"core","meaning":"The transitive extension dependency graph contains a cycle."},
-    {"code":"CORE-DEP-011","severity":"warning","status":"active","owner":"core","meaning":"An optional dependency is unavailable; its content must remain semantically preserved."},
-    {"code":"CORE-VERSION-002","severity":"error","status":"active","owner":"core","meaning":"The selected runtime Core version does not satisfy the root Core compatibility range."},
-    {"code":"CORE-VERSION-003","severity":"error","status":"active","owner":"core","meaning":"The file cannot be safely modified because its Core compatibility declaration is invalid or unsatisfied."},
-    {"code":"CORE-DEP-001","severity":"error","status":"active","owner":"core","meaning":"An extension release is missing its required dependency manifest."},
-    {"code":"CORE-DEP-002","severity":"error","status":"active","owner":"core","meaning":"An extension dependency manifest declares a self-dependency."},
-    {"code":"CORE-DEP-003","severity":"error","status":"active","owner":"core","meaning":"The transitive extension dependency graph contains a cycle."},
-    {"code":"CORE-DEP-004","severity":"error","status":"active","owner":"core","meaning":"A required extension dependency is unavailable or outside its declared version range."},
-    {"code":"CORE-DEP-012","severity":"error","status":"active","owner":"core","meaning":"The machine-readable registry dependency summary does not match the extension dependency manifest."}
+    {
+      "code": "CORE-ROOT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Root identity is missing or invalid."
+    },
+    {
+      "code": "CORE-ROOT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Root extension format version is missing or invalid."
+    },
+    {
+      "code": "CORE-ROOT-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Core compatibility range is missing or invalid."
+    },
+    {
+      "code": "CORE-ROOT-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The root element is not in its owning extension namespace."
+    },
+    {
+      "code": "CORE-VERSION-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Core version range does not follow the Core 1.0 grammar or cannot be satisfied."
+    },
+    {
+      "code": "CORE-EXT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The owning extension is redundantly declared in the extension manifest."
+    },
+    {
+      "code": "CORE-EXT-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An extension declaration is missing its namespace."
+    },
+    {
+      "code": "CORE-EXT-005-DUP",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An extension namespace is declared more than once."
+    },
+    {
+      "code": "CORE-EXT-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An extension namespace identifier is not an absolute URI."
+    },
+    {
+      "code": "CORE-META-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A Core metadata date-time has no explicit timezone."
+    },
+    {
+      "code": "CORE-PRES-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The operation cannot guarantee semantic preservation of unknown XML content."
+    },
+    {
+      "code": "CORE-PRES-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Comments or processing instructions were not preserved."
+    },
+    {
+      "code": "CORE-PRES-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "CDATA character content was changed or lost."
+    },
+    {
+      "code": "CORE-SEC-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Unsafe DTD or entity processing was enabled or detected."
+    },
+    {
+      "code": "CORE-VAL-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Validation could not be completed or reported according to the declared profile."
+    },
+    {
+      "code": "DOC-ROOT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document format version is unsupported or invalid."
+    },
+    {
+      "code": "DOC-ROOT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document does not contain exactly one sections container."
+    },
+    {
+      "code": "DOC-ROOT-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document singleton containers are duplicated."
+    },
+    {
+      "code": "DOC-ROOT-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Core metadata or extension manifest cardinality is invalid."
+    },
+    {
+      "code": "DOC-ORDER-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document styles container is out of canonical order."
+    },
+    {
+      "code": "DOC-ORDER-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document numbering container is out of canonical order."
+    },
+    {
+      "code": "DOC-SEC-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document must contain at least one section."
+    },
+    {
+      "code": "DOC-ID-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document contains duplicate logical identifiers."
+    },
+    {
+      "code": "SHEET-ROOT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet format version is unsupported or invalid."
+    },
+    {
+      "code": "SHEET-ROOT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet schema, data, or views container is missing or duplicated."
+    },
+    {
+      "code": "SHEET-ROOT-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet Core metadata/title or extension manifest cardinality is invalid."
+    },
+    {
+      "code": "SHEET-ROOT-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet default-view value is invalid."
+    },
+    {
+      "code": "SHEET-ROOT-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet top-level containers are not in canonical order."
+    },
+    {
+      "code": "SHEET-ROOT-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Root default-view does not match a declared view."
+    },
+    {
+      "code": "SHEET-ROOT-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Core metadata is not positioned before Sheet payload and extension manifest."
+    },
+    {
+      "code": "SHEET-ROOT-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Core extension manifest is not positioned before Sheet payload."
+    },
+    {
+      "code": "SHEET-ROOT-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Optional presentation/analysis containers do not follow views."
+    },
+    {
+      "code": "SHEET-ROOT-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Rules container occurs after analysis or references."
+    },
+    {
+      "code": "SHEET-ROOT-011",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Analysis container occurs after references."
+    },
+    {
+      "code": "SHEET-SCHEMA-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet schema contains no table definition."
+    },
+    {
+      "code": "SHEET-SCHEMA-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet table names are not unique after case-insensitive normalization."
+    },
+    {
+      "code": "SHEET-SCHEMA-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A Sheet table contains no field definitions."
+    },
+    {
+      "code": "SHEET-SCHEMA-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Field names are not unique within a table after case-insensitive normalization."
+    },
+    {
+      "code": "SHEET-SCHEMA-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A field type is not supported by Sheet 1.0."
+    },
+    {
+      "code": "SHEET-OPTION-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Enum option token is missing or duplicated within its field."
+    },
+    {
+      "code": "SHEET-DATA-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet data does not contain exactly one table-data for each table."
+    },
+    {
+      "code": "SHEET-DATA-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A table reference does not resolve."
+    },
+    {
+      "code": "SHEET-DATA-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A value does not identify its field."
+    },
+    {
+      "code": "SHEET-DATA-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A value field reference does not resolve within its owning table."
+    },
+    {
+      "code": "SHEET-DATA-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A table has duplicate table-data entries."
+    },
+    {
+      "code": "SHEET-DATA-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A record contains duplicate values for one field."
+    },
+    {
+      "code": "SHEET-ID-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet contains duplicate addressable logical identifiers."
+    },
+    {
+      "code": "SHEET-VIEW-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet must contain exactly one Grid view."
+    },
+    {
+      "code": "SHEET-VIEW-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet declares an unsupported view type."
+    },
+    {
+      "code": "SHEET-VIEW-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A built-in view type occurs more than once."
+    },
+    {
+      "code": "SHEET-VIEW-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A view table reference does not resolve."
+    },
+    {
+      "code": "CORE-VERSION-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A Core version range is syntactically valid but has no satisfying SemVer version."
+    },
+    {
+      "code": "CORE-VERSION-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The selected Core version does not satisfy the document's declared compatibility range."
+    },
+    {
+      "code": "CORE-DEP-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A dependency manifest identity does not match its registry entry."
+    },
+    {
+      "code": "CORE-DEP-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A dependency namespace is duplicated or cannot be resolved to an eligible artifact."
+    },
+    {
+      "code": "CORE-DEP-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A dependency version range is invalid, unsatisfiable, or does not match an eligible artifact."
+    },
+    {
+      "code": "CORE-DEP-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A Draft dependency artifact was not explicitly selected for the current operation."
+    },
+    {
+      "code": "CORE-DEP-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Dependency resolution is ambiguous because eligible artifacts have equal SemVer precedence."
+    },
+    {
+      "code": "CORE-DEP-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The transitive extension dependency graph contains a cycle."
+    },
+    {
+      "code": "CORE-DEP-011",
+      "severity": "warning",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An optional dependency is unavailable; its content must remain semantically preserved."
+    },
+    {
+      "code": "CORE-VERSION-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The selected runtime Core version does not satisfy the root Core compatibility range."
+    },
+    {
+      "code": "CORE-VERSION-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The file cannot be safely modified because its Core compatibility declaration is invalid or unsatisfied."
+    },
+    {
+      "code": "CORE-DEP-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An extension release is missing its required dependency manifest."
+    },
+    {
+      "code": "CORE-DEP-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An extension dependency manifest declares a self-dependency."
+    },
+    {
+      "code": "CORE-DEP-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The transitive extension dependency graph contains a cycle."
+    },
+    {
+      "code": "CORE-DEP-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A required extension dependency is unavailable or outside its declared version range."
+    },
+    {
+      "code": "CORE-DEP-012",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The machine-readable registry dependency summary does not match the extension dependency manifest."
+    },
+    {
+      "code": "DOC-ASSET-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-ASSET-001."
+    },
+    {
+      "code": "DOC-ASSET-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-ASSET-002."
+    },
+    {
+      "code": "DOC-CITATION-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-CITATION-001."
+    },
+    {
+      "code": "DOC-EXT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-EXT-001."
+    },
+    {
+      "code": "DOC-FOOTNOTE-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-FOOTNOTE-001."
+    },
+    {
+      "code": "DOC-FOOTNOTE-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-FOOTNOTE-002."
+    },
+    {
+      "code": "DOC-FOOTNOTE-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Footnote content contains a Text Box."
+    },
+    {
+      "code": "DOC-GENERATED-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-GENERATED-001."
+    },
+    {
+      "code": "DOC-GENERATED-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-GENERATED-002."
+    },
+    {
+      "code": "DOC-HEADER-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-HEADER-001."
+    },
+    {
+      "code": "DOC-HEADER-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-HEADER-002."
+    },
+    {
+      "code": "DOC-HEADER-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-HEADER-003."
+    },
+    {
+      "code": "DOC-HEADER-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-HEADER-004."
+    },
+    {
+      "code": "DOC-HEADER-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-HEADER-005."
+    },
+    {
+      "code": "DOC-HEADER-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Header/Footer content contains a footnote reference."
+    },
+    {
+      "code": "DOC-IMAGE-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-IMAGE-001."
+    },
+    {
+      "code": "DOC-IMAGE-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-IMAGE-002."
+    },
+    {
+      "code": "DOC-NUM-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-NUM-001."
+    },
+    {
+      "code": "DOC-NUM-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-NUM-002."
+    },
+    {
+      "code": "DOC-NUM-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-NUM-003."
+    },
+    {
+      "code": "DOC-NUM-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-NUM-004."
+    },
+    {
+      "code": "DOC-NUM-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-NUM-005."
+    },
+    {
+      "code": "DOC-NUM-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-NUM-006."
+    },
+    {
+      "code": "DOC-NUM-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "A List uses continue-from together with restart or start-at."
+    },
+    {
+      "code": "DOC-ORDER-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-ORDER-003."
+    },
+    {
+      "code": "DOC-ORDER-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-ORDER-004."
+    },
+    {
+      "code": "DOC-PAGE-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-001."
+    },
+    {
+      "code": "DOC-PAGE-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-002."
+    },
+    {
+      "code": "DOC-PAGE-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-003."
+    },
+    {
+      "code": "DOC-PAGE-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-004."
+    },
+    {
+      "code": "DOC-PAGE-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-005."
+    },
+    {
+      "code": "DOC-PAGE-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-006."
+    },
+    {
+      "code": "DOC-PAGE-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-007."
+    },
+    {
+      "code": "DOC-PAGE-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-008."
+    },
+    {
+      "code": "DOC-PAGE-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-009."
+    },
+    {
+      "code": "DOC-PAGE-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-PAGE-010."
+    },
+    {
+      "code": "DOC-PAGE-011",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Dimensions do not match the selected standard paper preset and orientation."
+    },
+    {
+      "code": "DOC-PAGE-012",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Effective page margins leave no positive content area."
+    },
+    {
+      "code": "DOC-PAGE-013",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Effective page width cannot accommodate the declared columns."
+    },
+    {
+      "code": "DOC-REF-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-REF-001."
+    },
+    {
+      "code": "DOC-REF-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-REF-002."
+    },
+    {
+      "code": "DOC-REF-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-REF-003."
+    },
+    {
+      "code": "DOC-REF-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-REF-004."
+    },
+    {
+      "code": "DOC-REF-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-REF-005."
+    },
+    {
+      "code": "DOC-SEC-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-SEC-002."
+    },
+    {
+      "code": "DOC-SEC-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-SEC-003."
+    },
+    {
+      "code": "DOC-SEC-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-SEC-004."
+    },
+    {
+      "code": "DOC-SEC-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-SEC-005."
+    },
+    {
+      "code": "DOC-SEC-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-SEC-006."
+    },
+    {
+      "code": "DOC-SEC-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "A section-break is not followed by another Section."
+    },
+    {
+      "code": "DOC-STYLE-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-STYLE-001."
+    },
+    {
+      "code": "DOC-STYLE-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-STYLE-002."
+    },
+    {
+      "code": "DOC-STYLE-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-STYLE-003."
+    },
+    {
+      "code": "DOC-STYLE-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-STYLE-004."
+    },
+    {
+      "code": "DOC-STYLE-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-STYLE-005."
+    },
+    {
+      "code": "DOC-STYLE-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-STYLE-006."
+    },
+    {
+      "code": "DOC-STYLE-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Custom style based-on graph contains an inheritance cycle."
+    },
+    {
+      "code": "DOC-STYLE-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "A format element uses a property not allowed for its style or content kind."
+    },
+    {
+      "code": "DOC-TABLE-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-001."
+    },
+    {
+      "code": "DOC-TABLE-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-002."
+    },
+    {
+      "code": "DOC-TABLE-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-003."
+    },
+    {
+      "code": "DOC-TABLE-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-004."
+    },
+    {
+      "code": "DOC-TABLE-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-005."
+    },
+    {
+      "code": "DOC-TABLE-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-006."
+    },
+    {
+      "code": "DOC-TABLE-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-007."
+    },
+    {
+      "code": "DOC-TABLE-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-008."
+    },
+    {
+      "code": "DOC-TABLE-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TABLE-009."
+    },
+    {
+      "code": "DOC-TABLE-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Table cell spans overlap, exceed grid bounds, or leave unoccupied grid positions."
+    },
+    {
+      "code": "DOC-TABLE-011",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "A table cell row-span crosses header/body/footer row groups."
+    },
+    {
+      "code": "DOC-TEXTBOX-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TEXTBOX-001."
+    },
+    {
+      "code": "DOC-TEXTBOX-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TEXTBOX-002."
+    },
+    {
+      "code": "DOC-TEXTBOX-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document semantic constraint failed: DOC-TEXTBOX-003."
+    }
   ]
 }

@@ -4,4 +4,10 @@
 
 - Initial public Document Extension candidate reconciled from the application repository's Document Format 1.0 design baseline.
 - Added Core compatibility and shared Core metadata/extension manifest envelope.
-- Draft only; not a published normative release.
+- Defined an explicit root/Section/block/inline content model, cardinalities, child ordering, and addressable ID/reference rules.
+- Defined Document/Section page setup, paper presets, page-position rules, page numbering, columns, headers/footers, and inheritance behavior.
+- Defined paragraph/heading formatting, custom/built-in style kinds, list numbering, tables and grid-span semantics, images/assets, Text Boxes, footnotes, citations, bibliography, TOC, index, and extension points.
+- Replaced permissive Document schema wildcards with explicit content models and declared extension wrappers.
+- Added Schematron rules and semantic validation for references, style/numbering graphs, page geometry, asset safety, table-grid occupancy, and Text Box restrictions.
+- Added advanced positive and targeted negative conformance fixtures, published semantic vectors, and 12 Document semantic unit tests.
+- Draft only; not a published normative release. Preservation-capable Writer round-trip and independent interoperability review remain open.

@@ -1,24 +1,177 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="urn:formora:document:1"
-           xmlns:doc="urn:formora:document:1"
-           xmlns:core="urn:formora:core:1"
-           elementFormDefault="qualified"
-           attributeFormDefault="unqualified">
-  <xs:import namespace="urn:formora:core:1" schemaLocation="../../../../core/1.0.0/schemas/core.xsd"/>
-  <xs:annotation><xs:documentation>Document Extension 1.0.0 envelope schema. The extension wildcard intentionally allows extension vocabulary whose detailed constraints are defined by the normative specification and Schematron.</xs:documentation></xs:annotation>
-  <xs:simpleType name="semver"><xs:restriction base="xs:string"><xs:pattern value="(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?"/></xs:restriction></xs:simpleType>
-  <xs:element name="document">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element ref="core:metadata" minOccurs="1" maxOccurs="1"/>
-        <xs:element ref="core:extensions" minOccurs="0" maxOccurs="1"/>
-        <xs:any namespace="urn:formora:document:1" processContents="lax" minOccurs="1" maxOccurs="unbounded"/>
-      </xs:sequence>
-      <xs:attribute name="id" type="core:uuid-v4" use="required"/>
-      <xs:attribute name="format-version" type="doc:semver" use="required"/>
-      <xs:attribute name="core-version-range" type="core:version-range" use="required"/>
-      <xs:anyAttribute namespace="##any" processContents="lax"/>
-    </xs:complexType>
-  </xs:element>
+ targetNamespace="urn:formora:document:1" xmlns:doc="urn:formora:document:1" xmlns:core="urn:formora:core:1"
+ elementFormDefault="qualified" attributeFormDefault="unqualified">
+ <xs:import namespace="urn:formora:core:1" schemaLocation="../../../../core/1.0.0/schemas/core.xsd"/>
+ <xs:annotation><xs:documentation>Document Extension 1.0.0 explicit content model; Schematron enforces cross-element semantics.</xs:documentation></xs:annotation>
+ <xs:simpleType name="semver"><xs:restriction base="xs:string"><xs:pattern value="(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="positive-number"><xs:restriction base="xs:decimal"><xs:minExclusive value="0"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="positive-mm"><xs:restriction base="xs:decimal"><xs:minExclusive value="0"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="nonnegative-mm"><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="color"><xs:restriction base="xs:string"><xs:pattern value="#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="unit-interval"><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="1"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="heading-level"><xs:restriction base="xs:positiveInteger"><xs:minInclusive value="1"/><xs:maxInclusive value="6"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="column-count"><xs:restriction base="xs:positiveInteger"><xs:minInclusive value="1"/><xs:maxInclusive value="12"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="outline-level"><xs:restriction base="xs:positiveInteger"><xs:minInclusive value="1"/><xs:maxInclusive value="9"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="alignment"><xs:restriction base="xs:token"><xs:enumeration value="left"/><xs:enumeration value="center"/><xs:enumeration value="right"/><xs:enumeration value="justify"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="vertical-alignment"><xs:restriction base="xs:token"><xs:enumeration value="top"/><xs:enumeration value="middle"/><xs:enumeration value="bottom"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="anchor"><xs:restriction base="xs:token"><xs:enumeration value="inline"/><xs:enumeration value="paragraph"/><xs:enumeration value="page"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="wrap"><xs:restriction base="xs:token"><xs:enumeration value="inline"/><xs:enumeration value="square"/><xs:enumeration value="tight"/><xs:enumeration value="top-bottom"/><xs:enumeration value="behind-text"/><xs:enumeration value="in-front-of-text"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="page-format"><xs:restriction base="xs:token"><xs:enumeration value="decimal"/><xs:enumeration value="lower-roman"/><xs:enumeration value="upper-roman"/><xs:enumeration value="lower-alpha"/><xs:enumeration value="upper-alpha"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="page-preset"><xs:restriction base="xs:token">
+  <xs:enumeration value="A0"/><xs:enumeration value="A1"/><xs:enumeration value="A2"/><xs:enumeration value="A3"/><xs:enumeration value="A4"/><xs:enumeration value="A5"/><xs:enumeration value="A6"/>
+  <xs:enumeration value="B0"/><xs:enumeration value="B1"/><xs:enumeration value="B2"/><xs:enumeration value="B3"/><xs:enumeration value="B4"/><xs:enumeration value="B5"/><xs:enumeration value="B6"/>
+  <xs:enumeration value="Letter"/><xs:enumeration value="Legal"/><xs:enumeration value="Tabloid"/><xs:enumeration value="custom"/>
+ </xs:restriction></xs:simpleType>
+ <xs:simpleType name="section-start"><xs:restriction base="xs:token"><xs:enumeration value="next-page"/><xs:enumeration value="continuous"/><xs:enumeration value="odd-page"/><xs:enumeration value="even-page"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="page-selector"><xs:restriction base="xs:token"><xs:enumeration value="first"/><xs:enumeration value="odd"/><xs:enumeration value="even"/><xs:enumeration value="boundary"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="header-footer-variant"><xs:restriction base="xs:token"><xs:enumeration value="default"/><xs:enumeration value="first-page"/><xs:enumeration value="odd-page"/><xs:enumeration value="even-page"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="style-kind"><xs:restriction base="xs:token"><xs:enumeration value="paragraph"/><xs:enumeration value="character"/><xs:enumeration value="table"/><xs:enumeration value="cell"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="list-marker"><xs:restriction base="xs:token"><xs:enumeration value="bullet"/><xs:enumeration value="decimal"/><xs:enumeration value="lower-alpha"/><xs:enumeration value="upper-alpha"/><xs:enumeration value="lower-roman"/><xs:enumeration value="upper-roman"/><xs:enumeration value="custom"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="source-kind"><xs:restriction base="xs:token"><xs:enumeration value="book"/><xs:enumeration value="journal-article"/><xs:enumeration value="webpage"/><xs:enumeration value="conference-paper"/><xs:enumeration value="report"/><xs:enumeration value="thesis"/><xs:enumeration value="dataset"/><xs:enumeration value="other"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="citation-style"><xs:restriction base="xs:token"><xs:enumeration value="apa-7"/><xs:enumeration value="mla-8"/><xs:enumeration value="chicago-17-author-date"/><xs:enumeration value="custom"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="row-kind"><xs:restriction base="xs:token"><xs:enumeration value="header"/><xs:enumeration value="body"/><xs:enumeration value="footer"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="table-layout"><xs:restriction base="xs:token"><xs:enumeration value="auto"/><xs:enumeration value="fixed"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="border-style"><xs:restriction base="xs:token"><xs:enumeration value="none"/><xs:enumeration value="solid"/><xs:enumeration value="dashed"/><xs:enumeration value="dotted"/><xs:enumeration value="double"/></xs:restriction></xs:simpleType>
+ <xs:attributeGroup name="foreign-attributes"><xs:anyAttribute namespace="##other" processContents="lax"/></xs:attributeGroup>
+ <xs:attributeGroup name="addressable-id"><xs:attribute name="id" type="core:uuid-v4"/></xs:attributeGroup>
+ <xs:attributeGroup name="style-reference"><xs:attribute name="style-ref" type="xs:token"/></xs:attributeGroup>
+
+ <xs:complexType name="format-type">
+  <xs:attribute name="font-family" type="xs:string"/><xs:attribute name="font-fallback" type="xs:string"/><xs:attribute name="font-size-pt" type="doc:positive-number"/>
+  <xs:attribute name="font-weight"><xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="normal"/><xs:enumeration value="bold"/><xs:enumeration value="100"/><xs:enumeration value="200"/><xs:enumeration value="300"/><xs:enumeration value="400"/><xs:enumeration value="500"/><xs:enumeration value="600"/><xs:enumeration value="700"/><xs:enumeration value="800"/><xs:enumeration value="900"/></xs:restriction></xs:simpleType></xs:attribute><xs:attribute name="font-style"><xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="normal"/><xs:enumeration value="italic"/></xs:restriction></xs:simpleType></xs:attribute>
+  <xs:attribute name="color" type="doc:color"/><xs:attribute name="highlight-color" type="doc:color"/>
+  <xs:attribute name="underline"><xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="none"/><xs:enumeration value="single"/><xs:enumeration value="double"/><xs:enumeration value="dotted"/></xs:restriction></xs:simpleType></xs:attribute>
+  <xs:attribute name="alignment" type="doc:alignment"/><xs:attribute name="line-height" type="doc:positive-number"/>
+  <xs:attribute name="letter-spacing-pt" type="xs:decimal"/><xs:attribute name="word-spacing-pt" type="xs:decimal"/>
+  <xs:attribute name="spacing-before-mm" type="doc:nonnegative-mm"/><xs:attribute name="spacing-after-mm" type="doc:nonnegative-mm"/>
+  <xs:attribute name="indent-first-line-mm" type="xs:decimal"/><xs:attribute name="indent-left-mm" type="xs:decimal"/><xs:attribute name="indent-right-mm" type="xs:decimal"/>
+  <xs:attribute name="keep-with-next" type="xs:boolean"/><xs:attribute name="keep-lines-together" type="xs:boolean"/>
+  <xs:attribute name="background" type="doc:color"/><xs:attribute name="border-color" type="doc:color"/><xs:attribute name="border-width-mm" type="doc:nonnegative-mm"/><xs:attribute name="border-style" type="doc:border-style"/><xs:attribute name="padding-mm" type="doc:nonnegative-mm"/>
+  <xs:attributeGroup ref="doc:foreign-attributes"/>
+ </xs:complexType>
+ <xs:element name="format" type="doc:format-type"/>
+ <xs:group name="inline-content"><xs:choice>
+  <xs:element name="text" type="xs:string"/><xs:element name="bold" type="doc:inline-run-type"/><xs:element name="italic" type="doc:inline-run-type"/><xs:element name="underline" type="doc:inline-run-type"/><xs:element name="code" type="doc:inline-run-type"/>
+  <xs:element name="hyperlink" type="doc:hyperlink-type"/><xs:element name="reference" type="doc:reference-type"/><xs:element name="cross-reference" type="doc:reference-type"/>
+  <xs:element name="bookmark" type="doc:bookmark-type"/><xs:element name="footnote-ref" type="doc:footnote-ref-type"/><xs:element name="citation" type="doc:citation-type"/>
+  <xs:element name="index-entry" type="doc:index-entry-type"/><xs:element name="tab" type="doc:empty-type"/><xs:element name="line-break" type="doc:empty-type"/>
+  <xs:element name="page-number" type="doc:field-type"/><xs:element name="total-pages" type="doc:field-type"/><xs:element name="date-time" type="doc:field-type"/>
+  <xs:element name="extension-inline" type="doc:extension-inline-type"/>
+ </xs:choice></xs:group>
+ <xs:complexType name="inline-run-type" mixed="true"><xs:group ref="doc:inline-content" minOccurs="0" maxOccurs="unbounded"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="hyperlink-type" mixed="true"><xs:group ref="doc:inline-content" minOccurs="0" maxOccurs="unbounded"/><xs:attributeGroup ref="doc:style-reference"/><xs:attribute name="href" type="xs:anyURI"/><xs:attribute name="target-ref" type="xs:token"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="reference-type" mixed="true"><xs:group ref="doc:inline-content" minOccurs="0" maxOccurs="unbounded"/><xs:attribute name="target-ref" type="xs:token" use="required"/><xs:attribute name="display" default="text"><xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="text"/><xs:enumeration value="label"/><xs:enumeration value="number"/><xs:enumeration value="title"/><xs:enumeration value="page"/><xs:enumeration value="label-number-title-page"/></xs:restriction></xs:simpleType></xs:attribute><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="bookmark-type"><xs:attribute name="id" type="core:uuid-v4" use="required"/><xs:attribute name="name" type="xs:token"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="footnote-ref-type"><xs:attribute name="target-ref" type="xs:token" use="required"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="citation-type"><xs:attribute name="source-ref" type="xs:token" use="required"/><xs:attribute name="locator" type="xs:string"/><xs:attribute name="prefix" type="xs:string"/><xs:attribute name="suffix" type="xs:string"/><xs:attribute name="suppress-author" type="xs:boolean" default="false"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="index-entry-type" mixed="true"><xs:group ref="doc:inline-content" minOccurs="0" maxOccurs="unbounded"/><xs:attributeGroup ref="doc:style-reference"/><xs:attribute name="main" type="xs:token" use="required"/><xs:attribute name="subentry" type="xs:token"/><xs:attribute name="see" type="xs:token"/><xs:attribute name="see-also" type="xs:token"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="field-type"><xs:attribute name="format" type="xs:string"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="empty-type"><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="extension-inline-type"><xs:sequence><xs:any namespace="##other" processContents="lax" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+
+ <xs:complexType name="paragraph-type" mixed="true"><xs:sequence><xs:element ref="doc:format" minOccurs="0"/><xs:group ref="doc:inline-content" minOccurs="0" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="heading-type" mixed="true"><xs:sequence><xs:element ref="doc:format" minOccurs="0"/><xs:group ref="doc:inline-content" minOccurs="0" maxOccurs="unbounded"/></xs:sequence><xs:attribute name="level" type="doc:heading-level" use="required"/><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:group name="block-content"><xs:choice>
+  <xs:element name="paragraph" type="doc:paragraph-type"/><xs:element name="heading" type="doc:heading-type"/><xs:element name="list" type="doc:list-type"/><xs:element name="quote" type="doc:quote-type"/>
+  <xs:element name="image" type="doc:image-type"/><xs:element name="text-box" type="doc:text-box-type"/><xs:element name="table" type="doc:table-type"/>
+  <xs:element name="table-of-contents" type="doc:toc-type"/><xs:element name="index" type="doc:index-type"/><xs:element name="bibliography" type="doc:bibliography-type"/>
+  <xs:element name="page-break" type="doc:page-break-type"/><xs:element name="section-break" type="doc:section-break-type"/><xs:element name="extension-content" type="doc:extension-content-type"/>
+ </xs:choice></xs:group>
+ <xs:group name="nested-block-content"><xs:choice><xs:element name="paragraph" type="doc:paragraph-type"/><xs:element name="heading" type="doc:heading-type"/><xs:element name="list" type="doc:list-type"/><xs:element name="quote" type="doc:quote-type"/><xs:element name="image" type="doc:image-type"/><xs:element name="text-box" type="doc:text-box-type"/><xs:element name="table" type="doc:table-type"/><xs:element name="extension-content" type="doc:extension-content-type"/></xs:choice></xs:group>
+ <xs:group name="non-text-box-block-content"><xs:choice>
+  <xs:element name="paragraph" type="doc:paragraph-type"/><xs:element name="heading" type="doc:heading-type"/><xs:element name="list" type="doc:list-type"/><xs:element name="quote" type="doc:quote-type"/>
+  <xs:element name="image" type="doc:image-type"/><xs:element name="table" type="doc:table-type"/><xs:element name="extension-content" type="doc:extension-content-type"/>
+ </xs:choice></xs:group>
+ <xs:group name="header-block-content"><xs:choice>
+  <xs:element name="paragraph" type="doc:paragraph-type"/><xs:element name="heading" type="doc:heading-type"/><xs:element name="list" type="doc:list-type"/><xs:element name="quote" type="doc:quote-type"/>
+  <xs:element name="image" type="doc:image-type"/><xs:element name="table" type="doc:table-type"/><xs:element name="text-box" type="doc:text-box-type"/><xs:element name="extension-content" type="doc:extension-content-type"/>
+ </xs:choice></xs:group>
+ <xs:complexType name="body-type"><xs:sequence><xs:group ref="doc:block-content" minOccurs="0" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="list-type"><xs:sequence><xs:element name="list-item" type="doc:list-item-type" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attribute name="definition-ref" type="xs:token" use="required"/><xs:attribute name="start-at" type="xs:positiveInteger"/><xs:attribute name="restart" type="xs:boolean" default="false"/><xs:attribute name="continue-from" type="xs:token"/><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="list-item-type"><xs:sequence><xs:group ref="doc:nested-block-content" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="quote-type"><xs:sequence><xs:group ref="doc:nested-block-content" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="caption-type" mixed="true"><xs:group ref="doc:inline-content" minOccurs="0" maxOccurs="unbounded"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="caption" type="doc:caption-type"/>
+ <xs:complexType name="image-type"><xs:sequence><xs:element ref="doc:caption" minOccurs="0"/></xs:sequence>
+  <xs:attribute name="asset" type="xs:token" use="required"/><xs:attribute name="alt" type="xs:string"/><xs:attribute name="decorative" type="xs:boolean" default="false"/>
+  <xs:attribute name="width-mm" type="doc:positive-mm"/><xs:attribute name="height-mm" type="doc:positive-mm"/>
+  <xs:attribute name="crop-top" type="doc:unit-interval"/><xs:attribute name="crop-right" type="doc:unit-interval"/><xs:attribute name="crop-bottom" type="doc:unit-interval"/><xs:attribute name="crop-left" type="doc:unit-interval"/>
+  <xs:attribute name="rotation-deg" type="xs:decimal"/><xs:attribute name="flip-horizontal" type="xs:boolean" default="false"/><xs:attribute name="flip-vertical" type="xs:boolean" default="false"/><xs:attribute name="opacity" type="doc:unit-interval" default="1"/>
+  <xs:attribute name="anchor" type="doc:anchor" default="inline"/><xs:attribute name="wrap" type="doc:wrap" default="inline"/><xs:attribute name="x-mm" type="xs:decimal"/><xs:attribute name="y-mm" type="xs:decimal"/><xs:attribute name="z-index" type="xs:integer"/>
+  <xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:foreign-attributes"/>
+ </xs:complexType>
+ <xs:complexType name="text-box-type"><xs:sequence><xs:group ref="doc:non-text-box-block-content" minOccurs="1" maxOccurs="unbounded"/></xs:sequence>
+  <xs:attribute name="anchor" type="doc:anchor" default="paragraph"/><xs:attribute name="wrap" type="doc:wrap" default="square"/>
+  <xs:attribute name="width-mm" type="doc:positive-mm"/><xs:attribute name="height-mm" type="doc:positive-mm"/><xs:attribute name="min-width-mm" type="doc:positive-mm"/><xs:attribute name="max-width-mm" type="doc:positive-mm"/><xs:attribute name="min-height-mm" type="doc:positive-mm"/><xs:attribute name="max-height-mm" type="doc:positive-mm"/>
+  <xs:attribute name="auto-fit" type="xs:boolean" default="false"/><xs:attribute name="overflow" default="visible"><xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="visible"/><xs:enumeration value="clip"/><xs:enumeration value="shrink"/></xs:restriction></xs:simpleType></xs:attribute>
+  <xs:attribute name="x-mm" type="xs:decimal"/><xs:attribute name="y-mm" type="xs:decimal"/><xs:attribute name="z-index" type="xs:integer"/>
+  <xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:foreign-attributes"/>
+ </xs:complexType>
+
+ <xs:complexType name="table-properties-type"><xs:attribute name="layout" type="doc:table-layout" default="auto"/><xs:attribute name="width-mm" type="doc:positive-mm"/><xs:attribute name="alignment" type="doc:alignment" default="left"/><xs:attribute name="indent-mm" type="xs:decimal"/><xs:attribute name="border-color" type="doc:color"/><xs:attribute name="border-width-mm" type="doc:nonnegative-mm"/><xs:attribute name="border-style" type="doc:border-style" default="solid"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="table-properties" type="doc:table-properties-type"/>
+ <xs:complexType name="columns-type"><xs:sequence><xs:element name="column" minOccurs="1" maxOccurs="unbounded"><xs:complexType><xs:attribute name="index" type="xs:positiveInteger" use="required"/><xs:attribute name="width-mm" type="doc:positive-mm" use="required"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType></xs:element></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="columns" type="doc:columns-type"/>
+ <xs:complexType name="row-type"><xs:sequence><xs:element name="cell" type="doc:cell-type" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attribute name="kind" type="doc:row-kind" use="required"/><xs:attribute name="height-mm" type="doc:positive-mm"/><xs:attribute name="allow-split" type="xs:boolean" default="true"/><xs:attribute name="repeat-on-pages" type="xs:boolean" default="false"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:group name="cell-block-content"><xs:choice><xs:element name="paragraph" type="doc:paragraph-type"/><xs:element name="heading" type="doc:heading-type"/><xs:element name="list" type="doc:list-type"/><xs:element name="quote" type="doc:quote-type"/><xs:element name="image" type="doc:image-type"/><xs:element name="text-box" type="doc:text-box-type"/><xs:element name="table" type="doc:table-type"/><xs:element name="extension-content" type="doc:extension-content-type"/></xs:choice></xs:group>
+ <xs:complexType name="cell-type"><xs:sequence><xs:element ref="doc:format" minOccurs="0"/><xs:group ref="doc:cell-block-content" minOccurs="0" maxOccurs="unbounded"/></xs:sequence><xs:attribute name="row-span" type="xs:positiveInteger" default="1"/><xs:attribute name="column-span" type="xs:positiveInteger" default="1"/><xs:attribute name="width-mm" type="doc:positive-mm"/><xs:attribute name="height-mm" type="doc:positive-mm"/><xs:attribute name="alignment" type="doc:alignment"/><xs:attribute name="vertical-alignment" type="doc:vertical-alignment" default="top"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="table-type"><xs:sequence><xs:element ref="doc:caption" minOccurs="0"/><xs:element ref="doc:table-properties" minOccurs="0"/><xs:element ref="doc:columns" minOccurs="0"/><xs:element name="row" type="doc:row-type" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+
+ <xs:complexType name="toc-type"><xs:attribute name="title" type="xs:string"/><xs:attribute name="min-level" type="doc:outline-level" default="1"/><xs:attribute name="max-level" type="doc:outline-level" default="6"/><xs:attribute name="show-page-numbers" type="xs:boolean" default="true"/><xs:attribute name="hyperlinks" type="xs:boolean" default="true"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="index-type"><xs:attribute name="title" type="xs:string"/><xs:attribute name="locale" type="xs:language"/><xs:attributeGroup ref="doc:style-reference"/><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="bibliography-type"><xs:attribute name="style" type="doc:citation-style" use="required"/><xs:attribute name="title" type="xs:string"/><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="page-break-type"><xs:attributeGroup ref="doc:addressable-id"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="section-break-type"><xs:attribute name="start" type="doc:section-start" default="next-page"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="extension-content-type"><xs:sequence><xs:any namespace="##other" processContents="lax" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+
+ <xs:complexType name="page-size-type"><xs:attribute name="preset" type="doc:page-preset"/><xs:attribute name="width-mm" type="doc:positive-mm"/><xs:attribute name="height-mm" type="doc:positive-mm"/><xs:attribute name="orientation" default="portrait"><xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="portrait"/><xs:enumeration value="landscape"/></xs:restriction></xs:simpleType></xs:attribute><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="page-size" type="doc:page-size-type"/>
+ <xs:complexType name="margins-type"><xs:attribute name="top-mm" type="doc:nonnegative-mm"/><xs:attribute name="right-mm" type="doc:nonnegative-mm"/><xs:attribute name="bottom-mm" type="doc:nonnegative-mm"/><xs:attribute name="left-mm" type="doc:nonnegative-mm"/><xs:attribute name="gutter-mm" type="doc:nonnegative-mm"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="margins" type="doc:margins-type"/>
+ <xs:complexType name="columns-layout-type"><xs:attribute name="count" type="doc:column-count" use="required"/><xs:attribute name="spacing-mm" type="doc:nonnegative-mm" use="required"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="column-layout" type="doc:columns-layout-type"/>
+ <xs:complexType name="page-numbering-type"><xs:attribute name="mode" default="continue"><xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="continue"/><xs:enumeration value="restart"/></xs:restriction></xs:simpleType></xs:attribute><xs:attribute name="start-at" type="xs:positiveInteger"/><xs:attribute name="format" type="doc:page-format" default="decimal"/><xs:attribute name="visible" type="xs:boolean" default="true"/><xs:attribute name="prefix" type="xs:string"/><xs:attribute name="suffix" type="xs:string"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="page-numbering" type="doc:page-numbering-type"/>
+ <xs:complexType name="page-border-type"><xs:attribute name="color" type="doc:color"/><xs:attribute name="width-mm" type="doc:nonnegative-mm"/><xs:attribute name="style" type="doc:border-style" default="solid"/><xs:attribute name="padding-mm" type="doc:nonnegative-mm"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="page-border" type="doc:page-border-type"/>
+ <xs:complexType name="page-setup-type"><xs:sequence><xs:element ref="doc:page-size" minOccurs="0"/><xs:element ref="doc:margins" minOccurs="0"/><xs:element ref="doc:column-layout" minOccurs="0"/><xs:element name="page-color" type="doc:color" minOccurs="0"/><xs:element ref="doc:page-border" minOccurs="0"/><xs:element ref="doc:page-numbering" minOccurs="0"/></xs:sequence><xs:attribute name="header-distance-mm" type="doc:nonnegative-mm"/><xs:attribute name="footer-distance-mm" type="doc:nonnegative-mm"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="page-setup" type="doc:page-setup-type"/>
+ <xs:complexType name="page-rule-type"><xs:sequence><xs:element ref="doc:page-setup"/></xs:sequence><xs:attribute name="selector" type="doc:page-selector" use="required"/><xs:attribute name="boundary-ref" type="xs:token"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="page-rules-type"><xs:sequence><xs:element name="page-rule" type="doc:page-rule-type" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="page-rules" type="doc:page-rules-type"/>
+ <xs:complexType name="properties-type"><xs:sequence><xs:element ref="doc:page-setup" minOccurs="0"/><xs:element ref="doc:page-rules" minOccurs="0"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="properties" type="doc:properties-type"/>
+
+ <xs:complexType name="headers-type"><xs:sequence><xs:element name="header" type="doc:header-type" minOccurs="0" maxOccurs="4"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="footers-type"><xs:sequence><xs:element name="footer" type="doc:footer-type" minOccurs="0" maxOccurs="4"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="header-type"><xs:sequence><xs:group ref="doc:header-block-content" minOccurs="0" maxOccurs="unbounded"/></xs:sequence><xs:attribute name="variant" type="doc:header-footer-variant" use="required"/><xs:attribute name="link-to-previous" type="xs:boolean" default="false"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="footer-type"><xs:sequence><xs:group ref="doc:header-block-content" minOccurs="0" maxOccurs="unbounded"/></xs:sequence><xs:attribute name="variant" type="doc:header-footer-variant" use="required"/><xs:attribute name="link-to-previous" type="xs:boolean" default="false"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="headers" type="doc:headers-type"/><xs:element name="footers" type="doc:footers-type"/>
+ <xs:complexType name="footnote-type"><xs:sequence><xs:group ref="doc:non-text-box-block-content" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attribute name="id" type="core:uuid-v4" use="required"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="footnotes-type"><xs:sequence><xs:element name="footnote" type="doc:footnote-type" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="footnotes" type="doc:footnotes-type"/>
+ <xs:complexType name="section-type"><xs:sequence><xs:element ref="doc:properties" minOccurs="0"/><xs:element ref="doc:headers" minOccurs="0"/><xs:element ref="doc:footers" minOccurs="0"/><xs:element name="body" type="doc:body-type"/><xs:element ref="doc:footnotes" minOccurs="0"/></xs:sequence><xs:attributeGroup ref="doc:addressable-id"/><xs:attribute name="start" type="doc:section-start" default="next-page"/><xs:attribute name="name" type="xs:string"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="sections-type"><xs:sequence><xs:element name="section" type="doc:section-type" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="sections" type="doc:sections-type"/>
+
+ <xs:complexType name="style-type"><xs:sequence><xs:element ref="doc:format" minOccurs="1"/></xs:sequence><xs:attribute name="id" type="core:uuid-v4" use="required"/><xs:attribute name="name" type="xs:token" use="required"/><xs:attribute name="kind" type="doc:style-kind" use="required"/><xs:attribute name="based-on" type="xs:token"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="styles-type"><xs:sequence><xs:element name="style" type="doc:style-type" minOccurs="0" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="styles" type="doc:styles-type"/>
+ <xs:complexType name="numbering-level-type"><xs:attribute name="level" type="doc:outline-level" use="required"/><xs:attribute name="format" type="doc:list-marker" use="required"/><xs:attribute name="marker-text" type="xs:string"/><xs:attribute name="start-at" type="xs:positiveInteger" default="1"/><xs:attribute name="prefix" type="xs:string"/><xs:attribute name="suffix" type="xs:string"/><xs:attribute name="marker-indent-mm" type="xs:decimal"/><xs:attribute name="text-indent-mm" type="xs:decimal"/><xs:attribute name="font-family" type="xs:string"/><xs:attribute name="color" type="doc:color"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="numbering-definition-type"><xs:sequence><xs:element name="level" type="doc:numbering-level-type" minOccurs="1" maxOccurs="9"/></xs:sequence><xs:attribute name="id" type="core:uuid-v4" use="required"/><xs:attribute name="name" type="xs:token" use="required"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="numbering-type"><xs:sequence><xs:element name="definition" type="doc:numbering-definition-type" minOccurs="0" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="numbering" type="doc:numbering-type"/>
+ <xs:complexType name="source-type"><xs:sequence>
+  <xs:element name="author" type="xs:string" minOccurs="0" maxOccurs="unbounded"/><xs:element name="editor" type="xs:string" minOccurs="0" maxOccurs="unbounded"/><xs:element name="title" type="xs:string"/>
+  <xs:element name="container-title" type="xs:string" minOccurs="0"/><xs:element name="publisher" type="xs:string" minOccurs="0"/><xs:element name="publisher-place" type="xs:string" minOccurs="0"/>
+  <xs:element name="issued" type="xs:date" minOccurs="0"/><xs:element name="accessed" type="xs:date" minOccurs="0"/><xs:element name="volume" type="xs:string" minOccurs="0"/><xs:element name="issue" type="xs:string" minOccurs="0"/><xs:element name="pages" type="xs:string" minOccurs="0"/><xs:element name="edition" type="xs:string" minOccurs="0"/>
+  <xs:element name="doi" type="xs:string" minOccurs="0"/><xs:element name="url" type="xs:anyURI" minOccurs="0"/><xs:element name="isbn" type="xs:string" minOccurs="0"/><xs:element name="issn" type="xs:string" minOccurs="0"/><xs:element name="institution" type="xs:string" minOccurs="0"/><xs:element name="report-number" type="xs:string" minOccurs="0"/><xs:element name="language" type="xs:language" minOccurs="0"/><xs:element name="note" type="xs:string" minOccurs="0"/>
+ </xs:sequence><xs:attribute name="id" type="core:uuid-v4" use="required"/><xs:attribute name="type" type="doc:source-kind" use="required"/><xs:attribute name="short-title" type="xs:string"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:complexType name="citation-sources-type"><xs:sequence><xs:element name="source" type="doc:source-type" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
+ <xs:element name="citation-sources" type="doc:citation-sources-type"/>
+ <xs:element name="document"><xs:complexType><xs:sequence>
+  <xs:element ref="core:metadata"/><xs:element ref="core:extensions" minOccurs="0"/><xs:element ref="doc:properties" minOccurs="0"/>
+  <xs:element ref="doc:styles" minOccurs="0"/><xs:element ref="doc:numbering" minOccurs="0"/><xs:element ref="doc:citation-sources" minOccurs="0"/><xs:element ref="doc:sections"/>
+ </xs:sequence><xs:attribute name="id" type="core:uuid-v4" use="required"/><xs:attribute name="format-version" type="doc:semver" use="required"/><xs:attribute name="core-version-range" type="core:version-range" use="required"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType></xs:element>
 </xs:schema>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document xmlns="urn:formora:document:1" xmlns:core="urn:formora:core:1" xmlns:vendor="urn:example:vendor:opaque:1"
+<document xmlns="urn:formora:document:1" xmlns:doc="urn:formora:document:1" xmlns:core="urn:formora:core:1" xmlns:vendor="urn:example:vendor:opaque:1"
           id="550e8400-e29b-41d4-a716-446655440000" format-version="1.0.0"
           core-version-range="&gt;=1.0.0 &lt;2.0.0">
   <core:metadata><core:title>Preservation fixture</core:title></core:metadata>
@@ -7,7 +7,7 @@
   <?formora-preserve test="processing-instruction"?>
   <core:extensions><core:extension namespace="urn:example:vendor:opaque:1" version-range="&gt;=1.0.0 &lt;2.0.0" required="false"/></core:extensions>
   <sections><section id="550e8400-e29b-41d4-a716-446655440001"><body>
-    <paragraph>Known text <vendor:opaque flag="retain">Unknown <vendor:nested>payload</vendor:nested></vendor:opaque> remains.</paragraph>
-    <vendor:payload><![CDATA[<preserve>this character content</preserve>]]></vendor:payload>
+    <paragraph>Known text <doc:extension-inline><vendor:opaque flag="retain">Unknown <vendor:nested>payload</vendor:nested></vendor:opaque></doc:extension-inline> remains.</paragraph>
+    <doc:extension-content><vendor:payload><![CDATA[<preserve>this character content</preserve>]]></vendor:payload></doc:extension-content>
   </body></section></sections>
 </document>
