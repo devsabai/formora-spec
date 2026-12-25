@@ -1,6 +1,6 @@
 # WP-4 — Validation and Diagnostics Completion Plan
 
-- Status: **In progress — audit baseline established**
+- Status: **In progress — final WP-4.5 semantic traceability review**
 - Started: 2026-12-25
 - Release gate: G3
 - Scope: Core, Document, Sheet, validation-report contracts, diagnostic registry, Schematron assertions, semantic validators, conformance fixtures, and coverage metadata.
@@ -155,3 +155,13 @@ Make every active normative validation requirement traceable to its specificatio
 ### 2026-12-25 — Reference operation vectors
 
 - Added normative Spreadsheet operation vectors for atomic `restrict`/`clear` deletion, precedence, display-value rename, and display-Field deletion. Runtime behavior remains untested because no Application runtime is present in the current Application repository.
+
+
+### 2026-12-25 — Current handoff revalidation
+
+- Re-read `SESSION-HANDOFF.md`, this plan, `FORMORA.md`, `RELEASE-READINESS.md`, and `spec-index.json` from the public `formora-spec` repository. The repository is clean at `cbf2047`; the specification index remains `draft` for Core, Document, and Spreadsheet, with legacy Sheet marked `deprecated`.
+- Revalidated the current committed baseline using the isolated `/tmp/formora-spec-venv` environment (the managed Python environment does not include `lxml`; direct execution there is not a valid full-suite result).
+- Verification on `cbf2047`: **142 unit tests passed**; repository validator passed for index, JSON Schema/registry/coverage, 46 XML-family files, five XSDs, five Schematron sets, validation reports, and positive/negative fixtures; `git diff --check` passed.
+- Current registry coverage: **195 codes** — 189 covered, 4 pending (preservation/security), 2 deprecated; no positive-only or implemented-untested codes. The 151 requirement inventory consists of 75 Core, 32 Document, 11 legacy Sheet, 19 Spreadsheet, and 14 Validation Report requirement IDs; there are no duplicate IDs or normative sources missing IDs.
+- WP-4.5 remains open: the generated traceability file still has 51 family-based candidate mappings and 100 requirements with no family match; none of those candidates is verified semantic traceability, and no unmapped requirement has a reviewed disposition. This is the next active task. Do not infer that code coverage alone proves requirement traceability.
+- No normative XML contract or release status was changed during this revalidation. The next increment must review requirement semantics against exact Schematron assertions, semantic validator functions, registry entries, and tests; requirements that do not belong to validation need explicit reviewed dispositions rather than invented code links.

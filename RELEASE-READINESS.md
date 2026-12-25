@@ -122,3 +122,16 @@ This is not a rejection of the approved roadmap. Phase 7's readiness assessment 
 - Diagnostic links are candidate family-prefix matches only and remain unverified; 24 Core requirements have no family-matched diagnostic candidate. The audit and test suite prevent candidate links from being mistaken for verified mappings.
 - `tools/validate_repo.py` now rejects stale traceability audit output. Full semantic review, stable IDs for the three remaining normative specifications, and explicit dispositions for unmapped requirements remain required.
 - Current local suite: **116 tests passed**; full repository validator and `git diff --check` pass. GitHub Actions [Run #21](https://github.com/devsabai/formora-spec/actions/runs/51756754095) passed on `f60520c9fb816087dda9c91a5a0bd464bae94cdc`. WP-4.5 and G3 remain pending.
+
+
+## Latest handoff revalidation — 2026-12-25
+
+The preceding WP-4 metrics above are historical snapshots and are superseded by this revalidation of commit `cbf2047`:
+
+- Local unit/semantic suite: **142 tests passed** using the isolated `/tmp/formora-spec-venv` environment.
+- Full repository validator: **passed** — index, JSON Schema/registry/coverage, 46 XML-family files, five XSDs, five Schematron sets, validation reports, and positive/negative fixtures.
+- `git diff --check`: passed.
+- Diagnostic registry: **195 codes** — 189 covered, 4 pending preservation/security, 2 deprecated; zero positive-only and zero implemented-untested codes.
+- Requirement inventory: **151 unique IDs** — 75 Core, 32 Document, 11 legacy Sheet, 19 Spreadsheet, 14 Validation Report; no duplicates and no normative source without IDs.
+- Requirement mapping audit remains incomplete: 51 links are family-based candidates requiring semantic review; 100 requirements have no family match and require an explicit reviewed disposition. No candidate is treated as verified.
+- G3 remains **Pending** until WP-4.5 semantic traceability is complete and CI passes on the exact resulting commit. G4/G5 blockers remain unchanged; all candidates remain Draft and no release tags are authorized.
