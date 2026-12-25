@@ -29,10 +29,11 @@ Make every active normative validation requirement traceable to its specificatio
 
 ### WP-4.2 — Core and Document diagnostic coverage
 
-- [ ] Add focused negative fixtures for each currently positive-only or implemented-untested Core/Document assertion.
-- [ ] Where a semantic validator owns a rule, assert its exact stable diagnostic code in unit tests (not merely that some diagnostic exists).
-- [ ] Cover nested structures, cardinality, references, style inheritance, tables/grid spans, assets, layout, and extension boundaries.
-- Acceptance: every active Core/Document code is covered by a direct test, semantic vector, or negative conformance fixture; positive-only and implemented-untested counts are zero.
+- [x] Add focused negative diagnostic tests for all active Core and Document Schematron assertions.
+- [x] Where semantic validators own rules, assert exact stable diagnostic codes in unit tests.
+- [x] Cover nested structures, cardinality, references, style inheritance, tables/grid spans, assets, layout, and extension boundaries.
+- [x] Resolve overlapping Document Schematron contexts that prevented header/footer and list/numbering assertions from executing.
+- Acceptance: every active Core/Document code is covered by a direct test, semantic vector, or negative conformance fixture; positive-only and implemented-untested counts are zero. **Met:** Core 38 covered (4 pending preservation/security codes and 2 deprecated); Document 80 covered, no active gaps.
 
 ### WP-4.3 — Sheet diagnostic coverage
 
@@ -86,3 +87,12 @@ Make every active normative validation requirement traceable to its specificatio
 - Regenerated `validation/rules/coverage.json` and `validation/rules/assertion-inventory.json`. Diagnostic coverage improved from 57 to 84 covered codes; positive-only decreased from 8 to 6; implemented-untested decreased from 93 to 68.
 - Assertion coverage improved from 21 to 48 covered; positive-only decreased from 8 to 6; implemented-untested decreased from 89 to 64.
 - Verification: 106 unit/semantic tests pass; full repository validator passes.
+
+### 2026-12-25 — Core and Document diagnostic coverage increment
+
+- Added `tools/test_core_schematron.py` with exact failed-assert ID checks for all seven Core Schematron assertions, including extension manifest namespace, duplicate/missing namespace, and timestamp timezone cases.
+- Added `tools/test_document_schematron.py` with exact failed-assert ID checks for all active Document Schematron assertions not already covered by existing fixtures/semantic tests.
+- Fixed overlapping Document Schematron rule contexts: isolated header/footer content and linked-header checks, list numbering references, and custom/non-custom numbering marker checks into independent patterns. The new negative tests prove these assertions now execute.
+- Added exact-code semantic tests for `CORE-VAL-001`, `DOC-NUM-007`, and `DOC-STYLE-008`.
+- Regenerated coverage and assertion inventory: all 118 Schematron assertions are covered; 157/164 diagnostic codes are covered, 1 implemented diagnostic remains untested (`SHEET-FORMULA-006`), 4 codes remain pending (preservation/security), and 2 are deprecated. Core: 38 covered, 4 pending, 2 deprecated. Document: all 80 codes covered.
+- Verification: 111 unit/semantic tests pass; full repository validator passes (30 XML-family files, four XSDs, four Schematron sets, registry/coverage, validation reports, and positive/negative fixtures); `git diff --check` passes.

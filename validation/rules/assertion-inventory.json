@@ -8,9 +8,9 @@
   ],
   "assertionCount": 118,
   "coverageSummary": {
-    "covered": 48,
-    "positive-only": 6,
-    "implemented-untested": 64,
+    "covered": 118,
+    "positive-only": 0,
+    "implemented-untested": 0,
     "pending": 0,
     "deprecated": 0,
     "unregistered": 0
@@ -24,10 +24,12 @@
       "context": "core:extension",
       "test": "@namespace",
       "requirement": "Every extension declaration MUST have a namespace.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "CORE-EXT-005-DUP",
@@ -37,10 +39,12 @@
       "context": "core:extension",
       "test": "not(@namespace = preceding-sibling::core:extension/@namespace)",
       "requirement": "Extension namespaces MUST be unique within a manifest.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "CORE-EXT-006",
@@ -50,10 +54,12 @@
       "context": "core:extension",
       "test": "contains(@namespace, ':')",
       "requirement": "Extension namespace identifiers MUST be absolute URI-like values.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "CORE-META-003",
@@ -63,10 +69,12 @@
       "context": "core:metadata/core:created-at | core:metadata/core:modified-at",
       "test": "contains(., 'Z') or contains(., '+') or contains(substring(., 11), '-')",
       "requirement": "Metadata date-time MUST include an explicit timezone offset or Z.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "CORE-EXT-001",
@@ -76,12 +84,13 @@
       "context": "/*",
       "test": "not(core:extensions/core:extension[@namespace = namespace-uri(current())])",
       "requirement": "The owning root extension MUST NOT be redundantly listed in core:extensions.",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "testPaths": [
-        "conformance/core/valid-extension-manifest.xml"
+        "conformance/core/valid-extension-manifest.xml",
+        "tools/test_core_schematron.py"
       ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "CORE-ROOT-001",
@@ -91,12 +100,13 @@
       "context": "/*",
       "test": "@id",
       "requirement": "Root MUST declare an id.",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "testPaths": [
-        "conformance/core/valid-envelope.xml"
+        "conformance/core/valid-envelope.xml",
+        "tools/test_core_schematron.py"
       ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "CORE-ROOT-002",
@@ -106,12 +116,13 @@
       "context": "/*",
       "test": "@format-version",
       "requirement": "Root MUST declare format-version.",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "testPaths": [
-        "conformance/core/valid-envelope.xml"
+        "conformance/core/valid-envelope.xml",
+        "tools/test_core_schematron.py"
       ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "CORE-ROOT-003",
@@ -149,6 +160,21 @@
       "plannedWorkPackage": null
     },
     {
+      "code": "DOC-NUM-005",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "custom-numbering-marker",
+      "context": "doc:numbering/doc:definition/doc:level[@format='custom']",
+      "test": "string-length(normalize-space(@marker-text)) > 0",
+      "requirement": "Custom numbering levels require non-empty marker-text.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
       "code": "DOC-ORDER-001",
       "kind": "assert",
       "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
@@ -156,10 +182,12 @@
       "context": "doc:document",
       "test": "not(doc:styles) or ((not(doc:numbering) or doc:styles/following-sibling::doc:numbering) and doc:styles/following-sibling::doc:sections)",
       "requirement": "styles MUST precede numbering and sections.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-ORDER-002",
@@ -169,10 +197,12 @@
       "context": "doc:document",
       "test": "not(doc:numbering) or ((not(doc:citation-sources) or doc:numbering/following-sibling::doc:citation-sources) and doc:numbering/following-sibling::doc:sections)",
       "requirement": "numbering MUST precede sections.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-ORDER-003",
@@ -182,10 +212,12 @@
       "context": "doc:document",
       "test": "not(doc:properties) or ((not(doc:styles) or doc:properties/following-sibling::doc:styles) and (not(doc:numbering) or doc:properties/following-sibling::doc:numbering) and (not(doc:citation-sources) or doc:properties/following-sibling::doc:citation-sources) and doc:properties/following-sibling::doc:sections)",
       "requirement": "Document properties MUST precede styles, numbering, and sections.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-ORDER-004",
@@ -195,10 +227,12 @@
       "context": "doc:document",
       "test": "not(doc:citation-sources) or doc:citation-sources/following-sibling::doc:sections",
       "requirement": "citation-sources MUST precede sections.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-001",
@@ -208,10 +242,12 @@
       "context": "doc:document",
       "test": "not(doc:properties/doc:page-rules)",
       "requirement": "Page-position rules are scoped to a Section, not the Document default.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-ROOT-001",
@@ -221,10 +257,12 @@
       "context": "doc:document",
       "test": "@format-version = '1.0.0'",
       "requirement": "Document 1.0.0 profile requires format-version 1.0.0.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-ROOT-002",
@@ -251,10 +289,12 @@
       "context": "doc:document",
       "test": "count(doc:styles) <= 1 and count(doc:numbering) <= 1 and count(doc:properties) <= 1",
       "requirement": "Document properties, styles, and numbering containers are singletons.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-ROOT-004",
@@ -264,10 +304,12 @@
       "context": "doc:document",
       "test": "count(core:metadata) = 1 and count(core:extensions) <= 1",
       "requirement": "Document MUST contain exactly one Core metadata container and at most one extension manifest.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-EXT-001",
@@ -277,10 +319,12 @@
       "context": "doc:extension-content/* | doc:extension-inline/*",
       "test": "namespace-uri(.) = ancestor::doc:document[1]/core:extensions/core:extension/@namespace",
       "requirement": "Extension content MUST use a namespace declared in core:extensions.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-FOOTNOTE-002",
@@ -290,10 +334,12 @@
       "context": "doc:footnotes/doc:footnote",
       "test": "not(.//doc:footnote-ref)",
       "requirement": "Footnote content MUST NOT contain another footnote reference.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-FOOTNOTE-003",
@@ -318,10 +364,12 @@
       "context": "doc:page-number | doc:total-pages",
       "test": "ancestor::doc:header or ancestor::doc:footer",
       "requirement": "Page-number fields are permitted only in Header/Footer content.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-GENERATED-001",
@@ -331,10 +379,27 @@
       "context": "doc:table-of-contents",
       "test": "not(@min-level) or not(@max-level) or not(@min-level) or not(@max-level) or number(@min-level) <= number(@max-level)",
       "requirement": "Table of contents min-level MUST NOT exceed max-level.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-HEADER-006",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "header-footer-content",
+      "context": "doc:header | doc:footer",
+      "test": "not(.//doc:footnote-ref)",
+      "requirement": "Header/Footer content MUST NOT contain footnote references.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-HEADER-002",
@@ -344,62 +409,12 @@
       "context": "doc:footers/doc:footer",
       "test": "not(@variant = preceding-sibling::doc:footer/@variant)",
       "requirement": "Footer variants MUST be unique within a Section.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
-    },
-    {
-      "code": "DOC-HEADER-006",
-      "kind": "assert",
-      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
-      "pattern": "header-footer-variants",
-      "context": "doc:header | doc:footer",
-      "test": "not(.//doc:footnote-ref)",
-      "requirement": "Header/Footer content MUST NOT contain footnote references.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
-    },
-    {
-      "code": "DOC-HEADER-003",
-      "kind": "assert",
-      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
-      "pattern": "header-footer-variants",
-      "context": "doc:header[@link-to-previous='true'] | doc:footer[@link-to-previous='true']",
-      "test": "not(*) and normalize-space(.) = ''",
-      "requirement": "A linked Header/Footer MUST NOT contain local content.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
-    },
-    {
-      "code": "DOC-HEADER-004",
-      "kind": "assert",
-      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
-      "pattern": "header-footer-variants",
-      "context": "doc:header[@link-to-previous='true'] | doc:footer[@link-to-previous='true']",
-      "test": "ancestor::doc:section[1]/preceding-sibling::doc:section[1]",
-      "requirement": "The first Section cannot link a Header/Footer to a previous Section.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
-    },
-    {
-      "code": "DOC-HEADER-005",
-      "kind": "assert",
-      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
-      "pattern": "header-footer-variants",
-      "context": "doc:header[@link-to-previous='true'] | doc:footer[@link-to-previous='true']",
-      "test": "(self::doc:header and ancestor::doc:section[1]/preceding-sibling::doc:section[1]/doc:headers/doc:header[@variant = current()/@variant]) or (self::doc:footer and ancestor::doc:section[1]/preceding-sibling::doc:section[1]/doc:footers/doc:footer[@variant = current()/@variant])",
-      "requirement": "A linked Header/Footer MUST have a matching variant in the immediately preceding Section.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-HEADER-001",
@@ -409,10 +424,12 @@
       "context": "doc:headers/doc:header",
       "test": "not(@variant = preceding-sibling::doc:header/@variant)",
       "requirement": "Header variants MUST be unique within a Section.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-ID-001",
@@ -422,10 +439,12 @@
       "context": "//*[@id]",
       "test": "not(@id = preceding::*/@id) and not(@id = ancestor::*/@id)",
       "requirement": "IDs MUST be unique within the Document.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-ASSET-001",
@@ -469,10 +488,12 @@
       "context": "doc:image",
       "test": "((not(@anchor) or @anchor='inline') and (not(@wrap) or @wrap='inline')) or ((@anchor='paragraph' or @anchor='page') and @wrap and @wrap!='inline')",
       "requirement": "Inline images use inline wrapping; positioned images use a non-inline wrapping mode.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-IMAGE-002",
@@ -482,10 +503,12 @@
       "context": "doc:image",
       "test": "not(@rotation-deg) or (number(@rotation-deg) >= 0 and number(@rotation-deg) < 360)",
       "requirement": "rotation-deg MUST be in the range 0 inclusive to 360 exclusive.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TEXTBOX-001",
@@ -495,10 +518,12 @@
       "context": "doc:text-box",
       "test": "not(.//doc:text-box)",
       "requirement": "Nested Text Boxes are not supported in Document 1.0.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TEXTBOX-002",
@@ -508,10 +533,12 @@
       "context": "doc:text-box",
       "test": "not(@min-width-mm) or not(@max-width-mm) or number(@min-width-mm) <= number(@max-width-mm)",
       "requirement": "min-width-mm MUST NOT exceed max-width-mm.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TEXTBOX-003",
@@ -521,10 +548,102 @@
       "context": "doc:text-box",
       "test": "not(@min-height-mm) or not(@max-height-mm) or number(@min-height-mm) <= number(@max-height-mm)",
       "requirement": "min-height-mm MUST NOT exceed max-height-mm.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-HEADER-003",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "linked-header-footer",
+      "context": "doc:header[@link-to-previous='true'] | doc:footer[@link-to-previous='true']",
+      "test": "not(*) and normalize-space(.) = ''",
+      "requirement": "A linked Header/Footer MUST NOT contain local content.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-HEADER-004",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "linked-header-footer",
+      "context": "doc:header[@link-to-previous='true'] | doc:footer[@link-to-previous='true']",
+      "test": "ancestor::doc:section[1]/preceding-sibling::doc:section[1]",
+      "requirement": "The first Section cannot link a Header/Footer to a previous Section.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-HEADER-005",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "linked-header-footer",
+      "context": "doc:header[@link-to-previous='true'] | doc:footer[@link-to-previous='true']",
+      "test": "(self::doc:header and ancestor::doc:section[1]/preceding-sibling::doc:section[1]/doc:headers/doc:header[@variant = current()/@variant]) or (self::doc:footer and ancestor::doc:section[1]/preceding-sibling::doc:section[1]/doc:footers/doc:footer[@variant = current()/@variant])",
+      "requirement": "A linked Header/Footer MUST have a matching variant in the immediately preceding Section.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-NUM-001",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "list-numbering-references",
+      "context": "doc:list",
+      "test": "count(//doc:numbering/doc:definition[@id = current()/@definition-ref]) = 1",
+      "requirement": "list definition-ref MUST resolve to exactly one numbering definition.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-NUM-002",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "list-numbering-references",
+      "context": "doc:list",
+      "test": "not(@continue-from) or count(preceding::doc:list[@id = current()/@continue-from]) = 1",
+      "requirement": "continue-from MUST reference an earlier list instance.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-NUM-006",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "noncustom-numbering-marker",
+      "context": "doc:numbering/doc:definition/doc:level[@format!='custom']",
+      "test": "not(@marker-text)",
+      "requirement": "marker-text is reserved for custom numbering levels.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-003",
@@ -534,10 +653,12 @@
       "context": "doc:margins",
       "test": "@top-mm or @right-mm or @bottom-mm or @left-mm or @gutter-mm",
       "requirement": "margins MUST override at least one measurement.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-004",
@@ -547,10 +668,12 @@
       "context": "doc:page-numbering",
       "test": "not(@mode='restart') or @start-at",
       "requirement": "Restart numbering MUST specify start-at.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-005",
@@ -560,10 +683,12 @@
       "context": "doc:page-numbering",
       "test": "not(@start-at) or @mode='restart'",
       "requirement": "Continuing numbering MUST NOT specify start-at.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-006",
@@ -573,10 +698,12 @@
       "context": "doc:page-rule",
       "test": "(@selector='boundary' and @boundary-ref) or (@selector!='boundary' and not(@boundary-ref))",
       "requirement": "Only boundary page rules have boundary-ref, and boundary rules require it.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-007",
@@ -586,10 +713,12 @@
       "context": "doc:page-rule",
       "test": "not(@selector='boundary') or count(ancestor::doc:section[1]//doc:page-break[@id = current()/@boundary-ref]) = 1",
       "requirement": "A boundary page rule MUST target exactly one identified page-break.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-008",
@@ -599,10 +728,12 @@
       "context": "doc:page-rule",
       "test": "not(@selector = preceding-sibling::doc:page-rule/@selector and @selector != 'boundary') and not(@selector='boundary' and @boundary-ref = preceding-sibling::doc:page-rule[@selector='boundary']/@boundary-ref)",
       "requirement": "Page rules MUST NOT duplicate a selector or boundary target.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-009",
@@ -612,10 +743,12 @@
       "context": "doc:page-rule",
       "test": "doc:page-setup/* or doc:page-setup/@header-distance-mm or doc:page-setup/@footer-distance-mm",
       "requirement": "A page rule MUST override at least one page property.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-010",
@@ -625,10 +758,12 @@
       "context": "doc:page-setup",
       "test": "* or @header-distance-mm or @footer-distance-mm",
       "requirement": "page-setup MUST override at least one property.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-PAGE-002",
@@ -638,12 +773,13 @@
       "context": "doc:page-size",
       "test": "(@preset = 'custom' and @width-mm and @height-mm) or (@preset and @preset != 'custom' and ((not(@width-mm) and not(@height-mm)) or (@width-mm and @height-mm)))",
       "requirement": "page-size MUST declare a standard preset or custom dimensions; custom requires width-mm and height-mm.",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/valid-advanced.fdoc"
+        "conformance/document/valid-advanced.fdoc",
+        "tools/test_document_schematron.py"
       ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-CITATION-001",
@@ -653,10 +789,12 @@
       "context": "doc:citation",
       "test": "count(//doc:citation-sources/doc:source[@id = current()/@source-ref]) = 1",
       "requirement": "citation source-ref MUST resolve to exactly one citation source.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-REF-002",
@@ -666,10 +804,12 @@
       "context": "doc:cross-reference",
       "test": "count(//doc:section[@id = current()/@target-ref] | //doc:heading[@id = current()/@target-ref] | //doc:table[@id = current()/@target-ref] | //doc:image[@id = current()/@target-ref] | //doc:list-item[@id = current()/@target-ref] | //doc:bookmark[@id = current()/@target-ref]) = 1",
       "requirement": "cross-reference target MUST be a supported cross-reference target.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-FOOTNOTE-001",
@@ -679,10 +819,12 @@
       "context": "doc:footnote-ref",
       "test": "count(ancestor::doc:section[1]/doc:footnotes/doc:footnote[@id = current()/@target-ref]) = 1",
       "requirement": "footnote-ref MUST target a footnote in the same Section.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-REF-003",
@@ -692,10 +834,12 @@
       "context": "doc:hyperlink",
       "test": "(normalize-space(@href) != '' and not(@target-ref)) or (@target-ref and not(@href))",
       "requirement": "A hyperlink MUST declare exactly one of href or target-ref.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-REF-004",
@@ -705,10 +849,12 @@
       "context": "doc:hyperlink",
       "test": "not(@href) or starts-with(@href,'https://') or starts-with(@href,'http://') or starts-with(@href,'mailto:')",
       "requirement": "External hyperlink schemes are limited to HTTP, HTTPS, and mailto.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-REF-005",
@@ -718,10 +864,12 @@
       "context": "doc:hyperlink",
       "test": "not(@target-ref) or count(//doc:section[@id = current()/@target-ref] | //doc:paragraph[@id = current()/@target-ref] | //doc:heading[@id = current()/@target-ref] | //doc:list[@id = current()/@target-ref] | //doc:list-item[@id = current()/@target-ref] | //doc:image[@id = current()/@target-ref] | //doc:text-box[@id = current()/@target-ref] | //doc:table[@id = current()/@target-ref] | //doc:bookmark[@id = current()/@target-ref] | //doc:page-break[@id = current()/@target-ref]) = 1",
       "requirement": "Internal hyperlink target-ref MUST resolve to exactly one addressable target.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-REF-001",
@@ -749,12 +897,13 @@
       "context": "doc:section",
       "test": "count(doc:body) = 1",
       "requirement": "A Section MUST contain exactly one body.",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/valid-basic.fdoc"
+        "conformance/document/valid-basic.fdoc",
+        "tools/test_document_schematron.py"
       ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-SEC-002",
@@ -764,10 +913,12 @@
       "context": "doc:section",
       "test": "count(doc:properties) <= 1 and count(doc:headers) <= 1 and count(doc:footers) <= 1 and count(doc:footnotes) <= 1",
       "requirement": "Section properties, headers, footers, and footnotes are singletons.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-SEC-003",
@@ -777,10 +928,12 @@
       "context": "doc:section",
       "test": "not(doc:properties) or ((not(doc:headers) or doc:properties/following-sibling::doc:headers) and (not(doc:footers) or doc:properties/following-sibling::doc:footers) and doc:properties/following-sibling::doc:body)",
       "requirement": "Section properties MUST precede headers, footers, and body.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-SEC-004",
@@ -790,10 +943,12 @@
       "context": "doc:section",
       "test": "not(doc:headers) or (not(doc:footers) or doc:headers/following-sibling::doc:footers) and doc:headers/following-sibling::doc:body",
       "requirement": "headers MUST precede footers and body.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-SEC-005",
@@ -803,10 +958,12 @@
       "context": "doc:section",
       "test": "not(doc:footers) or doc:footers/following-sibling::doc:body",
       "requirement": "footers MUST precede body.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-SEC-006",
@@ -818,36 +975,11 @@
       "requirement": "A section-break MUST be the final block in its Section body.",
       "coverageStatus": "covered",
       "testPaths": [
+        "tools/test_document_schematron.py",
         "tools/test_document_semantics.py"
       ],
       "negativePaths": [],
       "plannedWorkPackage": null
-    },
-    {
-      "code": "DOC-NUM-001",
-      "kind": "assert",
-      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
-      "pattern": "styles-and-numbering",
-      "context": "doc:list",
-      "test": "count(//doc:numbering/doc:definition[@id = current()/@definition-ref]) = 1",
-      "requirement": "list definition-ref MUST resolve to exactly one numbering definition.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
-    },
-    {
-      "code": "DOC-NUM-002",
-      "kind": "assert",
-      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
-      "pattern": "styles-and-numbering",
-      "context": "doc:list",
-      "test": "not(@continue-from) or count(preceding::doc:list[@id = current()/@continue-from]) = 1",
-      "requirement": "continue-from MUST reference an earlier list instance.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
     },
     {
       "code": "DOC-NUM-003",
@@ -857,10 +989,12 @@
       "context": "doc:numbering/doc:definition/doc:level",
       "test": "not(@level = preceding-sibling::doc:level/@level)",
       "requirement": "Numbering levels MUST be unique within a definition.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-NUM-004",
@@ -870,36 +1004,12 @@
       "context": "doc:numbering/doc:definition/doc:level",
       "test": "number(@level) = count(preceding-sibling::doc:level) + 1",
       "requirement": "Numbering levels MUST be contiguous and start at level 1.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
-    },
-    {
-      "code": "DOC-NUM-006",
-      "kind": "assert",
-      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
-      "pattern": "styles-and-numbering",
-      "context": "doc:numbering/doc:definition/doc:level[@format!='custom']",
-      "test": "not(@marker-text)",
-      "requirement": "marker-text is reserved for custom numbering levels.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
-    },
-    {
-      "code": "DOC-NUM-005",
-      "kind": "assert",
-      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
-      "pattern": "styles-and-numbering",
-      "context": "doc:numbering/doc:definition/doc:level[@format='custom']",
-      "test": "string-length(normalize-space(@marker-text)) > 0",
-      "requirement": "Custom numbering levels require non-empty marker-text.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-STYLE-004",
@@ -909,10 +1019,12 @@
       "context": "doc:paragraph | doc:heading | doc:list | doc:table | doc:cell | doc:table-of-contents | doc:index | doc:bold | doc:italic | doc:underline | doc:code | doc:hyperlink | doc:reference | doc:cross-reference | doc:index-entry",
       "test": "not(@style-ref) or @style-ref = 'builtin:normal' or @style-ref = 'builtin:title' or @style-ref = 'builtin:subtitle' or @style-ref = 'builtin:heading-1' or @style-ref = 'builtin:heading-2' or @style-ref = 'builtin:heading-3' or @style-ref = 'builtin:heading-4' or @style-ref = 'builtin:heading-5' or @style-ref = 'builtin:heading-6' or count(//doc:style[@id = current()/@style-ref]) = 1",
       "requirement": "style-ref MUST resolve to a declared custom style or supported built-in style.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-STYLE-006",
@@ -922,12 +1034,13 @@
       "context": "doc:paragraph | doc:heading | doc:list | doc:table | doc:cell | doc:table-of-contents | doc:index | doc:bold | doc:italic | doc:underline | doc:code | doc:hyperlink | doc:reference | doc:cross-reference | doc:index-entry",
       "test": "not(@style-ref) or starts-with(@style-ref,'builtin:') or (self::doc:table and //doc:style[@id = current()/@style-ref and @kind='table']) or (self::doc:cell and //doc:style[@id = current()/@style-ref and @kind='cell']) or (self::doc:bold or self::doc:italic or self::doc:underline or self::doc:code or self::doc:hyperlink or self::doc:reference or self::doc:cross-reference or self::doc:index-entry) and //doc:style[@id = current()/@style-ref and @kind='character'] or (self::doc:paragraph or self::doc:heading or self::doc:list or self::doc:table-of-contents or self::doc:index) and //doc:style[@id = current()/@style-ref and @kind='paragraph']",
       "requirement": "style-ref MUST resolve to a style of the kind supported by its element.",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/valid-advanced.fdoc"
+        "conformance/document/valid-advanced.fdoc",
+        "tools/test_document_schematron.py"
       ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-STYLE-001",
@@ -937,10 +1050,12 @@
       "context": "doc:style",
       "test": "not(@name = preceding-sibling::doc:style[@kind = current()/@kind]/@name)",
       "requirement": "Style names MUST be unique within a style kind.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-STYLE-002",
@@ -950,10 +1065,12 @@
       "context": "doc:style",
       "test": "not(@based-on) or count(../doc:style[@id = current()/@based-on]) = 1 or @based-on = 'builtin:normal' or @based-on = 'builtin:title' or @based-on = 'builtin:subtitle' or starts-with(@based-on,'builtin:heading-')",
       "requirement": "based-on MUST identify one custom or supported built-in style.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-STYLE-003",
@@ -963,10 +1080,12 @@
       "context": "doc:style",
       "test": "not(@based-on = @id)",
       "requirement": "A style MUST NOT inherit from itself.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-STYLE-005",
@@ -976,10 +1095,12 @@
       "context": "doc:style",
       "test": "not(@based-on) or starts-with(@based-on,'builtin:') or count(../doc:style[@id = current()/@based-on and @kind = current()/@kind]) = 1",
       "requirement": "A custom style MUST inherit from a style of the same kind.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TABLE-006",
@@ -989,10 +1110,12 @@
       "context": "doc:cell",
       "test": "not(@row-span) or number(@row-span) <= count(../following-sibling::doc:row) + 1",
       "requirement": "row-span MUST NOT extend beyond the final table row.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TABLE-007",
@@ -1002,10 +1125,12 @@
       "context": "doc:cell",
       "test": "not(../../doc:columns) or not(@column-span) or number(@column-span) <= count(../../doc:columns/doc:column)",
       "requirement": "column-span MUST NOT exceed the declared table column count.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TABLE-008",
@@ -1031,10 +1156,12 @@
       "context": "doc:columns/doc:column",
       "test": "not(@index = preceding-sibling::doc:column/@index)",
       "requirement": "Column indexes MUST be unique.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TABLE-004",
@@ -1044,10 +1171,12 @@
       "context": "doc:row",
       "test": "@kind='header' or @kind='body' or @kind='footer'",
       "requirement": "Rows use a declared header/body/footer kind.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TABLE-005",
@@ -1057,10 +1186,12 @@
       "context": "doc:row",
       "test": "not(@repeat-on-pages='true') or @kind='header'",
       "requirement": "Only header rows may repeat on subsequent pages.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TABLE-001",
@@ -1072,6 +1203,7 @@
       "requirement": "A table MUST contain at least one body row.",
       "coverageStatus": "covered",
       "testPaths": [
+        "tools/test_document_schematron.py",
         "tools/test_document_semantics.py"
       ],
       "negativePaths": [],
@@ -1085,10 +1217,12 @@
       "context": "doc:table",
       "test": "not(doc:row[@kind='header']/preceding-sibling::doc:row[@kind!='header']) and not(doc:row[@kind='footer']/following-sibling::doc:row)",
       "requirement": "Header rows precede body rows and footer rows follow all other rows.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "DOC-TABLE-003",
@@ -1098,10 +1232,12 @@
       "context": "doc:table",
       "test": "not(doc:table-properties/@layout='fixed') or doc:columns",
       "requirement": "Column definitions MUST declare unique indexes.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-011",

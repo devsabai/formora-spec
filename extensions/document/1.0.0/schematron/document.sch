@@ -45,14 +45,6 @@
     <sch:rule context="doc:footers/doc:footer">
       <sch:assert id="DOC-HEADER-002" test="not(@variant = preceding-sibling::doc:footer/@variant)">Footer variants MUST be unique within a Section.</sch:assert>
     </sch:rule>
-    <sch:rule context="doc:header | doc:footer">
-      <sch:assert id="DOC-HEADER-006" test="not(.//doc:footnote-ref)">Header/Footer content MUST NOT contain footnote references.</sch:assert>
-    </sch:rule>
-    <sch:rule context="doc:header[@link-to-previous='true'] | doc:footer[@link-to-previous='true']">
-      <sch:assert id="DOC-HEADER-003" test="not(*) and normalize-space(.) = ''">A linked Header/Footer MUST NOT contain local content.</sch:assert>
-      <sch:assert id="DOC-HEADER-004" test="ancestor::doc:section[1]/preceding-sibling::doc:section[1]">The first Section cannot link a Header/Footer to a previous Section.</sch:assert>
-      <sch:assert id="DOC-HEADER-005" test="(self::doc:header and ancestor::doc:section[1]/preceding-sibling::doc:section[1]/doc:headers/doc:header[@variant = current()/@variant]) or (self::doc:footer and ancestor::doc:section[1]/preceding-sibling::doc:section[1]/doc:footers/doc:footer[@variant = current()/@variant])">A linked Header/Footer MUST have a matching variant in the immediately preceding Section.</sch:assert>
-    </sch:rule>
   </sch:pattern>
 
   <sch:pattern id="page-layout">
@@ -88,19 +80,9 @@
       <sch:assert id="DOC-STYLE-004" test="not(@style-ref) or @style-ref = 'builtin:normal' or @style-ref = 'builtin:title' or @style-ref = 'builtin:subtitle' or @style-ref = 'builtin:heading-1' or @style-ref = 'builtin:heading-2' or @style-ref = 'builtin:heading-3' or @style-ref = 'builtin:heading-4' or @style-ref = 'builtin:heading-5' or @style-ref = 'builtin:heading-6' or count(//doc:style[@id = current()/@style-ref]) = 1">style-ref MUST resolve to a declared custom style or supported built-in style.</sch:assert>
       <sch:assert id="DOC-STYLE-006" test="not(@style-ref) or starts-with(@style-ref,'builtin:') or (self::doc:table and //doc:style[@id = current()/@style-ref and @kind='table']) or (self::doc:cell and //doc:style[@id = current()/@style-ref and @kind='cell']) or (self::doc:bold or self::doc:italic or self::doc:underline or self::doc:code or self::doc:hyperlink or self::doc:reference or self::doc:cross-reference or self::doc:index-entry) and //doc:style[@id = current()/@style-ref and @kind='character'] or (self::doc:paragraph or self::doc:heading or self::doc:list or self::doc:table-of-contents or self::doc:index) and //doc:style[@id = current()/@style-ref and @kind='paragraph']">style-ref MUST resolve to a style of the kind supported by its element.</sch:assert>
     </sch:rule>
-    <sch:rule context="doc:list">
-      <sch:assert id="DOC-NUM-001" test="count(//doc:numbering/doc:definition[@id = current()/@definition-ref]) = 1">list definition-ref MUST resolve to exactly one numbering definition.</sch:assert>
-      <sch:assert id="DOC-NUM-002" test="not(@continue-from) or count(preceding::doc:list[@id = current()/@continue-from]) = 1">continue-from MUST reference an earlier list instance.</sch:assert>
-    </sch:rule>
     <sch:rule context="doc:numbering/doc:definition/doc:level">
       <sch:assert id="DOC-NUM-003" test="not(@level = preceding-sibling::doc:level/@level)">Numbering levels MUST be unique within a definition.</sch:assert>
       <sch:assert id="DOC-NUM-004" test="number(@level) = count(preceding-sibling::doc:level) + 1">Numbering levels MUST be contiguous and start at level 1.</sch:assert>
-    </sch:rule>
-    <sch:rule context="doc:numbering/doc:definition/doc:level[@format='custom']">
-      <sch:assert id="DOC-NUM-005" test="string-length(normalize-space(@marker-text)) &gt; 0">Custom numbering levels require non-empty marker-text.</sch:assert>
-    </sch:rule>
-    <sch:rule context="doc:numbering/doc:definition/doc:level[@format!='custom']">
-      <sch:assert id="DOC-NUM-006" test="not(@marker-text)">marker-text is reserved for custom numbering levels.</sch:assert>
     </sch:rule>
   </sch:pattern>
 
@@ -176,4 +158,35 @@
       <sch:assert id="DOC-EXT-001" test="namespace-uri(.) = ancestor::doc:document[1]/core:extensions/core:extension/@namespace">Extension content MUST use a namespace declared in core:extensions.</sch:assert>
     </sch:rule>
   </sch:pattern>
+
+  <!-- Isolate overlapping contexts so each normative assertion is evaluated. -->
+  <sch:pattern id="header-footer-content">
+    <sch:rule context="doc:header | doc:footer">
+      <sch:assert id="DOC-HEADER-006" test="not(.//doc:footnote-ref)">Header/Footer content MUST NOT contain footnote references.</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern id="linked-header-footer">
+    <sch:rule context="doc:header[@link-to-previous='true'] | doc:footer[@link-to-previous='true']">
+      <sch:assert id="DOC-HEADER-003" test="not(*) and normalize-space(.) = ''">A linked Header/Footer MUST NOT contain local content.</sch:assert>
+      <sch:assert id="DOC-HEADER-004" test="ancestor::doc:section[1]/preceding-sibling::doc:section[1]">The first Section cannot link a Header/Footer to a previous Section.</sch:assert>
+      <sch:assert id="DOC-HEADER-005" test="(self::doc:header and ancestor::doc:section[1]/preceding-sibling::doc:section[1]/doc:headers/doc:header[@variant = current()/@variant]) or (self::doc:footer and ancestor::doc:section[1]/preceding-sibling::doc:section[1]/doc:footers/doc:footer[@variant = current()/@variant])">A linked Header/Footer MUST have a matching variant in the immediately preceding Section.</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern id="list-numbering-references">
+    <sch:rule context="doc:list">
+      <sch:assert id="DOC-NUM-001" test="count(//doc:numbering/doc:definition[@id = current()/@definition-ref]) = 1">list definition-ref MUST resolve to exactly one numbering definition.</sch:assert>
+      <sch:assert id="DOC-NUM-002" test="not(@continue-from) or count(preceding::doc:list[@id = current()/@continue-from]) = 1">continue-from MUST reference an earlier list instance.</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern id="custom-numbering-marker">
+    <sch:rule context="doc:numbering/doc:definition/doc:level[@format='custom']">
+      <sch:assert id="DOC-NUM-005" test="string-length(normalize-space(@marker-text)) &gt; 0">Custom numbering levels require non-empty marker-text.</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern id="noncustom-numbering-marker">
+    <sch:rule context="doc:numbering/doc:definition/doc:level[@format!='custom']">
+      <sch:assert id="DOC-NUM-006" test="not(@marker-text)">marker-text is reserved for custom numbering levels.</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+
 </sch:schema>

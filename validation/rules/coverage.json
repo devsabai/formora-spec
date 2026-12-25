@@ -164,42 +164,44 @@
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "core/1.0.0/schematron/core.sch"
       ],
       "testPaths": [
-        "conformance/core/valid-envelope.xml"
+        "conformance/core/valid-envelope.xml",
+        "tools/test_core_schematron.py"
       ],
-      "directTestPaths": [],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "positivePaths": [
         "conformance/core/valid-envelope.xml"
       ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A positive fixture exercises the rule, but no negative fixture or direct test asserts its diagnostic path."
+      "vectorPaths": []
     },
     {
       "code": "CORE-ROOT-002",
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "core/1.0.0/schematron/core.sch"
       ],
       "testPaths": [
-        "conformance/core/valid-envelope.xml"
+        "conformance/core/valid-envelope.xml",
+        "tools/test_core_schematron.py"
       ],
-      "directTestPaths": [],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "positivePaths": [
         "conformance/core/valid-envelope.xml"
       ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A positive fixture exercises the rule, but no negative fixture or direct test asserts its diagnostic path."
+      "vectorPaths": []
     },
     {
       "code": "CORE-ROOT-003",
@@ -266,89 +268,98 @@
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "core/1.0.0/schematron/core.sch"
       ],
       "testPaths": [
-        "conformance/core/valid-extension-manifest.xml"
+        "conformance/core/valid-extension-manifest.xml",
+        "tools/test_core_schematron.py"
       ],
-      "directTestPaths": [],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "positivePaths": [
         "conformance/core/valid-extension-manifest.xml"
       ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A positive fixture exercises the rule, but no negative fixture or direct test asserts its diagnostic path."
+      "vectorPaths": []
     },
     {
       "code": "CORE-EXT-005",
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "core/1.0.0/schematron/core.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "CORE-EXT-005-DUP",
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "core/1.0.0/schematron/core.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "CORE-EXT-006",
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "core/1.0.0/schematron/core.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "CORE-META-003",
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "core/1.0.0/schematron/core.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "CORE-PRES-001",
@@ -415,35 +426,39 @@
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "tools/validate_repo.py",
         "tools/validation_contract.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-ROOT-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-ROOT-002",
@@ -470,108 +485,119 @@
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-ROOT-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-ORDER-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-ORDER-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-SEC-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
       "testPaths": [
-        "conformance/document/valid-basic.fdoc"
+        "conformance/document/valid-basic.fdoc",
+        "tools/test_document_schematron.py"
       ],
-      "directTestPaths": [],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [
         "conformance/document/valid-basic.fdoc"
       ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A positive fixture exercises the rule, but no negative fixture or direct test asserts its diagnostic path."
+      "vectorPaths": []
     },
     {
       "code": "DOC-ID-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "SHEET-ROOT-001",
@@ -1488,71 +1514,79 @@
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-EXT-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-FOOTNOTE-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-FOOTNOTE-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-FOOTNOTE-003",
@@ -1579,518 +1613,575 @@
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-GENERATED-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-HEADER-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-HEADER-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-HEADER-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-HEADER-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-HEADER-005",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-HEADER-006",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-IMAGE-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-IMAGE-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-NUM-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-NUM-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-NUM-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-NUM-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-NUM-005",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-NUM-006",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-NUM-007",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-ORDER-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-ORDER-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
       "testPaths": [
-        "conformance/document/valid-advanced.fdoc"
+        "conformance/document/valid-advanced.fdoc",
+        "tools/test_document_schematron.py"
       ],
-      "directTestPaths": [],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [
         "conformance/document/valid-advanced.fdoc"
       ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A positive fixture exercises the rule, but no negative fixture or direct test asserts its diagnostic path."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-005",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-006",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-007",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-008",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-009",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-010",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-PAGE-011",
@@ -2177,139 +2268,155 @@
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-REF-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-REF-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-REF-005",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-SEC-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-SEC-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-SEC-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-SEC-005",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-SEC-006",
@@ -2322,9 +2429,11 @@
         "tools/document_semantics.py"
       ],
       "testPaths": [
+        "tools/test_document_schematron.py",
         "tools/test_document_semantics.py"
       ],
       "directTestPaths": [
+        "tools/test_document_schematron.py",
         "tools/test_document_semantics.py"
       ],
       "positivePaths": [],
@@ -2355,110 +2464,121 @@
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-STYLE-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-STYLE-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-STYLE-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-STYLE-005",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-STYLE-006",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
       "testPaths": [
-        "conformance/document/valid-advanced.fdoc"
+        "conformance/document/valid-advanced.fdoc",
+        "tools/test_document_schematron.py"
       ],
-      "directTestPaths": [],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [
         "conformance/document/valid-advanced.fdoc"
       ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A positive fixture exercises the rule, but no negative fixture or direct test asserts its diagnostic path."
+      "vectorPaths": []
     },
     {
       "code": "DOC-STYLE-007",
@@ -2490,26 +2610,8 @@
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [],
-      "directTestPaths": [],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
-    },
-    {
-      "code": "DOC-TABLE-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
       "testPaths": [
@@ -2523,109 +2625,143 @@
       "vectorPaths": []
     },
     {
-      "code": "DOC-TABLE-002",
+      "code": "DOC-TABLE-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
     },
     {
       "code": "DOC-TABLE-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-TABLE-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-TABLE-005",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-TABLE-006",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-TABLE-007",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-TABLE-008",
@@ -2655,17 +2791,19 @@
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-TABLE-010",
@@ -2719,52 +2857,58 @@
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-TEXTBOX-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "DOC-TEXTBOX-003",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/document/1.0.0/schematron/document.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "SHEET-SCHEMA-006",

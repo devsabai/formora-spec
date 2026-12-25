@@ -126,5 +126,19 @@ class DocumentSemanticTests(unittest.TestCase):
                     self.assertIn(case["diagnostic"], {code for code, _ in diagnostics})
 
 
+    def test_list_continuation_cannot_restart_or_set_start_value(self):
+        root = document('<doc:list continue-from="00000000-0000-4000-8000-000000000090" start-at="1"/>')
+        self.assertIn("DOC-NUM-007", self.codes(root))
+
+    def test_unsupported_style_format_property_has_stable_diagnostic(self):
+        root = document('<doc:paragraph>body</doc:paragraph>')
+        styles = ET.SubElement(root, f"{{{D}}}styles")
+        style = ET.SubElement(styles, f"{{{D}}}style", {
+            "id": "00000000-0000-4000-8000-000000000099", "name": "Unsupported", "kind": "paragraph"
+        })
+        ET.SubElement(style, f"{{{D}}}format", {"mystery-property": "value"})
+        self.assertIn("DOC-STYLE-008", self.codes(root))
+
+
 if __name__ == "__main__":
     unittest.main()

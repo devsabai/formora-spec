@@ -140,5 +140,12 @@ class ValidationReportTests(unittest.TestCase):
         self.assertEqual(validate_error_registry(REGISTRY), [])
 
 
+    def test_duplicate_registry_code_has_stable_core_validation_diagnostic(self):
+        registry = copy.deepcopy(REGISTRY)
+        registry["codes"].append(copy.deepcopy(registry["codes"][0]))
+        diagnostics = validate_error_registry(registry)
+        self.assertIn("CORE-VAL-001", {code for code, _ in diagnostics})
+
+
 if __name__ == "__main__":
     unittest.main()
