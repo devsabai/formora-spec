@@ -70,9 +70,27 @@ Cross-Sheet formulas, arbitrary external references, and live external-service e
 
 ## 6. Views and formatting
 
-Every Sheet declares at least one `grid` View. The Sheet's `default-view`, when present, must name a declared View. Grid rows and columns are presentation mappings over Table records and Fields; visual coordinates are not canonical identities. Basic field/cell display formatting may be stored as presentation metadata and must not change canonical values.
+Every Sheet declares at least one `grid` View. The Sheet's `default-view`, when present, must name a declared View. Grid rows and columns are presentation mappings over Table records and Fields; visual coordinates are not canonical identities.
 
-The initial scope focuses on ordinary tabular editing, basic formatting, dropdowns, and practical date display. Charts and pivot tables are explicitly deferred and are not part of Spreadsheet 1.0.0. Advanced spreadsheet analytics and automation are also excluded.
+### 6.1 Basic field and cell formatting
+
+A Field or Value may contain at most one optional `format` element. Field formatting supplies defaults for the column; Value formatting overrides only the properties it explicitly sets. Formatting is presentation metadata and MUST NOT change canonical stored values.
+
+The initial format attributes are:
+
+- `width`: positive logical pixel width (presentation hint; renderers may clamp it).
+- `horizontal-align`: `start`, `center`, or `end`.
+- `vertical-align`: `top`, `middle`, or `bottom`.
+- `wrap`, `bold`, `italic`, and `number-grouping`: `true` or `false`.
+- `text-color` and `background-color`: six-digit hexadecimal colors (`#RRGGBB`).
+- `number-decimals`: integer from 0 through 10; valid only for `integer` and `decimal` Fields.
+- `date-pattern`: `iso`, `dmy-slash`, `mdy-slash`, `d-mmm-yyyy`, or `mmm-d-yyyy`; valid only for `date` and `date-time` Fields.
+
+For Value-level formatting, the referenced Field determines which type-specific properties are permitted. Unspecified Value properties inherit the Field's format. There is no style inheritance chain or executable formatting expression in this initial contract.
+
+`date` values are stored as ISO 8601 calendar dates regardless of display pattern. A Formora UI may provide a date picker for `date` Fields; the picker interaction is not serialized as a separate object. Time-zone and locale presentation must not rewrite the stored date.
+
+The initial scope focuses on ordinary tabular editing, basic field/cell formatting, dropdowns, and practical date display. Charts and pivot tables are explicitly deferred and are not part of Spreadsheet 1.0.0. Advanced spreadsheet analytics and automation are also excluded.
 
 ## 7. Validation and safety
 
@@ -110,3 +128,7 @@ The former `.fdoc` extension is a legacy filename for the unchanged Document XML
 - **REQ-SPREADSHEET-010**: Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.
 - **REQ-SPREADSHEET-011**: Legacy `.fsheet` files MUST NOT be silently renamed or treated as `.fspreadsheet` files.
 - **REQ-SPREADSHEET-012**: A legacy import MUST preserve supported data, report transformations, and leave the source unchanged.
+- **REQ-SPREADSHEET-013**: A Field or Value MUST contain no more than one `format` element.
+- **REQ-SPREADSHEET-014**: Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.
+- **REQ-SPREADSHEET-015**: Formatting metadata MUST NOT alter canonical stored values.
+- **REQ-SPREADSHEET-016**: Type-specific formatting properties MUST be valid for the referenced Field type and MUST use the defined 1.0 value ranges/enumerations.

@@ -52,6 +52,36 @@ def _valid_value(field, raw: str | None, enum_options: set[str]) -> bool:
     return True
 
 
+def _format_diagnostics(format_node, field, owner_label):
+    errors = []
+    if format_node is None:
+        return errors
+    allowed = {"start", "center", "end"}
+    if format_node.get("horizontal-align") is not None and format_node.get("horizontal-align") not in allowed:
+        errors.append(("SHEET-SPREADSHEET-029", f"{owner_label} horizontal-align is invalid."))
+    if format_node.get("vertical-align") is not None and format_node.get("vertical-align") not in {"top", "middle", "bottom"}:
+        errors.append(("SHEET-SPREADSHEET-029", f"{owner_label} vertical-align is invalid."))
+    for name in ("wrap", "bold", "italic", "number-grouping"):
+        if format_node.get(name) is not None and format_node.get(name) not in {"true", "false"}:
+            errors.append(("SHEET-SPREADSHEET-029", f"{owner_label} {name} must be true or false."))
+    width = format_node.get("width")
+    if width is not None and (not width.isdigit() or int(width) < 1 or int(width) > 2000):
+        errors.append(("SHEET-SPREADSHEET-029", f"{owner_label} width must be an integer from 1 through 2000."))
+    for color_name in ("text-color", "background-color"):
+        color = format_node.get(color_name)
+        if color is not None and re.fullmatch(r"#[0-9A-Fa-f]{6}", color) is None:
+            errors.append(("SHEET-SPREADSHEET-029", f"{owner_label} {color_name} must use #RRGGBB."))
+    number_decimals = format_node.get("number-decimals")
+    if number_decimals is not None:
+        if field.get("type") not in {"integer", "decimal"} or not number_decimals.isdigit() or int(number_decimals) > 10:
+            errors.append(("SHEET-SPREADSHEET-031", f"{owner_label} number-decimals is only valid for integer/decimal Fields and must be 0 through 10."))
+    date_pattern = format_node.get("date-pattern")
+    if date_pattern is not None:
+        if field.get("type") not in {"date", "date-time"} or date_pattern not in {"iso", "dmy-slash", "mdy-slash", "d-mmm-yyyy", "mmm-d-yyyy"}:
+            errors.append(("SHEET-SPREADSHEET-030", f"{owner_label} date-pattern is invalid for this Field type."))
+    return errors
+
+
 def validate_spreadsheet_semantics(root):
     diagnostics = []
     if root.tag != f"{SP}spreadsheet":
@@ -89,6 +119,11 @@ def validate_spreadsheet_semantics(root):
             if len(field_names) != len(set(field_names)):
                 diagnostics.append(("SHEET-SPREADSHEET-021", f"Field names in Table {table.get('id')} are not unique."))
             for field in fields:
+                field_formats = field.findall(f"{SP}format")
+                if len(field_formats) > 1:
+                    diagnostics.append(("SHEET-SPREADSHEET-029", f"Field {field.get('id')} may contain at most one format element."))
+                if field_formats:
+                    diagnostics.extend(_format_diagnostics(field_formats[0], field, f"Field {field.get('id')}"))
                 options = field.find(f"{SP}options")
                 if options is not None:
                     option_ids = [option.get("id") for option in options.findall(f"{SP}option")]
@@ -124,6 +159,11 @@ def validate_spreadsheet_semantics(root):
                     option_ids = {option.get("id") for option in option_node.findall(f"{SP}option")} if option_node is not None else set()
                     if not _valid_value(field, value.text, option_ids):
                         diagnostics.append(("SHEET-SPREADSHEET-028", f"Value for Field {field.get('id')} does not match type {field.get('type')!r}."))
+                    value_formats = value.findall(f"{SP}format")
+                    if len(value_formats) > 1:
+                        diagnostics.append(("SHEET-SPREADSHEET-029", f"Value in Record {record.get('id')} may contain at most one format element."))
+                    if value_formats:
+                        diagnostics.extend(_format_diagnostics(value_formats[0], field, f"Value in Record {record.get('id')}"))
 
         if views is not None:
             for view in views.findall(f"{SP}view"):

@@ -10,6 +10,7 @@
         <sp:table id="550e8400-e29b-41d4-a716-446655440110" name="Tasks">
           <sp:field id="550e8400-e29b-41d4-a716-446655440111" name="Title" type="text"/>
           <sp:field id="550e8400-e29b-41d4-a716-446655440112" name="Status" type="enum">
+            <sp:format width="120" horizontal-align="center" wrap="true"/>
             <sp:options><sp:option id="open" label="Open"/><sp:option id="closed" label="Closed"/><sp:option id="reopened" label="Reopened"/></sp:options>
           </sp:field>
           <sp:field id="550e8400-e29b-41d4-a716-446655440113" name="Assignee" type="reference" target-sheet-ref="550e8400-e29b-41d4-a716-446655440102" target-table-ref="550e8400-e29b-41d4-a716-446655440120" display-field-ref="550e8400-e29b-41d4-a716-446655440122" on-delete="restrict"/>
@@ -19,7 +20,7 @@
         <sp:table-data table-ref="550e8400-e29b-41d4-a716-446655440110">
           <sp:record id="550e8400-e29b-41d4-a716-446655440130">
             <sp:value field-ref="550e8400-e29b-41d4-a716-446655440111">Prepare release notes</sp:value>
-            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440112">open</sp:value>
+            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440112">open<sp:format bold="true"/></sp:value>
             <sp:value field-ref="550e8400-e29b-41d4-a716-446655440113">550e8400-e29b-41d4-a716-446655440131</sp:value>
           </sp:record>
         </sp:table-data>

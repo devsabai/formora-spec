@@ -3851,6 +3851,63 @@
       "vectorPaths": []
     },
     {
+      "code": "SHEET-SPREADSHEET-029",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-030",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-031",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
       "code": "SHEET-VIEW-001",
       "owner": "sheet",
       "severity": "error",

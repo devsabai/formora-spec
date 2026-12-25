@@ -10,6 +10,7 @@ SEMANTIC_CODES = [
     "SHEET-SPREADSHEET-012", "SHEET-SPREADSHEET-015", "SHEET-SPREADSHEET-016", "SHEET-SPREADSHEET-017", "SHEET-SPREADSHEET-018",
     "SHEET-SPREADSHEET-019", "SHEET-SPREADSHEET-020", "SHEET-SPREADSHEET-021", "SHEET-SPREADSHEET-022", "SHEET-SPREADSHEET-023",
     "SHEET-SPREADSHEET-024", "SHEET-SPREADSHEET-025", "SHEET-SPREADSHEET-026", "SHEET-SPREADSHEET-027", "SHEET-SPREADSHEET-028",
+    "SHEET-SPREADSHEET-029", "SHEET-SPREADSHEET-030", "SHEET-SPREADSHEET-031",
 ]
 FIXTURE = ROOT / "conformance/spreadsheet/valid-basic.fspreadsheet"
 SP = "{urn:formora:spreadsheet:1}"
@@ -114,6 +115,33 @@ class SpreadsheetSemanticTests(unittest.TestCase):
         value = tree.find(".//sp:value[@field-ref='550e8400-e29b-41d4-a716-446655440112']", {"sp": "urn:formora:spreadsheet:1"})
         value.text = "unknown-status"
         self.assert_code(tree, "SHEET-SPREADSHEET-028")
+
+    def test_basic_field_and_cell_formatting_is_valid(self):
+        tree = self.parse()
+        ns = {"sp": "urn:formora:spreadsheet:1"}
+        field = tree.find(".//sp:field[@type='enum']/sp:format", ns)
+        value = tree.find(".//sp:value[@field-ref='550e8400-e29b-41d4-a716-446655440112']/sp:format", ns)
+        self.assertIsNotNone(field)
+        self.assertIsNotNone(value)
+        self.assertEqual(validate_spreadsheet_semantics(tree.getroot()), [])
+
+    def test_invalid_format_dimensions_and_colors_are_rejected(self):
+        tree = self.parse()
+        field = tree.find(".//sp:field[@type='text']", {"sp": "urn:formora:spreadsheet:1"})
+        etree.SubElement(field, "{urn:formora:spreadsheet:1}format", width="wide", **{"text-color": "red"})
+        self.assert_code(tree, "SHEET-SPREADSHEET-029")
+
+    def test_date_pattern_is_restricted_to_date_fields(self):
+        tree = self.parse()
+        field = tree.find(".//sp:field[@type='text']", {"sp": "urn:formora:spreadsheet:1"})
+        etree.SubElement(field, "{urn:formora:spreadsheet:1}format", **{"date-pattern": "dmy-slash"})
+        self.assert_code(tree, "SHEET-SPREADSHEET-030")
+
+    def test_number_decimals_is_restricted_to_numeric_fields(self):
+        tree = self.parse()
+        field = tree.find(".//sp:field[@type='text']", {"sp": "urn:formora:spreadsheet:1"})
+        etree.SubElement(field, "{urn:formora:spreadsheet:1}format", **{"number-decimals": "2"})
+        self.assert_code(tree, "SHEET-SPREADSHEET-031")
 
 
 if __name__ == "__main__":

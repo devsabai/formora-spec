@@ -1316,6 +1316,27 @@
       "meaning": "A stored value does not match its declared Field type."
     },
     {
+      "code": "SHEET-SPREADSHEET-029",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Field or Value formatting metadata is invalid."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-030",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Date formatting pattern is invalid for the Field type."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-031",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Number formatting precision is invalid for the Field type."
+    },
+    {
       "code": "SHEET-VIEW-001",
       "severity": "error",
       "status": "active",

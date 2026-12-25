@@ -137,11 +137,17 @@ Make every active normative validation requirement traceable to its specificatio
 
 - Added 28 Spreadsheet diagnostics covering the multi-Sheet envelope, identity, names, table/data bindings, values, views, enum options, and cross-Sheet reference dropdowns.
 - Added 14 Spreadsheet Schematron assertions and semantic validators/tests for Sheet/Table/Field/Record IDs and references.
-- Coverage now reports 192 diagnostic codes: 186 covered, 4 pending preservation/security, 2 deprecated; no positive-only or implemented-untested codes. All 132 Schematron assertions across Core, Document, legacy Sheet, Spreadsheet, and Validation Report are covered.
-- Full suite: 137 tests pass; repository validator passes 45 XML-family files, five XSDs, and five Schematron sets.
+- Coverage now reports 195 diagnostic codes: 189 covered, 4 pending preservation/security, 2 deprecated; no positive-only or implemented-untested codes. All 132 Schematron assertions across Core, Document, legacy Sheet, Spreadsheet, and Validation Report are covered.
+- Full suite: 141 tests pass; repository validator passes 45 XML-family files, five XSDs, and five Schematron sets.
 
 ### 2026-12-25 — Legacy format compatibility fixtures
 
 - Added legacy `.fdoc` and `.fsheet` fixtures, including a legacy reference that lacks the Spreadsheet `display-field-ref`; migration vectors require user selection.
 - Added suffix/root mapping tests and verified the Document legacy-copy fixture is byte-identical to the new `.fdocument` example.
-- Verification: 137 tests pass; repository validator passes 46 XML-family files.
+- Verification: 141 tests pass; repository validator passes 46 XML-family files.
+
+### 2026-12-25 — Spreadsheet formatting diagnostics
+
+- Added three formatting diagnostics for invalid width/alignment/color values, date-pattern type compatibility, and number precision type compatibility.
+- Coverage now reports 195 diagnostic codes: 189 covered, 4 pending preservation/security, 2 deprecated. All 132 Schematron assertions remain covered.
+- Full suite: 141 tests pass; repository validator passes.
