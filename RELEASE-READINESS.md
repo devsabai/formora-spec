@@ -53,6 +53,16 @@
 - 19 Formula tests and 17 Sheet semantic tests pass; 67 total unit tests pass locally. CI Run #13 passed the full repository validation job.
 - Remaining Sheet style/rule/chart/pivot binding validation is assigned to WP-4; actual preservation Writer behavior remains WP-5.
 
+## WP-4 execution status — 2026-12-25
+
+- Status: **In progress — audit baseline established**. See [WP-4-PLAN.md](WP-4-PLAN.md) for work packages and acceptance criteria.
+- Current local unit/semantic suite: 105 tests passed. Full repository validation passes in an isolated environment with lxml/jsonschema.
+- Current diagnostic coverage inventory: 164 registered codes — 57 covered, 8 positive-only, 93 implemented-untested, 4 pending, and 2 deprecated.
+- The largest gaps are Document (62 implemented-untested; 3 positive-only) and Sheet (26 implemented-untested; 2 positive-only). Core has 5 implemented-untested and 3 positive-only codes.
+- Added a reproducible inventory for all 118 Schematron assertions; all assertion IDs map to registered diagnostics. Current assertion-level coverage is 21 covered, 8 positive-only, and 89 implemented-untested. A regression test detects inventory drift.
+- Local full repository validation passes: index, JSON Schema/registry/coverage, 30 XML-family files, four XSDs, four Schematron sets, validation reports, and positive/negative fixtures.
+- G3 remains **Pending**. No release status or normative version tags are changed by this audit.
+
 ## Gate assessment
 
 - G1 — Core Contract: **Passed** (WP-1).
