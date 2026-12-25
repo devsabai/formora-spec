@@ -1723,7 +1723,8 @@
       "coverageStatus": "covered",
       "testPaths": [
         "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet",
-        "tools/test_spreadsheet_schematron.py"
+        "tools/test_spreadsheet_schematron.py",
+        "tools/test_spreadsheet_semantics.py"
       ],
       "negativePaths": [
         "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet"
@@ -1873,7 +1874,7 @@
       "kind": "assert",
       "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
       "pattern": "spreadsheet-identifiers",
-      "context": "sp:spreadsheet//*[@id]",
+      "context": "sp:spreadsheet | sp:spreadsheet//*[@id and not(self::sp:option)]",
       "test": "not(@id = preceding::*/@id) and not(@id = ancestor::*/@id)",
       "requirement": "Addressable IDs MUST be unique within their Spreadsheet scope.",
       "coverageStatus": "covered",

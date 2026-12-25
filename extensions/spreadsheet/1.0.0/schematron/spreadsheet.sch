@@ -28,7 +28,7 @@
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="spreadsheet-identifiers">
-    <sch:rule context="sp:spreadsheet//*[@id]">
+    <sch:rule context="sp:spreadsheet | sp:spreadsheet//*[@id and not(self::sp:option)]">
       <sch:assert id="SHEET-SPREADSHEET-014" test="not(@id = preceding::*/@id) and not(@id = ancestor::*/@id)">Addressable IDs MUST be unique within their Spreadsheet scope.</sch:assert>
     </sch:rule>
   </sch:pattern>

@@ -81,7 +81,13 @@
 - Added a two-Sheet Tasks/People example and a negative dangling-Sheet-reference fixture.
 - Added Schematron assertions and semantic validation for target Sheet/Table/Field/Record resolution and rejection of copied options on reference fields.
 - Marked the former single-Sheet `sheet` extension as deprecated in the index and its specification. Added `.fdocument` as the canonical Document extension while retaining `.fdoc` as a legacy filename.
-- Verification: 125 unit tests pass; repository validator passes 43 XML-family files, five XSDs, five Schematron sets, registry/coverage, report vectors, and conformance fixtures. Spreadsheet Schematron inventory: 14 assertions, all covered; requirement inventory: 144 unique IDs.
+- Verification: 135 unit tests pass; repository validator passes 43 XML-family files, five XSDs, five Schematron sets, registry/coverage, report vectors, and conformance fixtures. Spreadsheet Schematron inventory: 14 assertions, all covered; requirement inventory: 144 unique IDs.
 - Defined the explicit `.fsheet` to `.fspreadsheet` import mapping: new Spreadsheet ID, preserve legacy Sheet and contained IDs, namespace rewrite, one-Sheet wrapping, `set-null` to `clear`, and user selection of missing `display-field-ref`. Unsupported formulas/charts/pivots/format semantics block import until an explicit conversion/preservation choice. `.fdoc` to `.fdocument` is a byte-preserving copy to a new path.
 - Added static legacy migration vectors and executable extension/root mismatch tests. Legacy `.fsheet` is proven not to validate under `.fspreadsheet` mapping; `.fdoc` and `.fdocument` share the unchanged Document root.
-- Remaining WP-2 work: actual importer implementation and source-preservation tests; deeper validation of duplicate Sheet/Table/Field/Record scopes; full reference deletion semantics; and independent XML interoperability review. No release claim is made.
+- Remaining WP-2 work: actual importer implementation and source-preservation tests; complete reference deletion semantics; richer formatting/date-picker contract; and independent XML interoperability review. No release claim is made.
+
+### 2026-12-25 — Spreadsheet data and identity validation
+
+- Extended semantic validation for canonical UUID v4 IDs, normalized Sheet/Table/Field name uniqueness, per-Table Record ID uniqueness, one-to-one Table/data bindings, value-to-Field references, view table references, enum option identity, and basic typed values.
+- Added 10 stable diagnostics and 10 focused semantic test cases.
+- Verification: 135 unit tests pass; repository validator passes; 192 registered diagnostics include 186 covered, 4 pending preservation/security, and 2 deprecated.

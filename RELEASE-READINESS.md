@@ -57,8 +57,8 @@
 
 - Status: **In progress — audit baseline established**. See [WP-4-PLAN.md](WP-4-PLAN.md) for work packages and acceptance criteria.
 - Current local unit/semantic suite: **116 tests passed**. GitHub Actions Run #21 passed on commit `f60520c9fb816087dda9c91a5a0bd464bae94cdc`. Full repository validation passes in the isolated `/tmp/formora-spec-venv` environment with lxml/jsonschema.
-- Current diagnostic coverage inventory: 164 registered codes — **158 covered**, 0 positive-only, 0 implemented-untested, 4 pending (preservation/security), and 2 deprecated.
-- Core: 38 covered, 4 pending, 2 deprecated; all active Core codes have direct coverage. Document: all 80 codes covered with no active gaps. Sheet: all 40 active codes covered, including `SHEET-FORMULA-006`.
+- Current diagnostic coverage inventory: 192 registered codes — **186 covered**, 0 positive-only, 0 implemented-untested, 4 pending (preservation/security), and 2 deprecated.
+- Core: 38 covered, 4 pending, 2 deprecated; all active Core codes have direct coverage. Document: all 80 codes covered with no active gaps. Legacy Sheet: all 40 active codes covered, including `SHEET-FORMULA-006`. Spreadsheet: all 28 active codes covered.
 - All 118 Schematron assertions now have negative diagnostic test coverage; all assertion IDs map to registered diagnostics. The inventory is reproducibly generated and a regression test detects drift.
 - Local full repository validation passes: index, JSON Schema/registry/coverage, 30 XML-family files, four XSDs, four Schematron sets, validation reports, and positive/negative fixtures.
 - All 28 Sheet Schematron assertions and all active Core/Document Schematron assertions have exact failed-diagnostic-ID tests. Document overlapping rule contexts were separated into independent patterns so all assertions execute.
@@ -102,7 +102,7 @@ This is not a rejection of the approved roadmap. Phase 7's readiness assessment 
 ### WP-4.3 semantic coverage update — 2026-12-25
 
 - Local unit/semantic suite: **113 tests passed**. Full repository validator and `git diff --check` pass.
-- Coverage: **158/164 covered**, 4 pending preservation/security, 2 deprecated; no positive-only or implemented-untested codes. All 40 active Sheet codes are covered.
+- Coverage: **186/192 covered**, 4 pending preservation/security, 2 deprecated; no positive-only or implemented-untested codes. All 40 legacy Sheet and 28 Spreadsheet active codes are covered.
 - Added positive/negative semantic tests for `SHEET-FORMULA-006`.
 - Style/rule/chart/pivot validation remains an explicit gap: the specification currently provides high-level prose only, the Sheet XSD uses a broad wildcard for Sheet vocabulary, and the registry defines no dedicated diagnostics. Normative XML structures and binding semantics must be designed before implementation.
 - WP-4.3 remains in progress; G3 remains pending.

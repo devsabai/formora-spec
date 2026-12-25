@@ -54,7 +54,7 @@ Make every active normative validation requirement traceable to its specificatio
 
 - [ ] Build exhaustive, semantically reviewed requirement-to-rule-to-code-to-test traceability (not only code-to-file coverage).
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
-- [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (latest coverage remains 158 covered, 4 pending, 2 deprecated).
+- [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (latest coverage is 186 covered, 4 pending, 2 deprecated across 192 codes).
 - [x] Assign stable requirement IDs to normative Document, Sheet, and Validation Report statements (32 Document, 11 Sheet, 14 Report); semantic exact-link review for Core and extension requirements remains open.
 - [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
@@ -131,3 +131,11 @@ Make every active normative validation requirement traceable to its specificatio
 - Inventory: 75 Core + 32 Document + 11 Sheet + 14 Validation Report = 132 unique requirement IDs; no duplicates and no normative sources without IDs.
 - Updated traceability generator output, regression assertions, and audit documentation. Candidate diagnostic links remain unverified; exact rule/code/test mapping and explicit dispositions are the next WP-4.5 task.
 - Verification pending in this increment.
+
+
+### 2026-12-25 — Spreadsheet 1.0 validation increment
+
+- Added 28 Spreadsheet diagnostics covering the multi-Sheet envelope, identity, names, table/data bindings, values, views, enum options, and cross-Sheet reference dropdowns.
+- Added 14 Spreadsheet Schematron assertions and semantic validators/tests for Sheet/Table/Field/Record IDs and references.
+- Coverage now reports 192 diagnostic codes: 186 covered, 4 pending preservation/security, 2 deprecated; no positive-only or implemented-untested codes. All 132 Schematron assertions across Core, Document, legacy Sheet, Spreadsheet, and Validation Report are covered.
+- Full suite: 135 tests pass; repository validator passes 45 XML-family files, five XSDs, and five Schematron sets.

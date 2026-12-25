@@ -33,7 +33,7 @@ The Spreadsheet namespace identifies this format family. `format-version` identi
 - Spreadsheet ID identifies the file-level logical object.
 - Sheet IDs are unique within a Spreadsheet and remain stable when a Sheet is renamed or reordered.
 - Table and Field IDs are unique within their owning Sheet. Record IDs are unique within their owning Table. View IDs are unique within their owning Sheet.
-- IDs are opaque UUID v4 values and must not be derived from names, row numbers, column letters, positions, or display labels.
+- All addressable IDs are opaque UUID v4 values, globally unique within the containing Spreadsheet, and must not be derived from names, row numbers, column letters, positions, or display labels.
 - Moving a Sheet within the same Spreadsheet preserves its IDs. Copying a Sheet creates new IDs for the Sheet and its contained addressable objects; internal references are rewritten to the copied objects, while external-to-that-Sheet references require explicit user resolution.
 - Cross-Sheet references identify the target Sheet and Table by stable IDs. Tab order and Sheet names are never reference identities.
 
@@ -76,7 +76,7 @@ The initial scope focuses on ordinary tabular editing, basic formatting, dropdow
 
 ## 7. Validation and safety
 
-A conforming reader/writer must validate the XML envelope, UUIDs, Sheet/Table/Field/Record references, field types, enum option IDs, reference targets, and view bindings. It must reject duplicate IDs in their defined scopes, dangling required references, duplicate Table/Field names, invalid values, and invalid extension/root/namespace combinations.
+A conforming reader/writer must validate the XML envelope, UUIDs, unique Sheet/Table/Field names, Record identity, one-to-one Table/data bindings, value-to-Field references, field types, enum option IDs, reference targets, and view bindings. It must reject duplicate IDs, dangling required references, duplicate names within their owner, invalid values, and invalid extension/root/namespace combinations.
 
 XML parsers must disable DTD and external entity processing, external network access, and XInclude unless a separately specified safe local mechanism is used. Unknown extension content must not be silently discarded. A file that cannot be safely preserved must be opened read-only or rejected.
 

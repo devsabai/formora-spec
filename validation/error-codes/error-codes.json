@@ -1246,6 +1246,76 @@
       "meaning": "Reference Field contains a copied options list instead of deriving choices from target records."
     },
     {
+      "code": "SHEET-SPREADSHEET-019",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet names are duplicated within the Spreadsheet."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-020",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Table names are duplicated within a Sheet."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-021",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Field names are duplicated within a Table."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-022",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Record IDs are duplicated within a Table."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-023",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Table data entries do not match declared Tables exactly once."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-024",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Record values contain duplicate or unresolved Field references."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-025",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "View table reference does not resolve within its Sheet."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-026",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "An addressable ID is not a canonical UUID v4."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-027",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Enum option IDs are missing or duplicated within a Field."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-028",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A stored value does not match its declared Field type."
+    },
+    {
       "code": "SHEET-VIEW-001",
       "severity": "error",
       "status": "active",
