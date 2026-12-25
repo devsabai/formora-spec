@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc:document xmlns:doc="urn:formora:document:1" xmlns:core="urn:formora:core:1" id="00000000-0000-4000-8000-000000000104" format-version="1.0.0" core-version-range="&gt;=1.0.0 &lt;2.0.0">
+  <core:metadata><core:created-at>2026-12-24T10:00:00Z</core:created-at><core:title>Invalid Table Grid</core:title></core:metadata>
+  <doc:sections><doc:section><doc:body>
+    <doc:table>
+      <doc:columns><doc:column index="1" width-mm="20"/><doc:column index="2" width-mm="20"/></doc:columns>
+      <doc:row kind="header"><doc:cell row-span="2"/><doc:cell/></doc:row>
+      <doc:row kind="body"><doc:cell/><doc:cell/></doc:row>
+    </doc:table>
+  </doc:body></doc:section></doc:sections>
+</doc:document>

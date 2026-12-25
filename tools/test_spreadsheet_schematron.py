@@ -1,0 +1,57 @@
+"""Direct negative coverage for Spreadsheet 1.0 Schematron assertions."""
+from copy import deepcopy
+from pathlib import Path
+import unittest
+
+from lxml import etree, isoschematron
+
+ROOT = Path(__file__).resolve().parents[1]
+NS = {"sp": "urn:formora:spreadsheet:1", "svrl": "http://purl.oclc.org/dsdl/svrl"}
+FIXTURE = ROOT / "conformance/spreadsheet/valid-basic.fspreadsheet"
+ASSERTION_CODES = [
+    "SHEET-SPREADSHEET-001", "SHEET-SPREADSHEET-002", "SHEET-SPREADSHEET-003",
+    "SHEET-SPREADSHEET-004", "SHEET-SPREADSHEET-005", "SHEET-SPREADSHEET-006",
+    "SHEET-SPREADSHEET-007", "SHEET-SPREADSHEET-008", "SHEET-SPREADSHEET-009",
+    "SHEET-SPREADSHEET-010", "SHEET-SPREADSHEET-011", "SHEET-SPREADSHEET-012",
+    "SHEET-SPREADSHEET-013", "SHEET-SPREADSHEET-014",
+]
+SCHEMATRON = isoschematron.Schematron(
+    etree.parse(str(ROOT / "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch")),
+    store_report=True,
+)
+
+
+def parse_valid():
+    return etree.parse(str(FIXTURE))
+
+
+class SpreadsheetSchematronTests(unittest.TestCase):
+    def assert_rule(self, tree, code):
+        self.assertFalse(SCHEMATRON.validate(tree), code)
+        failed = SCHEMATRON.validation_report.xpath("//svrl:failed-assert/@id", namespaces=NS)
+        self.assertIn(code, failed)
+
+    def test_all_spreadsheet_schematron_assertions_have_negative_coverage(self):
+        self.assertEqual(len(ASSERTION_CODES), 14)
+        cases = {}
+        t = parse_valid(); t.getroot().set("format-version", "9.0.0"); cases["001"] = t
+        t = parse_valid(); t.getroot().remove(t.getroot().find("{urn:formora:core:1}metadata")); cases["002"] = t
+        t = parse_valid(); t.getroot().find("sp:sheets", NS).clear(); cases["003"] = t
+        t = parse_valid(); t.find("sp:sheets/sp:sheet", NS).attrib.pop("name"); cases["004"] = t
+        t = parse_valid(); t.find("sp:sheets/sp:sheet/sp:data", NS).getparent().remove(t.find("sp:sheets/sp:sheet/sp:data", NS)); cases["005"] = t
+        t = parse_valid(); sh=t.find("sp:sheets/sp:sheet", NS); schema=sh.find("sp:schema", NS); data=sh.find("sp:data", NS); sh.remove(schema); sh.insert(1,data); sh.insert(2,schema); cases["006"] = t
+        t = parse_valid(); t.find("sp:sheets/sp:sheet/sp:schema", NS).clear(); cases["007"] = t
+        t = parse_valid(); t.find("sp:sheets/sp:sheet/sp:views", NS).clear(); cases["008"] = t
+        t = parse_valid(); t.find("sp:sheets/sp:sheet", NS).set("default-view", "kanban"); cases["009"] = t
+        t = parse_valid(); f=t.find("sp:sheets/sp:sheet/sp:schema/sp:table/sp:field[@type='reference']", NS); f.attrib.pop("target-sheet-ref"); cases["010"] = t
+        t = parse_valid(); f=t.find("sp:sheets/sp:sheet/sp:schema/sp:table/sp:field[@type='reference']", NS); f.set("on-delete", "cascade"); cases["011"] = t
+        t = parse_valid(); f=t.find("sp:sheets/sp:sheet/sp:schema/sp:table/sp:field[@type='reference']", NS); f.set("target-sheet-ref", "missing"); cases["012"] = t
+        t = parse_valid(); f=t.find("sp:sheets/sp:sheet/sp:schema/sp:table/sp:field[@type='enum']", NS); f.remove(f.find("sp:options", NS)); cases["013"] = t
+        t = parse_valid(); sheets=t.findall("sp:sheets/sp:sheet", NS); sheets[1].set("id", sheets[0].get("id")); cases["014"] = t
+        for suffix, tree in cases.items():
+            with self.subTest(assertion=suffix):
+                self.assert_rule(tree, f"SHEET-SPREADSHEET-{suffix}")
+
+
+if __name__ == "__main__":
+    unittest.main()

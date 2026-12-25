@@ -19,3 +19,6 @@ Initial Draft fixtures for Core 1.0.0, Document Extension 1.0.0, and Sheet Exten
 - [Validation](validation/README.md): valid, invalid, and indeterminate Validation Report outcomes.
 
 Each fixture declares expected validity and the diagnostic or conformance rule code it exercises. A conformance runner must record processor, version, schema set, Schematron set, and execution result.
+
+
+The Spreadsheet 1.0.0 multi-Sheet fixtures are under `spreadsheet/`. The `sheet/` fixtures exercise the deprecated single-Sheet legacy format only.

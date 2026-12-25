@@ -1,6 +1,6 @@
 # Document and Spreadsheet Format Transition Plan
 
-- Status: **WP-1 architecture defined; WP-2 specification work not started**
+- Status: **WP-1 complete; WP-2 in progress — initial Spreadsheet 1.0 draft and conformance checks implemented**
 - Date: 2026-12-25
 - Governing decision: Formora Application ADR-024 — Document and Multi-Sheet Spreadsheet File Formats
 
@@ -40,11 +40,11 @@
 
 ### WP-2 — Public specification
 
-- [ ] Publish the Document extension change and explicit `.fdoc` legacy policy.
-- [ ] Define Spreadsheet 1.0 XML vocabulary, schema, semantic rules, and examples.
-- [ ] Add cross-Sheet reference resolution and source-bound dropdown conformance vectors.
-- [ ] Update index, guide, examples, validators, diagnostics, and traceability.
-- [ ] Keep the old single-Sheet Sheet format clearly marked as legacy; do not silently reinterpret it.
+- [x] Publish the Document extension change and explicit `.fdoc` legacy policy.
+- [x] Define the initial Spreadsheet 1.0 XML vocabulary, envelope schema, semantic rules, and two-Sheet example.
+- [x] Add cross-Sheet reference resolution and source-bound dropdown conformance vectors.
+- [x] Update index, AI entry guide, examples, validators, diagnostics, assertion inventory, coverage matrix, and requirement traceability for the initial contract.
+- [x] Keep the old single-Sheet Sheet format clearly marked as deprecated legacy; do not silently reinterpret it.
 
 ### WP-3 — Application
 
@@ -71,3 +71,13 @@
 - Defined the Spreadsheet container, Sheet/Table identity scopes, cross-Sheet reference semantics, dynamic reference dropdown behavior, and initial feature boundaries. Charts and pivots are deferred from the initial scope.
 - Existing WP-4 changes in the public Spec are pre-existing and are being kept separate from this transition.
 - No release claim or format implementation is made by this architecture record.
+
+### 2026-12-25 — Initial Spreadsheet 1.0 draft
+
+- Added `extensions/spreadsheet/1.0.0` with a new `urn:formora:spreadsheet:1` namespace, `<spreadsheet>` root, `<sheets>` collection, and multiple `<sheet>` children.
+- Defined Sheet-owned tables, records, views, stable cross-Sheet references, inline enum dropdowns, and source-bound reference dropdowns. Reference values store target Record IDs; dropdown options are derived from current target records rather than copied.
+- Added a two-Sheet Tasks/People example and a negative dangling-Sheet-reference fixture.
+- Added Schematron assertions and semantic validation for target Sheet/Table/Field/Record resolution and rejection of copied options on reference fields.
+- Marked the former single-Sheet `sheet` extension as deprecated in the index and its specification. Added `.fdocument` as the canonical Document extension while retaining `.fdoc` as a legacy filename.
+- Verification: 122 unit tests pass; repository validator passes 43 XML-family files, five XSDs, five Schematron sets, registry/coverage, report vectors, and conformance fixtures. Spreadsheet Schematron inventory: 14 assertions, all covered; requirement inventory: 144 unique IDs.
+- Remaining WP-2 work: precise legacy import/migration mapping and preservation guarantees; deeper validation of duplicate Sheet/Table/Field/Record scopes; full reference deletion semantics; and independent XML interoperability review. No release claim is made.

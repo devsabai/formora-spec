@@ -3,10 +3,10 @@
   "status": "draft",
   "description": "Document Extension semantic conformance fixtures. Structural validity is checked separately by XSD.",
   "cases": [
-    {"id": "document-advanced-valid", "fixture": "document/valid-advanced.fdoc", "expected": "valid"},
-    {"id": "document-broken-reference", "fixture": "document/invalid-broken-reference.fdoc", "expected": "invalid", "diagnostic": "DOC-REF-001"},
-    {"id": "document-unsafe-asset", "fixture": "document/invalid-unsafe-asset.fdoc", "expected": "invalid", "diagnostic": "DOC-ASSET-001"},
-    {"id": "document-style-inheritance-cycle", "fixture": "document/invalid-style-cycle.fdoc", "expected": "invalid", "diagnostic": "DOC-STYLE-007"},
-    {"id": "document-table-grid-span", "fixture": "document/invalid-table-grid.fdoc", "expected": "invalid", "diagnostic": "DOC-TABLE-011"}
+    {"id": "document-advanced-valid", "fixture": "document/valid-advanced.fdocument", "expected": "valid"},
+    {"id": "document-broken-reference", "fixture": "document/invalid-broken-reference.fdocument", "expected": "invalid", "diagnostic": "DOC-REF-001"},
+    {"id": "document-unsafe-asset", "fixture": "document/invalid-unsafe-asset.fdocument", "expected": "invalid", "diagnostic": "DOC-ASSET-001"},
+    {"id": "document-style-inheritance-cycle", "fixture": "document/invalid-style-cycle.fdocument", "expected": "invalid", "diagnostic": "DOC-STYLE-007"},
+    {"id": "document-table-grid-span", "fixture": "document/invalid-table-grid.fdocument", "expected": "invalid", "diagnostic": "DOC-TABLE-011"}
   ]
 }

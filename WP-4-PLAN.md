@@ -55,7 +55,7 @@ Make every active normative validation requirement traceable to its specificatio
 - [ ] Build exhaustive, semantically reviewed requirement-to-rule-to-code-to-test traceability (not only code-to-file coverage).
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
 - [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (latest coverage remains 158 covered, 4 pending, 2 deprecated).
-- [ ] Assign stable requirement IDs to normative Document, Sheet, and Validation Report statements, then review exact links for all Core and extension requirements.
+- [x] Assign stable requirement IDs to normative Document, Sheet, and Validation Report statements (32 Document, 11 Sheet, 14 Report); semantic exact-link review for Core and extension requirements remains open.
 - [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.
@@ -124,3 +124,10 @@ Make every active normative validation requirement traceable to its specificatio
 - Verification: 116 unit/semantic tests pass; full repository validator and `git diff --check` pass.
 
 - GitHub Actions Run #21 passed for commit `f60520c9fb816087dda9c91a5a0bd464bae94cdc`; readiness record updated with this evidence.
+
+### 2026-12-25 — Stable Document, Sheet, and Validation Report requirement IDs
+
+- Added stable `REQ-DOC-*`, `REQ-SHEET-*`, and `REQ-REPORT-*` identifiers to normative statement lines while preserving original requirement wording and normative strength.
+- Inventory: 75 Core + 32 Document + 11 Sheet + 14 Validation Report = 132 unique requirement IDs; no duplicates and no normative sources without IDs.
+- Updated traceability generator output, regression assertions, and audit documentation. Candidate diagnostic links remain unverified; exact rule/code/test mapping and explicit dispositions are the next WP-4.5 task.
+- Verification pending in this increment.

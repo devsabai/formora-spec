@@ -7,7 +7,7 @@
 
 ## Current inventory
 
-The current Core specification contains 75 stable `REQ-CORE-*` identifiers with no duplicates. The Document specification, Sheet specification, and Validation Report specification contain normative `MUST`/`SHOULD`/`MAY` statements but no stable requirement identifiers. The generated inventory counts 51 normative keyword occurrences in Document, 21 in Sheet, and 29 in Validation Report; these are keyword occurrences, not a claim that each occurrence is a distinct requirement.
+The Core specification contains 75 stable `REQ-CORE-*` identifiers. Stable identifiers have now also been assigned to each normative statement line in Document (32 `REQ-DOC-*`), Sheet (11 `REQ-SHEET-*`), and Validation Report (14 `REQ-REPORT-*`). The combined inventory contains 132 unique requirement IDs with no duplicates. The generated inventory still records 51 normative keyword occurrences in Document, 21 in Sheet, and 29 in Validation Report; these are keyword occurrences, not a count of distinct requirements.
 
 The JSON artifact includes each Core requirement's source line and statement, plus candidate diagnostic-code links grouped by requirement family. For each candidate it records registered status, coverage status, rule/implementation source paths, and test paths.
 
@@ -15,10 +15,15 @@ The JSON artifact includes each Core requirement's source line and statement, pl
 
 ## Remaining work before WP-4.5 can pass
 
-1. Assign stable requirement IDs to normative requirements in Document, Sheet, and Validation Report specifications, preserving the existing wording and normative strength.
-2. Review every Core candidate mapping and replace family-level candidates with exact rule identifiers, diagnostic codes, and test evidence; add explicit `not-applicable` or `implementation-pending` rationale where a requirement is not a validator diagnostic.
-3. Map all extension and report requirements to their exact Schematron/semantic rules, registry codes, and positive/negative tests.
-4. Add a validator that rejects duplicate/missing requirement IDs, dangling rule/code/test references, and any requirement without an explicit reviewed disposition.
-5. Keep preservation and security implementation gaps assigned to their respective later work packages; traceability must not imply those capabilities are implemented.
+1. Semantically review every Core candidate mapping and replace family-level candidates with exact rule identifiers, diagnostic codes, and test evidence; add explicit `not-applicable` or `implementation-pending` rationale where a requirement is not a validator diagnostic.
+2. Map Document, Sheet, and Validation Report requirements to their exact Schematron/semantic rules, registry codes, and positive/negative tests.
+3. Add a validator that rejects duplicate/missing requirement IDs, dangling rule/code/test references, and any requirement without an explicit reviewed disposition.
+4. Keep preservation and security implementation gaps assigned to their respective later work packages; traceability must not imply those capabilities are implemented.
 
 Until these steps are complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
+
+## 2026-12-25 — Stable extension/report requirement IDs
+
+- Assigned stable IDs to 32 Document, 11 Sheet, and 14 Validation Report normative statement lines, preserving their original normative wording and strength.
+- The inventory now contains 132 unique IDs (75 Core + 32 Document + 11 Sheet + 14 Validation Report), with no duplicates and no normative source lacking IDs.
+- This is an inventory milestone only: no diagnostic/rule/test mappings are marked verified by the ID assignment. Semantic mapping review and explicit dispositions remain open.

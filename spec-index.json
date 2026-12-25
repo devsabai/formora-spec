@@ -50,7 +50,7 @@
       "id": "sheet",
       "kind": "extension",
       "version": "1.0.0",
-      "status": "draft",
+      "status": "deprecated",
       "namespace": "urn:formora:sheet:1",
       "path": "extensions/sheet/1.0.0",
       "specification": "extensions/sheet/1.0.0/specification.md",
@@ -69,6 +69,30 @@
       ],
       "compatibility": ">=1.0.0 <2.0.0",
       "dependencyManifest": "extensions/sheet/1.0.0/dependency.yaml"
+    },
+    {
+      "id": "spreadsheet",
+      "kind": "extension",
+      "version": "1.0.0",
+      "status": "draft",
+      "namespace": "urn:formora:spreadsheet:1",
+      "path": "extensions/spreadsheet/1.0.0",
+      "specification": "extensions/spreadsheet/1.0.0/specification.md",
+      "schemas": [
+        "extensions/spreadsheet/1.0.0/schemas/spreadsheet.xsd"
+      ],
+      "schematron": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "dependencies": [
+        {
+          "namespace": "urn:formora:core:1",
+          "versionRange": ">=1.0.0 <2.0.0",
+          "required": true
+        }
+      ],
+      "compatibility": ">=1.0.0 <2.0.0",
+      "dependencyManifest": "extensions/spreadsheet/1.0.0/dependency.yaml"
     }
   ]
 }

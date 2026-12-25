@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 from core_compatibility import CompatibilityError, parse_range, validate_dependency_graph, validate_root_compatibility
 from document_semantics import validate_document_semantics as check_document_semantics
 from sheet_semantics import validate_sheet_semantics as check_sheet_semantics
+from spreadsheet_semantics import validate_spreadsheet_semantics as check_spreadsheet_semantics
 from validation_contract import validate_coverage_matrix, validate_error_registry, validate_report
 from generate_requirement_traceability import build as build_requirement_traceability
 
@@ -86,6 +87,17 @@ def validate_sheet_semantics_fixture(path: Path, expected: bool) -> None:
     if actual != expected:
         code = diagnostics[0][0] if diagnostics else "CORE-VAL-001"
         fail(f"Sheet semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}", code)
+
+
+def validate_spreadsheet_semantics_fixture(path: Path, expected: bool) -> None:
+    root = parse(path).getroot()
+    if root.tag != "{urn:formora:spreadsheet:1}spreadsheet":
+        return
+    diagnostics = check_spreadsheet_semantics(root)
+    actual = not diagnostics
+    if actual != expected:
+        code = diagnostics[0][0] if diagnostics else "CORE-VAL-001"
+        fail(f"Spreadsheet semantic expectation mismatch for {path.relative_to(ROOT)}: expected valid={expected}; diagnostics={diagnostics}", code)
 
 
 def main() -> None:
@@ -167,7 +179,7 @@ def main() -> None:
                 fail(f"Unregistered Schematron assertion code {code!r} in {sch_path.relative_to(ROOT)}")
 
     xml_paths = []
-    for suffix in (".xml", ".xsd", ".sch", ".fdoc", ".fsheet"):
+    for suffix in (".xml", ".xsd", ".sch", ".fdoc", ".fsheet", ".fdocument", ".fspreadsheet"):
         xml_paths.extend(ROOT.rglob(f"*{suffix}"))
     parsed_count = 0
     for path in xml_paths:
@@ -196,6 +208,7 @@ def main() -> None:
         ROOT / "core/1.0.0/schemas/core.xsd",
         ROOT / "extensions/document/1.0.0/schemas/document.xsd",
         ROOT / "extensions/sheet/1.0.0/schemas/sheet.xsd",
+        ROOT / "extensions/spreadsheet/1.0.0/schemas/spreadsheet.xsd",
         ROOT / "validation/reports/validation-report.xsd",
     ]
     schemas = {}
@@ -209,25 +222,34 @@ def main() -> None:
         core_sch = isoschematron.Schematron(parse(ROOT / "core/1.0.0/schematron/core.sch"), store_report=True)
         doc_sch = isoschematron.Schematron(parse(ROOT / "extensions/document/1.0.0/schematron/document.sch"), store_report=True)
         sheet_sch = isoschematron.Schematron(parse(ROOT / "extensions/sheet/1.0.0/schematron/sheet.sch"), store_report=True)
+        spreadsheet_sch = isoschematron.Schematron(parse(ROOT / "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"), store_report=True)
         report_sch = isoschematron.Schematron(parse(ROOT / "validation/reports/validation-report.sch"), store_report=True)
     except Exception as exc:
         fail(f"Schematron compilation failed: {exc}")
 
     doc_schema = schemas["document.xsd"]
     sheet_schema = schemas["sheet.xsd"]
+    spreadsheet_schema = schemas["spreadsheet.xsd"]
     doc_positive = [
         ROOT / "core/1.0.0/examples/core-envelope.xml",
-        ROOT / "extensions/document/1.0.0/examples/basic.fdoc",
+        ROOT / "extensions/document/1.0.0/examples/basic.fdocument",
         ROOT / "conformance/core/valid-envelope.xml",
         ROOT / "conformance/core/valid-extension-manifest.xml",
-        ROOT / "conformance/document/valid-basic.fdoc",
-        ROOT / "conformance/document/valid-advanced.fdoc",
+        ROOT / "conformance/document/valid-basic.fdocument",
+        ROOT / "conformance/document/valid-advanced.fdocument",
         ROOT / "conformance/preservation/unknown-content-roundtrip.xml",
     ]
     sheet_positive = [
         ROOT / "extensions/sheet/1.0.0/examples/basic.fsheet",
         ROOT / "conformance/sheet/valid-basic.fsheet",
     ]
+    spreadsheet_positive = [ROOT / "extensions/spreadsheet/1.0.0/examples/basic.fspreadsheet", ROOT / "conformance/spreadsheet/valid-basic.fspreadsheet"]
+    for path in spreadsheet_positive:
+        validate_xsd(spreadsheet_schema, path, True)
+        validate_schematron(core_sch, path, True)
+        validate_schematron(spreadsheet_sch, path, True)
+        validate_spreadsheet_semantics_fixture(path, True)
+
     for path in doc_positive:
         validate_xsd(doc_schema, path, True)
         validate_schematron(core_sch, path, True)
@@ -256,6 +278,8 @@ def main() -> None:
         validate_document_semantics_fixture(path, False)
     validate_schematron(doc_sch, document_semantic_negatives[0], False)
     validate_schematron(doc_sch, document_semantic_negatives[1], False)
+    validate_schematron(spreadsheet_sch, ROOT / "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet", False)
+    validate_spreadsheet_semantics_fixture(ROOT / "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet", False)
     validate_schematron(sheet_sch, ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
     validate_sheet_semantics_fixture(ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
     report_schema = schemas["validation-report.xsd"]
@@ -286,7 +310,7 @@ def main() -> None:
         if not (ROOT / "conformance" / vector_path).is_file():
             fail(f"Semantic conformance vector file missing: {vector_path}")
 
-    print(f"PASS: index, JSON Schema/registry/coverage, {parsed_count} XML-family files, four XSDs, four Schematron sets, validation reports, and positive/negative fixtures.")
+    print(f"PASS: index, JSON Schema/registry/coverage, {parsed_count} XML-family files, five XSDs, five Schematron sets, validation reports, and positive/negative fixtures.")
     print("NOTE: Preservation round-trip behavior still requires a real Reader/Writer implementation harness.")
 
 

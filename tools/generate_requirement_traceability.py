@@ -17,6 +17,7 @@ SPECIFICATIONS = [
     "core/1.0.0/specification.md",
     "extensions/document/1.0.0/specification.md",
     "extensions/sheet/1.0.0/specification.md",
+    "extensions/spreadsheet/1.0.0/specification.md",
     "validation/reports/validation-report.md",
 ]
 FAMILY_ALIASES = {"VER": "VERSION"}

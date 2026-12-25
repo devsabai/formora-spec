@@ -1,3 +1,5 @@
+> **Deprecated legacy format:** This single-Sheet format is retained only for explicit `.fsheet` import and compatibility testing. New files MUST use [Spreadsheet 1.0.0](../../spreadsheet/1.0.0/specification.md) with the `.fspreadsheet` extension. Do not rename a legacy file to make it a Spreadsheet.
+
 # Formora Sheet Extension 1.0.0
 
 - Status: Draft — formula/data semantics baseline complete; broader validation and interoperability work remains
@@ -45,7 +47,7 @@ Enum option `option/@id` values are stable field-local tokens (for example `todo
 
 A Sheet's schema contains one or more named Table definitions. Each Table has a required UUID v4 id, a display name, and one or more Field definitions. Table IDs and Field IDs are stable across rename and reorder. Table display names are unique after Unicode NFC normalization and Unicode default case-folding. Field names are unique within a Table under the same comparison.
 
-A Table MAY declare formula-name, an immutable formula-language identifier matching the Formula Language identifier grammar. If omitted, the display name MUST itself match that grammar and is used as the formula-name. Formula-names are unique case-insensitively within the Sheet and do not change when the display name changes.
+**REQ-SHEET-001** A Table MAY declare formula-name, an immutable formula-language identifier matching the Formula Language identifier grammar. If omitted, the display name MUST itself match that grammar and is used as the formula-name. Formula-names are unique case-insensitively within the Sheet and do not change when the display name changes.
 
 Format 1.0 Field types are text, rich-text, integer, decimal, boolean, date, time, date-time, duration, currency, percent, url, email, enum, reference, and attachment-ref.
 
@@ -56,18 +58,18 @@ Format 1.0 Field types are text, rich-text, integer, decimal, boolean, date, tim
 - duration stores an ISO 8601 duration.
 - currency stores a decimal amount with a required ISO 4217 currency-code attribute.
 - percent stores a decimal ratio (0.15 means 15%).
-- url and email store text values; validation MUST NOT fetch a URL or send email.
+**REQ-SHEET-002** - url and email store text values; validation MUST NOT fetch a URL or send email.
 - enum stores a stable option id, not its display label. Option IDs are unique within their owning Field and are not Sheet-wide object IDs.
 - reference stores a target record ID and requires target-table-ref on the Field. Its on-delete policy is restrict (default) or set-null.
 - attachment-ref stores a safe Project-relative asset path. Absolute paths, URI schemes, traversal, backslashes, and paths outside the authorized Project asset area are prohibited.
 
-Field properties include required, description, default, formula, unique, hidden, width, and applicable validation constraints. A default is validated against the Field type and applies only when a new Record is created; it MUST NOT silently backfill existing Records. Formula is permitted only for a calculated Field. A calculated Field MUST NOT contain authoritative stored values in data.
+**REQ-SHEET-003** Field properties include required, description, default, formula, unique, hidden, width, and applicable validation constraints. A default is validated against the Field type and applies only when a new Record is created; it MUST NOT silently backfill existing Records. Formula is permitted only for a calculated Field. A calculated Field MUST NOT contain authoritative stored values in data.
 
 ## 5. Data and value states
 
-The data container MUST contain exactly one table-data for every Table in schema, and no undeclared table-data. Each table-data has a table-ref to exactly one declared Table and contains zero or more Records. Each Record has a unique UUID v4 id. Each value identifies a Field by field-ref; the Field MUST belong to the owning Table. A Record MUST NOT contain duplicate values for the same Field.
+**REQ-SHEET-004** The data container MUST contain exactly one table-data for every Table in schema, and no undeclared table-data. Each table-data has a table-ref to exactly one declared Table and contains zero or more Records. Each Record has a unique UUID v4 id. Each value identifies a Field by field-ref; the Field MUST belong to the owning Table. A Record MUST NOT contain duplicate values for the same Field.
 
-A value may be absent, explicit null (nil="true"), empty Text, a non-empty typed value, or a Formula Error result. These states are distinct. A nil value MUST have no text content and MUST NOT carry type-specific value attributes. An absent value and an explicit null both evaluate as Blank in formulas, while their XML representations remain distinct. Empty Text is not Blank.
+**REQ-SHEET-005** A value may be absent, explicit null (nil="true"), empty Text, a non-empty typed value, or a Formula Error result. These states are distinct. A nil value MUST have no text content and MUST NOT carry type-specific value attributes. An absent value and an explicit null both evaluate as Blank in formulas, while their XML representations remain distinct. Empty Text is not Blank.
 
 Typed value lexical rules:
 - integer: optional leading minus followed by 0 or a nonzero digit and digits; no leading plus, grouping separator, or leading zeroes.
@@ -81,9 +83,9 @@ Typed value lexical rules:
 - reference: target-record-ref identifies a Record in the Field's target Table.
 - attachment-ref: safe relative path under the authorized Project asset directory.
 
-A required Field MUST have a non-Blank value; required Text and rich-text values MUST also be non-empty. A unique Field MUST have no duplicate non-Blank typed values within its Table. Null/absent values are excluded from uniqueness comparison. Existing invalid values remain in source and are diagnosed; they MUST NOT be silently rewritten.
+**REQ-SHEET-006** A required Field MUST have a non-Blank value; required Text and rich-text values MUST also be non-empty. A unique Field MUST have no duplicate non-Blank typed values within its Table. Null/absent values are excluded from uniqueness comparison. Existing invalid values remain in source and are diagnosed; they MUST NOT be silently rewritten.
 
-Formula Fields do not store authoritative calculated values. An implementation MAY store a disposable formula cache only when it is explicitly marked as cache data and identifies the exact Formula Language version and calculation-context fingerprint. A cache MUST be ignored when either value does not match.
+**REQ-SHEET-007** Formula Fields do not store authoritative calculated values. An implementation MAY store a disposable formula cache only when it is explicitly marked as cache data and identifies the exact Formula Language version and calculation-context fingerprint. A cache MUST be ignored when either value does not match.
 
 ## 6. Formula language and execution safety
 
@@ -91,9 +93,9 @@ The normative candidate grammar, operator precedence, Decimal arithmetic, typed 
 
 Formula values are deterministic, side-effect-free expressions. They are not JavaScript, Python, shell commands, macros, or arbitrary code. The serialized formula omits a leading equals sign. Same-record Field references use [@field-uuid]; Table-column references use TableFormulaName[field-uuid]; named ranges use their formula identifier. References are bound to stable IDs, never visible row/column positions.
 
-A Formula Field's declared Field type MUST be compatible with every non-error result produced by its formula. Formula Errors remain explicit values and are reported by validation/calculation diagnostics. A formula dependency cycle produces #CYCLE! for every cycle member; dependent formulas receive the propagated error. Iterative calculation is not supported.
+**REQ-SHEET-008** A Formula Field's declared Field type MUST be compatible with every non-error result produced by its formula. Formula Errors remain explicit values and are reported by validation/calculation diagnostics. A formula dependency cycle produces #CYCLE! for every cycle member; dependent formulas receive the propagated error. Iterative calculation is not supported.
 
-Parsing XML, opening, displaying, indexing, or structurally validating a Sheet MUST NOT evaluate formulas. Evaluation occurs only after an explicit calculation operation with an immutable calculation instant and explicit fixed UTC offset. The evaluator MUST NOT perform I/O, network access, filesystem access, process execution, dynamic code loading, or mutation of canonical Sheet data.
+**REQ-SHEET-009** Parsing XML, opening, displaying, indexing, or structurally validating a Sheet MUST NOT evaluate formulas. Evaluation occurs only after an explicit calculation operation with an immutable calculation instant and explicit fixed UTC offset. The evaluator MUST NOT perform I/O, network access, filesystem access, process execution, dynamic code loading, or mutation of canonical Sheet data.
 
 ## 7. Validation rules
 
@@ -111,7 +113,7 @@ Conditional rules target fields, records, or tables and use typed predicates or 
 
 Saved view/query configurations include multi-key sorting, AND/OR filter groups, named Filter Views, grouping by one or more fields, aggregate summaries, and named ranges. These are view configurations, not data mutations. Sorting/filtering/grouping does not change IDs or formula bindings.
 
-A named range is declared in the optional references container and has a UUID v4 id, display name, unique formula-name, and one or more ordered member elements. Each member identifies a Table by table-ref and a Field by field-ref; an optional record-ref narrows the member to one Record. Member order is canonical range order. All identifiers resolve by stable IDs, not current coordinates or labels. Renaming a display name MUST NOT change the formula-name or bound ID.
+**REQ-SHEET-010** A named range is declared in the optional references container and has a UUID v4 id, display name, unique formula-name, and one or more ordered member elements. Each member identifies a Table by table-ref and a Field by field-ref; an optional record-ref narrows the member to one Record. Member order is canonical range order. All identifiers resolve by stable IDs, not current coordinates or labels. Renaming a display name MUST NOT change the formula-name or bound ID.
 
 ## 10. Views
 
@@ -133,7 +135,7 @@ References target records/fields by stable ID within the same Sheet. Cross-Sheet
 
 A conforming Sheet validator checks root/version, Core metadata/title, singleton containers and order, unique IDs, table/field/record/value relationships, typed values, formula grammar/bindings/cycles and typed result compatibility, view/default consistency, style/rule/chart/pivot references, asset paths, and unknown-content preservation.
 
-This extension requires Core `>=1.0.0 <2.0.0`. It MUST NOT silently migrate or change format-version. Unsupported major/Core compatibility prevents editing. Older supported versions may be saved only without introducing unsupported constructs.
+**REQ-SHEET-011** This extension requires Core `>=1.0.0 <2.0.0`. It MUST NOT silently migrate or change format-version. Unsupported major/Core compatibility prevents editing. Older supported versions may be saved only without introducing unsupported constructs.
 
 ## 14. Artifacts
 

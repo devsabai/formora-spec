@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "two-sheets-reference-dropdown",
+      "fixture": "spreadsheet/valid-basic.fspreadsheet",
+      "expected": "valid",
+      "asserts": [
+        "target-sheet-ref",
+        "target-table-ref",
+        "display-field-ref",
+        "record-id"
+      ]
+    }
+  ]
+}

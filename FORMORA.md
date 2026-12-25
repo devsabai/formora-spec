@@ -12,8 +12,9 @@ Inspect the XML declaration, root expanded name (namespace URI + local name), ro
 
 | File | Root expanded name | Extension |
 |---|---|---|
-| Document | `{urn:formora:document:1}document` | `.fdoc` |
-| Sheet | `{urn:formora:sheet:1}sheet` | `.fsheet` |
+| Document | `{urn:formora:document:1}document` | `.fdocument` |
+| Spreadsheet | `{urn:formora:spreadsheet:1}spreadsheet` | `.fspreadsheet` |
+| Legacy single-Sheet file | `{urn:formora:sheet:1}sheet` | `.fsheet` (legacy) |
 
 Both roots use Core vocabulary in `urn:formora:core:1`.
 
@@ -22,8 +23,9 @@ Both roots use Core vocabulary in `urn:formora:core:1`.
 1. [Core XML Standard 1.0.0](core/1.0.0/specification.md) — common envelope, version compatibility, metadata, extension manifest, data types, identity/references, preservation, security and conformance.
 2. The matching extension specification:
    - [Document Extension 1.0.0](extensions/document/1.0.0/specification.md)
-   - [Sheet Extension 1.0.0](extensions/sheet/1.0.0/specification.md)
-3. For Sheet formulas, also consult the [Sheet Formula Language 1.0 Draft](extensions/sheet/1.0.0/formula-language.md). It defines the current grammar, precedence, typed operators, functions, deterministic reference evaluator, and conformance vectors; it remains Draft until release gates pass.
+   - [Spreadsheet Extension 1.0.0](extensions/spreadsheet/1.0.0/specification.md)
+   - [Legacy Sheet Format 1.0.0](extensions/sheet/1.0.0/specification.md) — deprecated; only for explicit legacy import
+3. The legacy single-Sheet format and its formula language are not the target Spreadsheet model. Do not apply legacy `.fsheet` semantics to `.fspreadsheet` files.
 4. Matching XSD and Schematron artifacts, the [Validation Report contract](validation/reports/validation-report.md), the [Error Code Registry](validation/error-codes/error-codes.json), and the [Rule/Diagnostic Coverage Matrix](validation/rules/coverage.json).
 5. [Conformance suite](conformance/README.md) and [examples](examples/README.md).
 
@@ -49,10 +51,11 @@ The repository CI runs unit/semantic tests, JSON Schema checks for the Error Cod
 
 ## 6. Current publication status
 
-**Draft only.** Initial 1.0.0 artifacts are candidates, not published normative releases. Core, Document, and Sheet release tags must not be inferred from the directory names. Check [spec-index.json](spec-index.json), each changelog, and [Release Readiness](RELEASE-READINESS.md).
+**Draft only.** Initial 1.0.0 artifacts are candidates, not published normative releases. Core, Document, Spreadsheet, and legacy Sheet release tags must not be inferred from the directory names. Check [spec-index.json](spec-index.json), each changelog, and [Release Readiness](RELEASE-READINESS.md).
 
 ## 7. File extensions
 
-- `.fdoc`: one Document root.
-- `.fsheet`: one Sheet root.
+- `.fdocument`: one Document root.
+- `.fspreadsheet`: one Spreadsheet root containing one or more Sheets.
+- `.fdoc` and `.fsheet`: legacy filenames only; never infer the new format from a renamed extension.
 - Both are plain XML 1.0 encoded as UTF-8. The extension does not change XML syntax.

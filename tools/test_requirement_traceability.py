@@ -11,7 +11,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         generated = build()
         self.assertEqual(published, generated)
         self.assertEqual(published["status"], "audit-incomplete")
-        self.assertEqual(len(published["requirements"]), 75)
+        self.assertEqual(len(published["requirements"]), 144)
         self.assertEqual(published["duplicateRequirementIds"], [])
 
     def test_candidate_links_are_explicitly_unverified_and_paths_exist(self):
@@ -27,11 +27,17 @@ class RequirementTraceabilityTests(unittest.TestCase):
 
     def test_normative_sources_without_stable_ids_are_reported(self):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(published["unidentifiedNormativeStatementSources"]), {
-            "extensions/document/1.0.0/specification.md",
-            "extensions/sheet/1.0.0/specification.md",
-            "validation/reports/validation-report.md",
-        })
+        self.assertEqual(published["unidentifiedNormativeStatementSources"], [])
+        self.assertEqual(
+            {item["source"]: item["requirementIdCount"] for item in published["normativeInventory"]},
+            {
+                "core/1.0.0/specification.md": 75,
+                "extensions/document/1.0.0/specification.md": 32,
+                "extensions/sheet/1.0.0/specification.md": 11,
+                "extensions/spreadsheet/1.0.0/specification.md": 12,
+                "validation/reports/validation-report.md": 14,
+            },
+        )
 
 
 if __name__ == "__main__":

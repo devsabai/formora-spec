@@ -160,92 +160,239 @@
   ],
   "diagnosticCodes": [
     {
-      "code": "CORE-ROOT-001",
+      "code": "CORE-DEP-001",
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "core/1.0.0/schematron/core.sch"
+        "tools/core_compatibility.py"
       ],
       "testPaths": [
-        "conformance/core/valid-envelope.xml",
-        "tools/test_core_schematron.py"
+        "tools/test_core_compatibility.py"
       ],
       "directTestPaths": [
-        "tools/test_core_schematron.py"
+        "tools/test_core_compatibility.py"
       ],
-      "positivePaths": [
-        "conformance/core/valid-envelope.xml"
-      ],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-ROOT-002",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "core/1.0.0/schematron/core.sch"
-      ],
-      "testPaths": [
-        "conformance/core/valid-envelope.xml",
-        "tools/test_core_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_schematron.py"
-      ],
-      "positivePaths": [
-        "conformance/core/valid-envelope.xml"
-      ],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-ROOT-003",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "core/1.0.0/schematron/core.sch"
-      ],
-      "testPaths": [
-        "conformance/core/invalid-missing-core-range.xml",
-        "conformance/core/valid-envelope.xml"
-      ],
-      "directTestPaths": [],
-      "positivePaths": [
-        "conformance/core/valid-envelope.xml"
-      ],
-      "negativePaths": [
-        "conformance/core/invalid-missing-core-range.xml"
-      ],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-ROOT-004",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "core/1.0.0/schematron/core.sch"
-      ],
-      "testPaths": [
-        "conformance/core/invalid-root-core-namespace.xml"
-      ],
-      "directTestPaths": [],
       "positivePaths": [],
-      "negativePaths": [
-        "conformance/core/invalid-root-core-namespace.xml"
-      ],
+      "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "CORE-VERSION-001",
+      "code": "CORE-DEP-002",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-003",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "deprecated",
+      "coverageStatus": "deprecated",
+      "sourcePaths": [],
+      "testPaths": [
+        "tools/test_validation_report.py",
+        "tools/test_validation_report_builder.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py",
+        "tools/test_validation_report_builder.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "notes": "Recognized for historical reports; current validators MUST NOT emit this code."
+    },
+    {
+      "code": "CORE-DEP-004",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-005",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-006",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-007",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-008",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py",
+        "tools/validate_repo.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-009",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-010",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-011",
+      "owner": "core",
+      "severity": "warning",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py",
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py",
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-012",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-DEP-013",
       "owner": "core",
       "severity": "error",
       "registryStatus": "active",
@@ -407,6 +554,310 @@
       "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
+      "code": "CORE-REPORT-001",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-002",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-003",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-004",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-005",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-006",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-007",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-008",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-009",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-010",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-REPORT-011",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/validation_contract.py",
+        "validation/reports/validation-report.sch"
+      ],
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "directTestPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-ROOT-001",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "core/1.0.0/schematron/core.sch"
+      ],
+      "testPaths": [
+        "conformance/core/valid-envelope.xml",
+        "tools/test_core_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/core/valid-envelope.xml"
+      ],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-ROOT-002",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "core/1.0.0/schematron/core.sch"
+      ],
+      "testPaths": [
+        "conformance/core/valid-envelope.xml",
+        "tools/test_core_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/core/valid-envelope.xml"
+      ],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-ROOT-003",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "core/1.0.0/schematron/core.sch"
+      ],
+      "testPaths": [
+        "conformance/core/invalid-missing-core-range.xml",
+        "conformance/core/valid-envelope.xml"
+      ],
+      "directTestPaths": [],
+      "positivePaths": [
+        "conformance/core/valid-envelope.xml"
+      ],
+      "negativePaths": [
+        "conformance/core/invalid-missing-core-range.xml"
+      ],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-ROOT-004",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "core/1.0.0/schematron/core.sch"
+      ],
+      "testPaths": [
+        "conformance/core/invalid-root-core-namespace.xml"
+      ],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/core/invalid-root-core-namespace.xml"
+      ],
+      "vectorPaths": []
+    },
+    {
       "code": "CORE-SEC-001",
       "owner": "core",
       "severity": "error",
@@ -442,26 +893,118 @@
       "vectorPaths": []
     },
     {
-      "code": "DOC-ROOT-001",
-      "owner": "document",
-      "severity": "error",
+      "code": "CORE-VAL-002",
+      "owner": "validation",
+      "severity": "info",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
+        "tools/validation_contract.py",
+        "tools/validation_report.py",
+        "validation/reports/validation-report.sch"
       ],
       "testPaths": [
-        "tools/test_document_schematron.py"
+        "tools/test_validation_report.py"
       ],
       "directTestPaths": [
-        "tools/test_document_schematron.py"
+        "tools/test_validation_report.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "DOC-ROOT-002",
+      "code": "CORE-VERSION-001",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-VERSION-002",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "deprecated",
+      "coverageStatus": "deprecated",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "notes": "Recognized for historical reports; current validators MUST NOT emit this code."
+    },
+    {
+      "code": "CORE-VERSION-003",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-VERSION-004",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "CORE-VERSION-005",
+      "owner": "core",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/core_compatibility.py"
+      ],
+      "testPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "directTestPaths": [
+        "tools/test_core_compatibility.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-ASSET-001",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
@@ -471,17 +1014,103 @@
         "tools/document_semantics.py"
       ],
       "testPaths": [
-        "conformance/document/invalid-no-sections.fdoc"
+        "conformance/document/invalid-unsafe-asset.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_semantics.py"
       ],
-      "directTestPaths": [],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
       "positivePaths": [],
       "negativePaths": [
-        "conformance/document/invalid-no-sections.fdoc"
+        "conformance/document/invalid-unsafe-asset.fdocument"
       ],
+      "vectorPaths": [
+        "conformance/document/semantic-vectors.json"
+      ]
+    },
+    {
+      "code": "DOC-ASSET-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "DOC-ROOT-003",
+      "code": "DOC-CITATION-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-EXT-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-FOOTNOTE-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-FOOTNOTE-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
@@ -500,7 +1129,307 @@
       "vectorPaths": []
     },
     {
-      "code": "DOC-ROOT-004",
+      "code": "DOC-FOOTNOTE-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-GENERATED-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-GENERATED-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-HEADER-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-HEADER-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-HEADER-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-HEADER-004",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-HEADER-005",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-HEADER-006",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-ID-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-IMAGE-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-IMAGE-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-NUM-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-NUM-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-NUM-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-NUM-004",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
@@ -513,6 +1442,65 @@
       ],
       "directTestPaths": [
         "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-NUM-005",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-NUM-006",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-NUM-007",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
@@ -557,6 +1545,479 @@
       "vectorPaths": []
     },
     {
+      "code": "DOC-ORDER-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-ORDER-004",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/valid-advanced.fdocument",
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/document/valid-advanced.fdocument"
+      ],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-004",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-005",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-006",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-007",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-008",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-009",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-010",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-011",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-012",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-PAGE-013",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-REF-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/invalid-broken-reference.fdocument",
+        "conformance/document/semantic-vectors.json"
+      ],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/document/invalid-broken-reference.fdocument"
+      ],
+      "vectorPaths": [
+        "conformance/document/semantic-vectors.json"
+      ]
+    },
+    {
+      "code": "DOC-REF-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-REF-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-REF-004",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-REF-005",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-ROOT-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-ROOT-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/invalid-no-sections.fdocument"
+      ],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/document/invalid-no-sections.fdocument"
+      ],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-ROOT-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-ROOT-004",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
       "code": "DOC-SEC-001",
       "owner": "document",
       "severity": "error",
@@ -567,20 +2028,156 @@
         "tools/document_semantics.py"
       ],
       "testPaths": [
-        "conformance/document/valid-basic.fdoc",
+        "conformance/document/valid-basic.fdocument",
         "tools/test_document_schematron.py"
       ],
       "directTestPaths": [
         "tools/test_document_schematron.py"
       ],
       "positivePaths": [
-        "conformance/document/valid-basic.fdoc"
+        "conformance/document/valid-basic.fdocument"
       ],
       "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "DOC-ID-001",
+      "code": "DOC-SEC-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-SEC-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-SEC-004",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-SEC-005",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-SEC-006",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-SEC-007",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-STYLE-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-STYLE-002",
       "owner": "document",
       "severity": "error",
       "registryStatus": "active",
@@ -594,6 +2191,784 @@
       ],
       "directTestPaths": [
         "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-STYLE-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-STYLE-004",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-STYLE-005",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-STYLE-006",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/valid-advanced.fdocument",
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/document/valid-advanced.fdocument"
+      ],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-STYLE-007",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/invalid-style-cycle.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/document/invalid-style-cycle.fdocument"
+      ],
+      "vectorPaths": [
+        "conformance/document/semantic-vectors.json"
+      ]
+    },
+    {
+      "code": "DOC-STYLE-008",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-004",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-005",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-006",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-007",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-008",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/valid-advanced.fdocument",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [
+        "conformance/document/valid-advanced.fdocument"
+      ],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-009",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-010",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/invalid-table-grid.fdocument",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/document/invalid-table-grid.fdocument"
+      ],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TABLE-011",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/invalid-table-grid.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/document/invalid-table-grid.fdocument"
+      ],
+      "vectorPaths": [
+        "conformance/document/semantic-vectors.json"
+      ]
+    },
+    {
+      "code": "DOC-TEXTBOX-001",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TEXTBOX-002",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "DOC-TEXTBOX-003",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch"
+      ],
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-001",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/sheet/1.0.0/schematron/sheet.sch",
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/sheet/invalid-missing-table-data.fsheet",
+        "conformance/sheet/semantic-vectors.json",
+        "conformance/sheet/valid-basic.fsheet",
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [
+        "conformance/sheet/valid-basic.fsheet"
+      ],
+      "negativePaths": [
+        "conformance/sheet/invalid-missing-table-data.fsheet"
+      ],
+      "vectorPaths": [
+        "conformance/sheet/semantic-vectors.json"
+      ]
+    },
+    {
+      "code": "SHEET-DATA-002",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/sheet/1.0.0/schematron/sheet.sch",
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-003",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/sheet/1.0.0/schematron/sheet.sch",
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-004",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/sheet/1.0.0/schematron/sheet.sch",
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-005",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/sheet/1.0.0/schematron/sheet.sch",
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-006",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/sheet/1.0.0/schematron/sheet.sch",
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-007",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py",
+        "tools/test_validation_report_builder.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py",
+        "tools/test_validation_report_builder.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-008",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-009",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-DATA-010",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-001",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-002",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-003",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-004",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-005",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/sheet/invalid-formula-cycle.fsheet",
+        "conformance/sheet/semantic-vectors.json",
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/sheet/invalid-formula-cycle.fsheet"
+      ],
+      "vectorPaths": [
+        "conformance/sheet/semantic-vectors.json"
+      ]
+    },
+    {
+      "code": "SHEET-FORMULA-006",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-ID-001",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/sheet/1.0.0/schematron/sheet.sch",
+        "tools/sheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-OPTION-001",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/sheet/1.0.0/schematron/sheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_schematron.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
@@ -910,168 +3285,374 @@
       "vectorPaths": []
     },
     {
-      "code": "SHEET-OPTION-001",
+      "code": "SHEET-SCHEMA-006",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
+        "tools/sheet_semantics.py"
       ],
       "testPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_sheet_semantics.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_sheet_semantics.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "SHEET-DATA-001",
+      "code": "SHEET-SPREADSHEET-001",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
       ],
       "testPaths": [
-        "conformance/sheet/invalid-missing-table-data.fsheet",
-        "conformance/sheet/semantic-vectors.json",
-        "conformance/sheet/valid-basic.fsheet",
-        "tools/test_sheet_semantics.py"
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_semantics.py"
+        "tools/test_spreadsheet_schematron.py"
       ],
       "positivePaths": [
-        "conformance/sheet/valid-basic.fsheet"
+        "conformance/spreadsheet/valid-basic.fspreadsheet"
       ],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-002",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-003",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet"
+      ],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-004",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-005",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-006",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-007",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-008",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet"
+      ],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-009",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-010",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-011",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-SPREADSHEET-012",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
       "negativePaths": [
-        "conformance/sheet/invalid-missing-table-data.fsheet"
+        "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet"
       ],
-      "vectorPaths": [
-        "conformance/sheet/semantic-vectors.json"
-      ]
+      "vectorPaths": []
     },
     {
-      "code": "SHEET-DATA-002",
+      "code": "SHEET-SPREADSHEET-013",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
       ],
       "testPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_schematron.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_schematron.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "SHEET-DATA-003",
+      "code": "SHEET-SPREADSHEET-014",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
       ],
       "testPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_schematron.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_schematron.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "SHEET-DATA-004",
+      "code": "SHEET-SPREADSHEET-015",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
+        "tools/spreadsheet_semantics.py"
       ],
       "testPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_semantics.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_semantics.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "SHEET-DATA-005",
+      "code": "SHEET-SPREADSHEET-016",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
+        "tools/spreadsheet_semantics.py"
       ],
       "testPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_semantics.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_semantics.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "SHEET-DATA-006",
+      "code": "SHEET-SPREADSHEET-017",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
+        "tools/spreadsheet_semantics.py"
       ],
       "testPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_semantics.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_semantics.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },
     {
-      "code": "SHEET-ID-001",
+      "code": "SHEET-SPREADSHEET-018",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
+        "tools/spreadsheet_semantics.py"
       ],
       "testPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_semantics.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_schematron.py"
+        "tools/test_spreadsheet_semantics.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
@@ -1161,1973 +3742,6 @@
       "vectorPaths": []
     },
     {
-      "code": "CORE-VERSION-004",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-VERSION-005",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-005",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-006",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-007",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-008",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py",
-        "tools/validate_repo.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-009",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-010",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-011",
-      "owner": "core",
-      "severity": "warning",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py",
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py",
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-VERSION-002",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "deprecated",
-      "coverageStatus": "deprecated",
-      "sourcePaths": [],
-      "testPaths": [],
-      "directTestPaths": [],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": [],
-      "notes": "Recognized for historical reports; current validators MUST NOT emit this code."
-    },
-    {
-      "code": "CORE-VERSION-003",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-001",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-002",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-003",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "deprecated",
-      "coverageStatus": "deprecated",
-      "sourcePaths": [],
-      "testPaths": [
-        "tools/test_validation_report.py",
-        "tools/test_validation_report_builder.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py",
-        "tools/test_validation_report_builder.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": [],
-      "notes": "Recognized for historical reports; current validators MUST NOT emit this code."
-    },
-    {
-      "code": "CORE-DEP-004",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-012",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-ASSET-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/document/invalid-unsafe-asset.fdoc",
-        "conformance/document/semantic-vectors.json",
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [
-        "conformance/document/invalid-unsafe-asset.fdoc"
-      ],
-      "vectorPaths": [
-        "conformance/document/semantic-vectors.json"
-      ]
-    },
-    {
-      "code": "DOC-ASSET-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-CITATION-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-EXT-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-FOOTNOTE-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-FOOTNOTE-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-FOOTNOTE-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-GENERATED-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-GENERATED-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-HEADER-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-HEADER-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-HEADER-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-HEADER-004",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-HEADER-005",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-HEADER-006",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-IMAGE-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-IMAGE-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-NUM-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-NUM-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-NUM-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-NUM-004",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-NUM-005",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-NUM-006",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-NUM-007",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-ORDER-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-ORDER-004",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/document/valid-advanced.fdoc",
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [
-        "conformance/document/valid-advanced.fdoc"
-      ],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-004",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-005",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-006",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-007",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-008",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-009",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-010",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-011",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-012",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-PAGE-013",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-REF-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/document/invalid-broken-reference.fdoc",
-        "conformance/document/semantic-vectors.json"
-      ],
-      "directTestPaths": [],
-      "positivePaths": [],
-      "negativePaths": [
-        "conformance/document/invalid-broken-reference.fdoc"
-      ],
-      "vectorPaths": [
-        "conformance/document/semantic-vectors.json"
-      ]
-    },
-    {
-      "code": "DOC-REF-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-REF-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-REF-004",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-REF-005",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-SEC-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-SEC-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-SEC-004",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-SEC-005",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-SEC-006",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py",
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py",
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-SEC-007",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-STYLE-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-STYLE-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-STYLE-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-STYLE-004",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-STYLE-005",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-STYLE-006",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/document/valid-advanced.fdoc",
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [
-        "conformance/document/valid-advanced.fdoc"
-      ],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-STYLE-007",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/document/invalid-style-cycle.fdoc",
-        "conformance/document/semantic-vectors.json",
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [
-        "conformance/document/invalid-style-cycle.fdoc"
-      ],
-      "vectorPaths": [
-        "conformance/document/semantic-vectors.json"
-      ]
-    },
-    {
-      "code": "DOC-STYLE-008",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py",
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py",
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-004",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-005",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-006",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-007",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-008",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/document/valid-advanced.fdoc",
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [
-        "conformance/document/valid-advanced.fdoc"
-      ],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-009",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-010",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/document/invalid-table-grid.fdoc",
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [
-        "conformance/document/invalid-table-grid.fdoc"
-      ],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TABLE-011",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/document/invalid-table-grid.fdoc",
-        "conformance/document/semantic-vectors.json",
-        "tools/test_document_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [
-        "conformance/document/invalid-table-grid.fdoc"
-      ],
-      "vectorPaths": [
-        "conformance/document/semantic-vectors.json"
-      ]
-    },
-    {
-      "code": "DOC-TEXTBOX-001",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch",
-        "tools/document_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TEXTBOX-002",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "DOC-TEXTBOX-003",
-      "owner": "document",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/document/1.0.0/schematron/document.sch"
-      ],
-      "testPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_document_schematron.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-SCHEMA-006",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-DATA-007",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py",
-        "tools/test_validation_report_builder.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py",
-        "tools/test_validation_report_builder.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-DATA-008",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-DATA-009",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-DATA-010",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-FORMULA-001",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-FORMULA-002",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-FORMULA-003",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-FORMULA-004",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "SHEET-FORMULA-005",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/sheet/invalid-formula-cycle.fsheet",
-        "conformance/sheet/semantic-vectors.json",
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [
-        "conformance/sheet/invalid-formula-cycle.fsheet"
-      ],
-      "vectorPaths": [
-        "conformance/sheet/semantic-vectors.json"
-      ]
-    },
-    {
-      "code": "SHEET-FORMULA-006",
-      "owner": "sheet",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
       "code": "SHEET-VIEW-005",
       "owner": "sheet",
       "severity": "error",
@@ -3141,265 +3755,6 @@
       ],
       "directTestPaths": [
         "tools/test_sheet_semantics.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-DEP-013",
-      "owner": "core",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/core_compatibility.py"
-      ],
-      "testPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "directTestPaths": [
-        "tools/test_core_compatibility.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-001",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-002",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-003",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-004",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-005",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-006",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-007",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-008",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-VAL-002",
-      "owner": "validation",
-      "severity": "info",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "tools/validation_report.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-009",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-010",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
-    },
-    {
-      "code": "CORE-REPORT-011",
-      "owner": "validation",
-      "severity": "error",
-      "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/validation_contract.py",
-        "validation/reports/validation-report.sch"
-      ],
-      "testPaths": [
-        "tools/test_validation_report.py"
-      ],
-      "directTestPaths": [
-        "tools/test_validation_report.py"
       ],
       "positivePaths": [],
       "negativePaths": [],

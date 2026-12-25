@@ -10,3 +10,9 @@
 - Added Sheet semantic validation for Unicode-normalized names, typed values, required/unique fields, table/record/value relationships, reference resolution, formula grammar/bindings/cycles, and default views.
 - Added stable Sheet diagnostic codes and positive/negative semantic fixtures, including a circular formula dependency case.
 - Draft only; complete XSD content models, wider style/rule/chart/pivot binding checks, security conformance, and preservation-capable Reader/Writer interoperability remain open.
+
+
+## Deprecation — 2026-12-25
+
+- This single-Sheet format is superseded for new authoring by Spreadsheet 1.0.0.
+- `.fsheet` remains a legacy import suffix; it is not interchangeable with `.fspreadsheet`.

@@ -13,3 +13,9 @@
 - Draft only; not a published normative release. Preservation-capable Writer round-trip and independent interoperability review remain open.
 - Scoped Document semantic validation to the Document namespace so unknown extension elements with colliding local names are preserved and not misinterpreted as Document vocabulary.
 - Hardened semantic table validation so malformed column indexes are reported as stable diagnostics rather than raising parser-side exceptions.
+
+
+## Transition note — 2026-12-25
+
+- Canonical filename extension is `.fdocument`; XML root and namespace remain unchanged.
+- `.fdoc` is retained only as a legacy filename for explicit compatibility/import.

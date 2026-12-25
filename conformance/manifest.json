@@ -33,14 +33,14 @@
       ]
     },
     {
-      "path": "document/valid-basic.fdoc",
+      "path": "document/valid-basic.fdocument",
       "expected": "valid",
       "rules": [
         "DOC-SEC-001"
       ]
     },
     {
-      "path": "document/invalid-no-sections.fdoc",
+      "path": "document/invalid-no-sections.fdocument",
       "expected": "invalid",
       "rules": [
         "DOC-ROOT-002"
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "path": "document/valid-advanced.fdoc",
+      "path": "document/valid-advanced.fdocument",
       "expected": "valid",
       "rules": [
         "DOC-PAGE-002",
@@ -88,28 +88,28 @@
       ]
     },
     {
-      "path": "document/invalid-broken-reference.fdoc",
+      "path": "document/invalid-broken-reference.fdocument",
       "expected": "invalid",
       "rules": [
         "DOC-REF-001"
       ]
     },
     {
-      "path": "document/invalid-unsafe-asset.fdoc",
+      "path": "document/invalid-unsafe-asset.fdocument",
       "expected": "invalid",
       "rules": [
         "DOC-ASSET-001"
       ]
     },
     {
-      "path": "document/invalid-style-cycle.fdoc",
+      "path": "document/invalid-style-cycle.fdocument",
       "expected": "invalid",
       "rules": [
         "DOC-STYLE-007"
       ]
     },
     {
-      "path": "document/invalid-table-grid.fdoc",
+      "path": "document/invalid-table-grid.fdocument",
       "expected": "invalid",
       "rules": [
         "DOC-TABLE-010",
@@ -122,16 +122,34 @@
       "rules": [
         "SHEET-FORMULA-005"
       ]
+    },
+    {
+      "path": "spreadsheet/valid-basic.fspreadsheet",
+      "expected": "valid",
+      "rules": [
+        "SHEET-SPREADSHEET-001",
+        "SHEET-SPREADSHEET-003",
+        "SHEET-SPREADSHEET-008"
+      ]
+    },
+    {
+      "path": "spreadsheet/invalid-dangling-sheet-reference.fspreadsheet",
+      "expected": "invalid",
+      "rules": [
+        "SHEET-SPREADSHEET-012"
+      ]
     }
   ],
   "selectedDrafts": [
-    "urn:formora:core:1@1.0.0"
+    "urn:formora:core:1@1.0.0",
+    "urn:formora:spreadsheet:1@1.0.0"
   ],
   "semanticVectors": [
     "core/version-range-vectors.json",
     "document/semantic-vectors.json",
     "sheet/formula-vectors.json",
     "sheet/semantic-vectors.json",
-    "validation/report-vectors.json"
+    "validation/report-vectors.json",
+    "spreadsheet/semantic-vectors.json"
   ]
 }

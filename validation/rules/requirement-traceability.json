@@ -3829,6 +3829,558 @@
         }
       ],
       "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-DOC-001",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 32,
+      "statement": "A present styles or numbering container may be empty. A present citation-sources container MUST contain at least one source. The Core metadata vocabulary is defined by Core, not duplicated in this extension.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-002",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 36,
+      "statement": "The root Document id is mandatory. Element IDs are on-demand: an eligible element receives an id when it first becomes a reference target. Existing IDs MUST be preserved when content is edited or moved. Copying a logical object creates new IDs for the copied object and copied addressable descendants; it MUST NOT duplicate source IDs. IDs are opaque UUID v4 values and MUST be unique within the Document.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-003",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 50,
+      "statement": "A generic reference and internal hyperlink target an addressable content element. A cross-reference may target only a Section, Heading, List Item, Image, Table, or Bookmark. A footnote-ref targets a Footnote in the same Section. A citation targets a citation source. A style-ref targets a built-in or custom style; definition-ref targets a numbering definition; continue-from targets an earlier List instance. References MUST NOT use page numbers, display positions, or text labels as identity.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-004",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 52,
+      "statement": "Deleting a referenced target MUST NOT silently delete or retarget its references. The unresolved reference remains detectable and is a validation error until explicitly repaired.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-005",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 85,
+      "statement": "A Section's children MUST follow properties, headers, footers, body, footnotes order. Body block elements are paragraph, heading, list, quote, image, text-box, table, table-of-contents, index, bibliography, page-break, section-break, and extension-content. page-break and section-break are body-level blocks only. A section-break is an authored boundary marker, MUST be the final block in its Section body, and MUST be followed by another Section; the following Section's start attribute determines the next section's start behavior.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-006",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 89,
+      "statement": "Paragraph and Heading content is mixed XML content: literal character data and zero or more inline elements. An optional format child MUST be first. Heading requires level 1 through 6. Both may carry an on-demand id and a paragraph style-ref. Inline formatting wrappers, hyperlinks, references, cross-references, and index-entry markers may carry a character style-ref.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-007",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 94,
+      "statement": "- hyperlink: exactly one of href or target-ref. External href schemes are limited to http, https, and mailto. Opening an external link is an explicit user action; validation MUST NOT fetch it.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-008",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 103,
+      "statement": "Inline wrappers preserve their child order. A serializer MUST NOT flatten formatting boundaries if doing so changes meaning.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-009",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 109,
+      "statement": "Marker formats are bullet, decimal, lower-alpha, upper-alpha, lower-roman, upper-roman, and custom. custom requires marker-text. Other formats MUST NOT use marker-text. Numbering definitions are independent of List instances so that multiple lists can reuse one definition.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-010",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 111,
+      "statement": "A List requires definition-ref and contains one or more List Items. List Items contain one or more supported nested blocks and may contain nested Lists. Nested List/Quote/Cell content excludes page-break, section-break, table-of-contents, index, and bibliography. Optional List attributes are id, style-ref, start-at, restart, and continue-from. continue-from MUST target an earlier List instance with an id; it is mutually exclusive with restart=true and start-at. start-at is used only when beginning or restarting a sequence. A List copy is a new instance and MUST NOT inherit the source instance id.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-011",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 115,
+      "statement": "Styles are stored inside the Document. A custom style has required UUID id, name, kind (paragraph, character, table, cell), one format child, and optional based-on. Paragraph, Heading, List, TOC, and Index use paragraph styles; inline formatting wrappers, hyperlinks, references, cross-references, and index-entry use character styles; Table uses table styles; Cell uses cell styles. Image and Text Box do not use style-ref. Style names are unique within a kind. based-on resolves to exactly one custom style or one built-in style and inheritance MUST be acyclic.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-012",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 117,
+      "statement": "Built-in style references are builtin:normal, builtin:title, builtin:subtitle, and builtin:heading-1 through builtin:heading-6. Built-ins are implicit and MUST NOT be redefined in styles. Custom styles are referenced by their UUID id.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-013",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 119,
+      "statement": "A format element contains only explicitly overridden properties. Supported properties are font-family, font-fallback, font-size-pt, font-weight (normal, bold, or 100–900), font-style (normal or italic), color, highlight-color, underline (none, single, double, dotted), alignment, line-height, letter-spacing-pt, word-spacing-pt, spacing-before-mm, spacing-after-mm, indent-first-line-mm, indent-left-mm, indent-right-mm, keep-with-next, keep-lines-together, background, border-color, border-width-mm, border-style, and padding-mm. Character-only, paragraph-only, table-only, and cell-only property applicability is defined by style kind; a validator MUST reject properties outside the style kind's allowed set.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-014",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 125,
+      "statement": "A Table contains optional caption, optional table-properties, optional columns, and one or more rows. A table MUST contain at least one body row. Rows have required kind header, body, or footer; header rows precede body rows and footer rows follow all other rows. Only header rows may set repeat-on-pages=true. Row attributes include height-mm, allow-split, and repeat-on-pages.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-015",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 131,
+      "statement": "The table grid is evaluated top-to-bottom. Each cell occupies a rectangle of row-span by column-span beginning at the first unoccupied column in its row. Cell rectangles MUST NOT overlap, MUST remain within the table row/column bounds, and MUST NOT leave unoccupied holes in the rectangular grid. A row-span MUST NOT cross from header to body or body to footer. When columns are omitted, the grid width is the maximum occupied column count and every row MUST fill that grid through cells or active row spans. Nested Tables are permitted inside Cells.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-016",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 135,
+      "statement": "An Image references an external binary asset; image bytes are not embedded in Document XML. Asset paths are relative to the Project and MUST begin with assets/. Absolute paths, URI schemes, backslashes, traversal segments, and paths outside the Project asset area are prohibited. Supported formats are PNG, JPEG, GIF, WebP, and SVG. SVG is untrusted data and MUST be sanitized or rendered in a non-executable mode; scripts, external entities, external resources, and event handlers MUST NOT execute or be fetched.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-017",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 139,
+      "statement": "If an asset is missing, the Image element remains in the source and a diagnostic is reported; the element MUST NOT be silently deleted. Renderer geometry and crop rendering algorithms are implementation-defined, but the authored values remain canonical.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-018",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 145,
+      "statement": "Attributes include id, style-ref, anchor (inline, paragraph, page), wrap, width-mm, height-mm, min-width-mm, max-width-mm, min-height-mm, max-height-mm, auto-fit, overflow (visible, clip, shrink), x-mm, y-mm, and z-index. Minimum dimensions MUST NOT exceed corresponding maximum dimensions. Positioned geometry is measured in millimeters. Collision resolution, text overflow and auto-fit algorithms are implementation-defined; the source attributes are not.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-019",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 151,
+      "statement": "A page-setup contains zero or one of each: page-size, margins, column-layout, page-color, page-border, page-numbering. It MUST override at least one property. All lengths and positions use millimeters. Font sizes use points. Colors use #RRGGBB or #RRGGBBAA sRGB notation.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-020",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 157,
+      "statement": "Landscape swaps width and height. If dimensions accompany a standard preset, they MUST equal the preset dimensions after orientation. Custom dimensions MUST be positive.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-021",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 159,
+      "statement": "margins may override top-mm, right-mm, bottom-mm, left-mm, and gutter-mm independently. Values are nonnegative; effective content width and height MUST remain positive. column-layout has count 1–12 and spacing-mm. page-color is a color value. page-border has color, width-mm, style, and padding-mm. page-numbering has mode continue or restart, start-at, format decimal/lower-roman/upper-roman/lower-alpha/upper-alpha, visible, prefix, and suffix. restart requires start-at; continue forbids start-at.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-022",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 161,
+      "statement": "A Section may contain page-rules. Each page-rule has selector first, odd, even, or boundary and one page-setup child. first/odd/even refer to page position within that Section. boundary requires boundary-ref to an identified page-break in the same Section and applies to the page following that break. Other selectors MUST NOT have boundary-ref. A selector may appear at most once; boundary targets MUST be unique. Matching precedence is boundary, then first, then odd/even. Page rules override the Section setup property-by-property.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-023",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 167,
+      "statement": "Headers and Footers are separate from Body but reuse supported block and inline content. Each optional headers/footers container contains zero to four variants: default, first-page, odd-page, even-page. A variant MUST occur at most once per Section.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-024",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 169,
+      "statement": "A header/footer has required variant and optional link-to-previous (default false). When link-to-previous=true, it MUST contain no local content, the Section MUST NOT be the first Section, and the immediately preceding Section MUST have the same variant in the corresponding header/footer container. When false or omitted, the region uses its own content; it does not implicitly inherit.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-025",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 175,
+      "statement": "Footnotes are stored in a Section-level footnotes container after body. Each footnote has required UUID id and one or more supported non-Text-Box blocks; nested Text Boxes, page/section breaks, and generated TOC/index/bibliography blocks are prohibited. footnote-ref is an inline marker and MUST target a footnote in the same Section. Footnote content MUST NOT contain another footnote reference. Footnote numbering and placement are generated by layout; Endnotes are excluded from 1.0.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-026",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 179,
+      "statement": "bibliography is a generated block with required style and optional title. It MUST NOT serialize generated bibliography entries as authoritative source content. Its entries are regenerated from citation-sources and in-text citations.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-027",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 181,
+      "statement": "table-of-contents is a generated block with optional title, min-level (default 1), max-level (default 6), show-page-numbers (default true), hyperlinks (default true), and style-ref. It is generated from eligible headings. index is a generated block with optional title, locale, and style-ref; it is generated from explicit index-entry markers. Generated TOC, index, bibliography, and page numbers are derived output and MUST be refreshed from canonical source rather than treated as fixed authored page data.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-028",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 189,
+      "statement": "The namespace URI of each extension child MUST be declared in core:extensions. Extension content MUST remain at its original extension point and preserve namespace URI, element/attribute names and values, significant text, child order, comments, processing instructions, and CDATA character content. Prefixes and insignificant whitespace may change only when semantics are unchanged. If a reader/writer cannot guarantee semantic preservation, it MUST refuse a potentially lossy save. Unknown content is never permission to discard data.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-029",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 191,
+      "statement": "Foreign attributes from declared extensions may appear on Document elements. An implementation MUST preserve them even when it does not interpret them.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-030",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 197,
+      "statement": "Stable Document diagnostics are registered in the public Error Code Registry. A validation report identifies the stable code, severity, message, and affected element/location. A missing asset or broken reference is retained in source and reported. Validation MUST NOT fetch external hyperlinks or assets.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-031",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 201,
+      "statement": "Document versioning is independent of Core and Sheet. A reader MUST verify the root core-version-range and the Document format-version before editing. A newer unsupported major, invalid version, or unsatisfied Core range prevents editing. A compatible older Document may be saved without changing format-version or introducing unsupported constructs.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-DOC-032",
+      "source": "extensions/document/1.0.0/specification.md",
+      "line": 203,
+      "statement": "Migration is explicit, previewed, validated, and recoverable. Opening a file MUST NOT silently migrate it. Forward or backward migration MUST preserve Document ID, existing addressable IDs, references, unknown content, and semantic data; if complete preservation cannot be guaranteed, migration is rejected.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-001",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 50,
+      "statement": "A Table MAY declare formula-name, an immutable formula-language identifier matching the Formula Language identifier grammar. If omitted, the display name MUST itself match that grammar and is used as the formula-name. Formula-names are unique case-insensitively within the Sheet and do not change when the display name changes.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-002",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 61,
+      "statement": "- url and email store text values; validation MUST NOT fetch a URL or send email.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-003",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 66,
+      "statement": "Field properties include required, description, default, formula, unique, hidden, width, and applicable validation constraints. A default is validated against the Field type and applies only when a new Record is created; it MUST NOT silently backfill existing Records. Formula is permitted only for a calculated Field. A calculated Field MUST NOT contain authoritative stored values in data.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-004",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 70,
+      "statement": "The data container MUST contain exactly one table-data for every Table in schema, and no undeclared table-data. Each table-data has a table-ref to exactly one declared Table and contains zero or more Records. Each Record has a unique UUID v4 id. Each value identifies a Field by field-ref; the Field MUST belong to the owning Table. A Record MUST NOT contain duplicate values for the same Field.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-005",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 72,
+      "statement": "A value may be absent, explicit null (nil=\"true\"), empty Text, a non-empty typed value, or a Formula Error result. These states are distinct. A nil value MUST have no text content and MUST NOT carry type-specific value attributes. An absent value and an explicit null both evaluate as Blank in formulas, while their XML representations remain distinct. Empty Text is not Blank.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-006",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 86,
+      "statement": "A required Field MUST have a non-Blank value; required Text and rich-text values MUST also be non-empty. A unique Field MUST have no duplicate non-Blank typed values within its Table. Null/absent values are excluded from uniqueness comparison. Existing invalid values remain in source and are diagnosed; they MUST NOT be silently rewritten.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-007",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 88,
+      "statement": "Formula Fields do not store authoritative calculated values. An implementation MAY store a disposable formula cache only when it is explicitly marked as cache data and identifies the exact Formula Language version and calculation-context fingerprint. A cache MUST be ignored when either value does not match.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-008",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 96,
+      "statement": "A Formula Field's declared Field type MUST be compatible with every non-error result produced by its formula. Formula Errors remain explicit values and are reported by validation/calculation diagnostics. A formula dependency cycle produces #CYCLE! for every cycle member; dependent formulas receive the propagated error. Iterative calculation is not supported.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-009",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 98,
+      "statement": "Parsing XML, opening, displaying, indexing, or structurally validating a Sheet MUST NOT evaluate formulas. Evaluation occurs only after an explicit calculation operation with an immutable calculation instant and explicit fixed UTC offset. The evaluator MUST NOT perform I/O, network access, filesystem access, process execution, dynamic code loading, or mutation of canonical Sheet data.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-010",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 116,
+      "statement": "A named range is declared in the optional references container and has a UUID v4 id, display name, unique formula-name, and one or more ordered member elements. Each member identifies a Table by table-ref and a Field by field-ref; an optional record-ref narrows the member to one Record. Member order is canonical range order. All identifiers resolve by stable IDs, not current coordinates or labels. Renaming a display name MUST NOT change the formula-name or bound ID.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SHEET-011",
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "line": 138,
+      "statement": "This extension requires Core `>=1.0.0 <2.0.0`. It MUST NOT silently migrate or change format-version. Unsupported major/Core compatibility prevents editing. Older supported versions may be saved only without introducing unsupported constructs.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-001",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 91,
+      "statement": ": A `.fspreadsheet` file MUST contain exactly one `spreadsheet` root in `urn:formora:spreadsheet:1`.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-002",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 92,
+      "statement": ": A Spreadsheet MUST contain one or more Sheets with unique stable IDs.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-003",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 93,
+      "statement": ": Every Sheet MUST declare at least one Table and exactly one matching data container.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-004",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 94,
+      "statement": ": Every Sheet MUST declare at least one Grid View.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-005",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 95,
+      "statement": ": A reference Field MUST identify its target Sheet, Table, and display Field by stable IDs.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-006",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 96,
+      "statement": ": A reference value MUST identify a Record in its declared target Table.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-007",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 97,
+      "statement": ": Reference dropdown choices MUST be derived from current target records and MUST NOT be stored as a copied option snapshot.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-008",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 98,
+      "statement": ": Cross-Sheet references MUST resolve only within the containing Spreadsheet.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-009",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 99,
+      "statement": ": Deletion of a referenced Record MUST follow the declared `restrict` or `clear` policy and MUST NOT silently retarget references.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-010",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 100,
+      "statement": ": Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-011",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 101,
+      "statement": ": Legacy `.fsheet` files MUST NOT be silently renamed or treated as `.fspreadsheet` files.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-012",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 102,
+      "statement": ": A legacy import MUST preserve supported data, report transformations, and leave the source unchanged.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-001",
+      "source": "validation/reports/validation-report.md",
+      "line": 11,
+      "statement": "A Validation Report is a machine-readable record of the checks performed on one source document or calculation request. Consumers MUST make decisions using status, stage status, diagnostic code, and severity. Human-readable message text is explanatory and MAY be localized.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-002",
+      "source": "validation/reports/validation-report.md",
+      "line": 13,
+      "statement": "A report MUST identify its schema version and validation profile. It SHOULD identify the source root object by document-ref and the processor by name/version. generated-at is the report creation instant and MUST include an explicit UTC offset.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-003",
+      "source": "validation/reports/validation-report.md",
+      "line": 29,
+      "statement": "Stage identifiers are secure-parse, core-envelope, core-compatibility, extension-dependencies, xsd, schematron, semantic, preservation, and formula-calculation. A stage identifier MUST occur at most once in a report.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-004",
+      "source": "validation/reports/validation-report.md",
+      "line": 33,
+      "statement": "- severity: error, warning, or info; MUST match the registry entry.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-005",
+      "source": "validation/reports/validation-report.md",
+      "line": 39,
+      "statement": "Summary error-count, warning-count, and info-count MUST exactly match the issue list.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-006",
+      "source": "validation/reports/validation-report.md",
+      "line": 59,
+      "statement": "- custom permits an implementation-defined stage set, but MUST accurately mark required and skipped stages.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-007",
+      "source": "validation/reports/validation-report.md",
+      "line": 61,
+      "statement": "A required stage MUST NOT be omitted. A stage that is not applicable MAY be present as skipped with required=false; each skipped optional stage MUST have a matching CORE-VAL-002 informational issue. A required stage that cannot run MUST be marked skipped or indeterminate and causes an indeterminate report unless an error issue already establishes invalidity.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-008",
+      "source": "validation/reports/validation-report.md",
+      "line": 70,
+      "statement": "A report MUST NOT claim valid when it ran only XSD. A read report MUST include the complete read profile stages. A write report MUST include preservation capability assessment. A calculation report MUST include formula-calculation.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-009",
+      "source": "validation/reports/validation-report.md",
+      "line": 74,
+      "statement": "- error: the affected operation MUST NOT claim conformance or commit the affected invalid change. An error does not necessarily prevent a safe read-only display.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-010",
+      "source": "validation/reports/validation-report.md",
+      "line": 75,
+      "statement": "- warning: does not automatically block reading or saving; the condition MUST be surfaced to the caller. A specific normative rule MAY require explicit confirmation.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-011",
+      "source": "validation/reports/validation-report.md",
+      "line": 76,
+      "statement": "- info: informational only and MUST NOT block an operation.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-012",
+      "source": "validation/reports/validation-report.md",
+      "line": 78,
+      "statement": "A validator MUST use the stable registered code and severity, never parse message strings for control flow. A code's meaning is immutable. Deprecated codes remain recognizable for old reports but MUST NOT be emitted by a current validator; retired codes MUST NOT be emitted or accepted as active diagnostics.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-013",
+      "source": "validation/reports/validation-report.md",
+      "line": 82,
+      "statement": "If secure parsing fails, later stages MAY be recorded as skipped. If a required schema, processor capability, or preservation-capable Writer is unavailable, the report MUST identify the unavailable stage and MUST NOT claim valid. A write profile MUST fail safely when semantic preservation of unknown content cannot be guaranteed.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-REPORT-014",
+      "source": "validation/reports/validation-report.md",
+      "line": 88,
+      "statement": "A conforming report MUST validate against the XSD and Schematron, use registered diagnostic codes with matching severity, satisfy profile-stage requirements, and have consistent status and summary counts. The reference Python emitter is tools/validation_report.py; it builds reports from stage outcomes and registered diagnostics. The public report fixtures and tests cover valid, invalid, and indeterminate outcomes.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
     }
   ],
   "normativeInventory": [
@@ -3839,24 +4391,25 @@
     },
     {
       "source": "extensions/document/1.0.0/specification.md",
-      "requirementIdCount": 0,
-      "normativeKeywordOccurrences": 51
+      "requirementIdCount": 32,
+      "normativeKeywordOccurrences": 53
     },
     {
       "source": "extensions/sheet/1.0.0/specification.md",
-      "requirementIdCount": 0,
-      "normativeKeywordOccurrences": 21
+      "requirementIdCount": 11,
+      "normativeKeywordOccurrences": 22
+    },
+    {
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "requirementIdCount": 12,
+      "normativeKeywordOccurrences": 14
     },
     {
       "source": "validation/reports/validation-report.md",
-      "requirementIdCount": 0,
+      "requirementIdCount": 14,
       "normativeKeywordOccurrences": 29
     }
   ],
   "duplicateRequirementIds": [],
-  "unidentifiedNormativeStatementSources": [
-    "extensions/document/1.0.0/specification.md",
-    "extensions/sheet/1.0.0/specification.md",
-    "validation/reports/validation-report.md"
-  ]
+  "unidentifiedNormativeStatementSources": []
 }

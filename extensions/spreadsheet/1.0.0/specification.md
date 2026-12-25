@@ -1,0 +1,102 @@
+# Formora Spreadsheet Extension 1.0.0
+
+- Status: Draft; initial multi-Sheet contract
+- Format Version: 1.0.0
+- File extension: `.fspreadsheet`
+- XML root: `<spreadsheet>`
+- Namespace: `urn:formora:spreadsheet:1`
+- Core dependency: `urn:formora:core:1` (`>=1.0.0 <2.0.0`)
+- Related transition plan: [FORMAT-TRANSITION-PLAN.md](../../../FORMAT-TRANSITION-PLAN.md)
+
+## 1. Purpose and terminology
+
+A Spreadsheet is one portable XML file containing one or more Sheets. Each Sheet owns structured tabular data and one or more views. The model is designed for ordinary task lists, project datasets, reference lists, and other structured information. External AI systems can read and edit the XML using this specification without launching Formora.
+
+- **Spreadsheet**: the file-level container and cross-Sheet reference boundary.
+- **Sheet**: a named, independently addressable dataset/view container inside a Spreadsheet.
+- **Table**: a named set of fields and records inside one Sheet.
+- **Grid**: a view that displays records and fields as rows and columns; it is not a file or data container.
+- **Cell value**: a value belonging to a record and field, not an identity based on row/column coordinates.
+
+A Spreadsheet contains at least one Sheet. A Sheet contains one or more named Tables. Sheets may represent separate projects, task lists, people, statuses, or other related datasets.
+
+## 2. XML envelope
+
+The file is XML 1.0 encoded as UTF-8. It has exactly one `spreadsheet` root in `urn:formora:spreadsheet:1`, with required `id` (UUID v4), `format-version` (SemVer), and `core-version-range` attributes. The root contains Core metadata, an optional Core extension manifest, and exactly one `sheets` collection, in that order.
+
+The `sheets` collection contains one or more `sheet` elements. Each Sheet has a required UUID `id`, a required non-empty `name`, and optional `default-view` (`grid` in 1.0). Sheet order is presentation order only. A Sheet contains one Core metadata block followed by exactly one each of `schema`, `data`, and `views`, in that order. Optional `styles` and `rules` containers may follow `views`. Unknown namespaced extension content must be preserved losslessly or the file must be opened read-only.
+
+The Spreadsheet namespace identifies this format family. `format-version` identifies the exact capability contract. A filename extension/root/namespace mismatch is invalid.
+
+## 3. Identity and scope
+
+- Spreadsheet ID identifies the file-level logical object.
+- Sheet IDs are unique within a Spreadsheet and remain stable when a Sheet is renamed or reordered.
+- Table and Field IDs are unique within their owning Sheet. Record IDs are unique within their owning Table. View IDs are unique within their owning Sheet.
+- IDs are opaque UUID v4 values and must not be derived from names, row numbers, column letters, positions, or display labels.
+- Moving a Sheet within the same Spreadsheet preserves its IDs. Copying a Sheet creates new IDs for the Sheet and its contained addressable objects; internal references are rewritten to the copied objects, while external-to-that-Sheet references require explicit user resolution.
+- Cross-Sheet references identify the target Sheet and Table by stable IDs. Tab order and Sheet names are never reference identities.
+
+## 4. Tables, fields, and records
+
+Each Sheet's `schema` declares one or more `table` elements. A Table has an ID and unique name, and declares one or more `field` elements. A Field has an ID, name, and type. Names are unique within their immediate owner after Unicode normalization and case-insensitive comparison.
+
+The initial 1.0 field types are `text`, `integer`, `decimal`, `boolean`, `date`, `date-time`, `enum`, and `reference`. Additional types may be added compatibly in later minor versions. Canonical numeric values are locale-independent; dates use ISO 8601 calendar dates (`YYYY-MM-DD`). Display formatting does not alter stored values.
+
+The Sheet's `data` contains exactly one `table-data` for each declared Table. Each `record` has a stable ID and contains zero or more `value` elements identified by `field-ref`. Values are typed according to their Field. Missing, explicit null, and empty string are distinct states.
+
+## 5. Dropdowns and references
+
+A dropdown is a user-interface affordance over a typed field; it is not a separate data type.
+
+### 5.1 Inline enum dropdown
+
+An `enum` Field declares a finite `options` list. Each option has a stable token ID and a user-facing label. The stored value is the option ID, not the label. This is appropriate for compact, field-local values such as `open`, `in-progress`, `closed`, or `reopened`.
+
+### 5.2 Cross-Sheet reference dropdown
+
+A `reference` Field is a relationship to a Record in another Table, including a Table in another Sheet of the same Spreadsheet. It declares:
+
+- `target-sheet-ref`: the target Sheet ID;
+- `target-table-ref`: the target Table ID within that Sheet;
+- `display-field-ref`: the target Field ID whose value is shown in the dropdown;
+- optional `on-delete`: `restrict` or `clear`; default is `restrict`.
+
+The stored value is the target Record ID. A renderer derives the dropdown choices from the current records in the target Table and displays each record's `display-field-ref` value. It must not copy a snapshot of labels/options into the referencing Field. Consequently, adding or editing a person in a People Sheet is reflected by subsequent reads/renders of task assignee dropdowns without editing the task Sheet's schema.
+
+A target Sheet, Table, and display Field must resolve within the same Spreadsheet. A reference value must resolve to a Record in the declared target Table. If the target is deleted or unavailable, the reference is unresolved and must be surfaced; it must never silently bind to a different Record. With `restrict`, deletion of a referenced Record is rejected until references are resolved. With `clear`, affected values are explicitly cleared as part of the confirmed deletion operation.
+
+Cross-Sheet formulas, arbitrary external references, and live external-service entities are outside this initial contract.
+
+## 6. Views and formatting
+
+Every Sheet declares at least one `grid` View. The Sheet's `default-view`, when present, must name a declared View. Grid rows and columns are presentation mappings over Table records and Fields; visual coordinates are not canonical identities. Basic field/cell display formatting may be stored as presentation metadata and must not change canonical values.
+
+The initial scope focuses on ordinary tabular editing, basic formatting, dropdowns, and practical date display. Charts and pivot tables are explicitly deferred and are not part of Spreadsheet 1.0.0. Advanced spreadsheet analytics and automation are also excluded.
+
+## 7. Validation and safety
+
+A conforming reader/writer must validate the XML envelope, UUIDs, Sheet/Table/Field/Record references, field types, enum option IDs, reference targets, and view bindings. It must reject duplicate IDs in their defined scopes, dangling required references, duplicate Table/Field names, invalid values, and invalid extension/root/namespace combinations.
+
+XML parsers must disable DTD and external entity processing, external network access, and XInclude unless a separately specified safe local mechanism is used. Unknown extension content must not be silently discarded. A file that cannot be safely preserved must be opened read-only or rejected.
+
+## 8. Legacy compatibility and migration
+
+The former `.fsheet` format is a single-Sheet XML format using root `<sheet>` and namespace `urn:formora:sheet:1`. It is not a Spreadsheet and must not be accepted as `.fspreadsheet` by renaming its extension. Legacy import is an explicit operation that validates the old format and creates a new Spreadsheet containing one Sheet. The import must preserve all supported values and stable IDs where scope permits, report every transformation, and never overwrite the source. Automatic rename, in-place migration, and silent data loss are forbidden.
+
+The former `.fdoc` extension is a legacy filename for the unchanged Document XML format. The canonical Document extension is `.fdocument`; explicit legacy opening/import remains governed by the Document compatibility policy.
+
+## 9. Normative requirements
+
+- **REQ-SPREADSHEET-001**: A `.fspreadsheet` file MUST contain exactly one `spreadsheet` root in `urn:formora:spreadsheet:1`.
+- **REQ-SPREADSHEET-002**: A Spreadsheet MUST contain one or more Sheets with unique stable IDs.
+- **REQ-SPREADSHEET-003**: Every Sheet MUST declare at least one Table and exactly one matching data container.
+- **REQ-SPREADSHEET-004**: Every Sheet MUST declare at least one Grid View.
+- **REQ-SPREADSHEET-005**: A reference Field MUST identify its target Sheet, Table, and display Field by stable IDs.
+- **REQ-SPREADSHEET-006**: A reference value MUST identify a Record in its declared target Table.
+- **REQ-SPREADSHEET-007**: Reference dropdown choices MUST be derived from current target records and MUST NOT be stored as a copied option snapshot.
+- **REQ-SPREADSHEET-008**: Cross-Sheet references MUST resolve only within the containing Spreadsheet.
+- **REQ-SPREADSHEET-009**: Deletion of a referenced Record MUST follow the declared `restrict` or `clear` policy and MUST NOT silently retarget references.
+- **REQ-SPREADSHEET-010**: Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.
+- **REQ-SPREADSHEET-011**: Legacy `.fsheet` files MUST NOT be silently renamed or treated as `.fspreadsheet` files.
+- **REQ-SPREADSHEET-012**: A legacy import MUST preserve supported data, report transformations, and leave the source unchanged.

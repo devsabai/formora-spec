@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:formora:spreadsheet:1"
+           xmlns:sp="urn:formora:spreadsheet:1"
+           xmlns:core="urn:formora:core:1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+  <xs:import namespace="urn:formora:core:1" schemaLocation="../../../../core/1.0.0/schemas/core.xsd"/>
+  <xs:annotation><xs:documentation>Spreadsheet 1.0.0 envelope and multi-Sheet structure.</xs:documentation></xs:annotation>
+  <xs:simpleType name="semver"><xs:restriction base="xs:string"><xs:pattern value="(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?"/></xs:restriction></xs:simpleType>
+  <xs:element name="spreadsheet">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="core:metadata" minOccurs="1" maxOccurs="1"/>
+        <xs:element ref="core:extensions" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="sheets" minOccurs="1" maxOccurs="1">
+          <xs:complexType><xs:sequence>
+            <xs:element name="sheet" minOccurs="1" maxOccurs="unbounded">
+              <xs:complexType><xs:sequence>
+                <xs:element ref="core:metadata" minOccurs="1" maxOccurs="1"/>
+                <xs:any namespace="urn:formora:spreadsheet:1" processContents="lax" minOccurs="3" maxOccurs="unbounded"/>
+              </xs:sequence>
+                <xs:attribute name="id" type="core:uuid-v4" use="required"/>
+                <xs:attribute name="name" type="xs:token" use="required"/>
+                <xs:attribute name="default-view" type="xs:token" use="optional"/>
+                <xs:anyAttribute namespace="##other" processContents="lax"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="core:uuid-v4" use="required"/>
+      <xs:attribute name="format-version" type="sp:semver" use="required"/>
+      <xs:attribute name="core-version-range" type="core:version-range" use="required"/>
+      <xs:anyAttribute namespace="##other" processContents="lax"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -3,39 +3,97 @@
   "status": "draft",
   "codes": [
     {
-      "code": "CORE-ROOT-001",
+      "code": "CORE-DEP-001",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "Root identity is missing or invalid."
+      "meaning": "An extension release is missing its required dependency manifest."
     },
     {
-      "code": "CORE-ROOT-002",
+      "code": "CORE-DEP-002",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "Root extension format version is missing or invalid."
+      "meaning": "An extension dependency manifest declares a self-dependency."
     },
     {
-      "code": "CORE-ROOT-003",
+      "code": "CORE-DEP-003",
       "severity": "error",
-      "status": "active",
+      "status": "deprecated",
       "owner": "core",
-      "meaning": "Core compatibility range is missing or invalid."
+      "meaning": "The transitive extension dependency graph contains a cycle.",
+      "deprecatedIn": "1.0.0",
+      "replacedBy": "CORE-DEP-010"
     },
     {
-      "code": "CORE-ROOT-004",
+      "code": "CORE-DEP-004",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "The root element is not in its owning extension namespace."
+      "meaning": "A required extension dependency has no eligible artifact satisfying its valid version range."
     },
     {
-      "code": "CORE-VERSION-001",
+      "code": "CORE-DEP-005",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "A Core version or version-range token does not follow the declared SemVer or range grammar."
+      "meaning": "A dependency manifest identity does not match its registry entry."
+    },
+    {
+      "code": "CORE-DEP-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An extension dependency namespace is declared more than once."
+    },
+    {
+      "code": "CORE-DEP-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A dependency version range is malformed or has no satisfying SemVer version."
+    },
+    {
+      "code": "CORE-DEP-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "A Draft dependency artifact was not explicitly selected for the current operation."
+    },
+    {
+      "code": "CORE-DEP-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Dependency resolution is ambiguous because eligible artifacts have equal SemVer precedence."
+    },
+    {
+      "code": "CORE-DEP-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The transitive extension dependency graph contains a cycle."
+    },
+    {
+      "code": "CORE-DEP-011",
+      "severity": "warning",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An optional dependency is unavailable; its content must remain semantically preserved."
+    },
+    {
+      "code": "CORE-DEP-012",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The machine-readable registry dependency summary does not match the extension dependency manifest."
+    },
+    {
+      "code": "CORE-DEP-013",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "An extension dependency manifest has unsupported syntax, duplicate keys, or an invalid field shape."
     },
     {
       "code": "CORE-EXT-001",
@@ -94,6 +152,111 @@
       "meaning": "CDATA character content was changed or lost."
     },
     {
+      "code": "CORE-REPORT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A validation report contains a duplicate stage identifier."
+    },
+    {
+      "code": "CORE-REPORT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A validation issue refers to a stage that is not declared in the report."
+    },
+    {
+      "code": "CORE-REPORT-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Validation report summary counts do not match the issue list."
+    },
+    {
+      "code": "CORE-REPORT-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A report is marked invalid without at least one error-severity issue."
+    },
+    {
+      "code": "CORE-REPORT-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A report is marked valid despite an error issue or incomplete required stage."
+    },
+    {
+      "code": "CORE-REPORT-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A report is marked indeterminate inconsistently with its issues and required stages."
+    },
+    {
+      "code": "CORE-REPORT-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A report omits a required stage for its declared validation profile."
+    },
+    {
+      "code": "CORE-REPORT-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A validation report uses an unknown, retired, or severity-mismatched diagnostic code."
+    },
+    {
+      "code": "CORE-REPORT-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Validation stages do not follow the normative processing order."
+    },
+    {
+      "code": "CORE-REPORT-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Validation report generated-at does not include an explicit UTC offset."
+    },
+    {
+      "code": "CORE-REPORT-011",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "An optional validation stage was skipped without a matching informational diagnostic."
+    },
+    {
+      "code": "CORE-ROOT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Root identity is missing or invalid."
+    },
+    {
+      "code": "CORE-ROOT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Root extension format version is missing or invalid."
+    },
+    {
+      "code": "CORE-ROOT-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "Core compatibility range is missing or invalid."
+    },
+    {
+      "code": "CORE-ROOT-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "core",
+      "meaning": "The root element is not in its owning extension namespace."
+    },
+    {
       "code": "CORE-SEC-001",
       "severity": "error",
       "status": "active",
@@ -108,319 +271,18 @@
       "meaning": "Validation could not be completed or reported according to the declared profile."
     },
     {
-      "code": "DOC-ROOT-001",
-      "severity": "error",
+      "code": "CORE-VAL-002",
+      "severity": "info",
       "status": "active",
-      "owner": "document",
-      "meaning": "Document format version is unsupported or invalid."
+      "owner": "validation",
+      "meaning": "A validation stage was intentionally skipped because it is outside the selected validation profile."
     },
     {
-      "code": "DOC-ROOT-002",
-      "severity": "error",
-      "status": "active",
-      "owner": "document",
-      "meaning": "Document does not contain exactly one sections container."
-    },
-    {
-      "code": "DOC-ROOT-003",
-      "severity": "error",
-      "status": "active",
-      "owner": "document",
-      "meaning": "Document singleton containers are duplicated."
-    },
-    {
-      "code": "DOC-ROOT-004",
-      "severity": "error",
-      "status": "active",
-      "owner": "document",
-      "meaning": "Core metadata or extension manifest cardinality is invalid."
-    },
-    {
-      "code": "DOC-ORDER-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "document",
-      "meaning": "Document styles container is out of canonical order."
-    },
-    {
-      "code": "DOC-ORDER-002",
-      "severity": "error",
-      "status": "active",
-      "owner": "document",
-      "meaning": "Document numbering container is out of canonical order."
-    },
-    {
-      "code": "DOC-SEC-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "document",
-      "meaning": "Document must contain at least one section."
-    },
-    {
-      "code": "DOC-ID-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "document",
-      "meaning": "Document contains duplicate logical identifiers."
-    },
-    {
-      "code": "SHEET-ROOT-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet format version is unsupported or invalid."
-    },
-    {
-      "code": "SHEET-ROOT-002",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet schema, data, or views container is missing or duplicated."
-    },
-    {
-      "code": "SHEET-ROOT-003",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet Core metadata/title or extension manifest cardinality is invalid."
-    },
-    {
-      "code": "SHEET-ROOT-004",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet default-view value is invalid."
-    },
-    {
-      "code": "SHEET-ROOT-005",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet top-level containers are not in canonical order."
-    },
-    {
-      "code": "SHEET-ROOT-006",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Root default-view does not match a declared view."
-    },
-    {
-      "code": "SHEET-ROOT-007",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Core metadata is not positioned before Sheet payload and extension manifest."
-    },
-    {
-      "code": "SHEET-ROOT-008",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Core extension manifest is not positioned before Sheet payload."
-    },
-    {
-      "code": "SHEET-ROOT-009",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Optional presentation/analysis containers do not follow views."
-    },
-    {
-      "code": "SHEET-ROOT-010",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Rules container occurs after analysis or references."
-    },
-    {
-      "code": "SHEET-ROOT-011",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Analysis container occurs after references."
-    },
-    {
-      "code": "SHEET-SCHEMA-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet schema contains no table definition."
-    },
-    {
-      "code": "SHEET-SCHEMA-002",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet table names are not unique after case-insensitive normalization."
-    },
-    {
-      "code": "SHEET-SCHEMA-003",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A Sheet table contains no field definitions."
-    },
-    {
-      "code": "SHEET-SCHEMA-004",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Field names are not unique within a table after case-insensitive normalization."
-    },
-    {
-      "code": "SHEET-SCHEMA-005",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A field type is not supported by Sheet 1.0."
-    },
-    {
-      "code": "SHEET-OPTION-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Enum option token is missing or duplicated within its field."
-    },
-    {
-      "code": "SHEET-DATA-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet data does not contain exactly one table-data for each table."
-    },
-    {
-      "code": "SHEET-DATA-002",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A table reference does not resolve."
-    },
-    {
-      "code": "SHEET-DATA-003",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A value does not identify its field."
-    },
-    {
-      "code": "SHEET-DATA-004",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A value field reference does not resolve within its owning table."
-    },
-    {
-      "code": "SHEET-DATA-005",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A table has duplicate table-data entries."
-    },
-    {
-      "code": "SHEET-DATA-006",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A record contains duplicate values for one field."
-    },
-    {
-      "code": "SHEET-ID-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet contains duplicate addressable logical identifiers."
-    },
-    {
-      "code": "SHEET-VIEW-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet must contain exactly one Grid view."
-    },
-    {
-      "code": "SHEET-VIEW-002",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "Sheet declares an unsupported view type."
-    },
-    {
-      "code": "SHEET-VIEW-003",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A built-in view type occurs more than once."
-    },
-    {
-      "code": "SHEET-VIEW-004",
-      "severity": "error",
-      "status": "active",
-      "owner": "sheet",
-      "meaning": "A view table reference does not resolve."
-    },
-    {
-      "code": "CORE-VERSION-004",
+      "code": "CORE-VERSION-001",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "A Core version range is syntactically valid but has no satisfying SemVer version."
-    },
-    {
-      "code": "CORE-VERSION-005",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "The selected Core version does not satisfy the document's declared compatibility range."
-    },
-    {
-      "code": "CORE-DEP-005",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "A dependency manifest identity does not match its registry entry."
-    },
-    {
-      "code": "CORE-DEP-006",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "An extension dependency namespace is declared more than once."
-    },
-    {
-      "code": "CORE-DEP-007",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "A dependency version range is malformed or has no satisfying SemVer version."
-    },
-    {
-      "code": "CORE-DEP-008",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "A Draft dependency artifact was not explicitly selected for the current operation."
-    },
-    {
-      "code": "CORE-DEP-009",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "Dependency resolution is ambiguous because eligible artifacts have equal SemVer precedence."
-    },
-    {
-      "code": "CORE-DEP-010",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "The transitive extension dependency graph contains a cycle."
-    },
-    {
-      "code": "CORE-DEP-011",
-      "severity": "warning",
-      "status": "active",
-      "owner": "core",
-      "meaning": "An optional dependency is unavailable; its content must remain semantically preserved."
+      "meaning": "A Core version or version-range token does not follow the declared SemVer or range grammar."
     },
     {
       "code": "CORE-VERSION-002",
@@ -439,41 +301,18 @@
       "meaning": "The file cannot be safely modified because its Core compatibility declaration is invalid or unsatisfied."
     },
     {
-      "code": "CORE-DEP-001",
+      "code": "CORE-VERSION-004",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "An extension release is missing its required dependency manifest."
+      "meaning": "A Core version range is syntactically valid but has no satisfying SemVer version."
     },
     {
-      "code": "CORE-DEP-002",
+      "code": "CORE-VERSION-005",
       "severity": "error",
       "status": "active",
       "owner": "core",
-      "meaning": "An extension dependency manifest declares a self-dependency."
-    },
-    {
-      "code": "CORE-DEP-003",
-      "severity": "error",
-      "status": "deprecated",
-      "owner": "core",
-      "meaning": "The transitive extension dependency graph contains a cycle.",
-      "deprecatedIn": "1.0.0",
-      "replacedBy": "CORE-DEP-010"
-    },
-    {
-      "code": "CORE-DEP-004",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "A required extension dependency has no eligible artifact satisfying its valid version range."
-    },
-    {
-      "code": "CORE-DEP-012",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "The machine-readable registry dependency summary does not match the extension dependency manifest."
+      "meaning": "The selected Core version does not satisfy the document's declared compatibility range."
     },
     {
       "code": "DOC-ASSET-001",
@@ -581,6 +420,13 @@
       "meaning": "Header/Footer content contains a footnote reference."
     },
     {
+      "code": "DOC-ID-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document contains duplicate logical identifiers."
+    },
+    {
       "code": "DOC-IMAGE-001",
       "severity": "error",
       "status": "active",
@@ -642,6 +488,20 @@
       "status": "active",
       "owner": "document",
       "meaning": "A List uses continue-from together with restart or start-at."
+    },
+    {
+      "code": "DOC-ORDER-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document styles container is out of canonical order."
+    },
+    {
+      "code": "DOC-ORDER-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document numbering container is out of canonical order."
     },
     {
       "code": "DOC-ORDER-003",
@@ -782,6 +642,41 @@
       "status": "active",
       "owner": "document",
       "meaning": "Document semantic constraint failed: DOC-REF-005."
+    },
+    {
+      "code": "DOC-ROOT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document format version is unsupported or invalid."
+    },
+    {
+      "code": "DOC-ROOT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document does not contain exactly one sections container."
+    },
+    {
+      "code": "DOC-ROOT-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document singleton containers are duplicated."
+    },
+    {
+      "code": "DOC-ROOT-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Core metadata or extension manifest cardinality is invalid."
+    },
+    {
+      "code": "DOC-SEC-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "Document must contain at least one section."
     },
     {
       "code": "DOC-SEC-002",
@@ -980,11 +875,46 @@
       "meaning": "Document semantic constraint failed: DOC-TEXTBOX-003."
     },
     {
-      "code": "SHEET-SCHEMA-006",
+      "code": "SHEET-DATA-001",
       "severity": "error",
       "status": "active",
       "owner": "sheet",
-      "meaning": "Table and Field names or formula identifiers are invalid or duplicate after the specified Unicode normalization and case-folding."
+      "meaning": "Sheet data does not contain exactly one table-data for each table."
+    },
+    {
+      "code": "SHEET-DATA-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A table reference does not resolve."
+    },
+    {
+      "code": "SHEET-DATA-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A value does not identify its field."
+    },
+    {
+      "code": "SHEET-DATA-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A value field reference does not resolve within its owning table."
+    },
+    {
+      "code": "SHEET-DATA-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A table has duplicate table-data entries."
+    },
+    {
+      "code": "SHEET-DATA-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A record contains duplicate values for one field."
     },
     {
       "code": "SHEET-DATA-007",
@@ -1057,102 +987,298 @@
       "meaning": "A calculated Field contains stored values instead of a disposable calculation cache."
     },
     {
+      "code": "SHEET-ID-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet contains duplicate addressable logical identifiers."
+    },
+    {
+      "code": "SHEET-OPTION-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Enum option token is missing or duplicated within its field."
+    },
+    {
+      "code": "SHEET-ROOT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet format version is unsupported or invalid."
+    },
+    {
+      "code": "SHEET-ROOT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet schema, data, or views container is missing or duplicated."
+    },
+    {
+      "code": "SHEET-ROOT-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet Core metadata/title or extension manifest cardinality is invalid."
+    },
+    {
+      "code": "SHEET-ROOT-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet default-view value is invalid."
+    },
+    {
+      "code": "SHEET-ROOT-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet top-level containers are not in canonical order."
+    },
+    {
+      "code": "SHEET-ROOT-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Root default-view does not match a declared view."
+    },
+    {
+      "code": "SHEET-ROOT-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Core metadata is not positioned before Sheet payload and extension manifest."
+    },
+    {
+      "code": "SHEET-ROOT-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Core extension manifest is not positioned before Sheet payload."
+    },
+    {
+      "code": "SHEET-ROOT-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Optional presentation/analysis containers do not follow views."
+    },
+    {
+      "code": "SHEET-ROOT-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Rules container occurs after analysis or references."
+    },
+    {
+      "code": "SHEET-ROOT-011",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Analysis container occurs after references."
+    },
+    {
+      "code": "SHEET-SCHEMA-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet schema contains no table definition."
+    },
+    {
+      "code": "SHEET-SCHEMA-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet table names are not unique after case-insensitive normalization."
+    },
+    {
+      "code": "SHEET-SCHEMA-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A Sheet table contains no field definitions."
+    },
+    {
+      "code": "SHEET-SCHEMA-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Field names are not unique within a table after case-insensitive normalization."
+    },
+    {
+      "code": "SHEET-SCHEMA-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A field type is not supported by Sheet 1.0."
+    },
+    {
+      "code": "SHEET-SCHEMA-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Table and Field names or formula identifiers are invalid or duplicate after the specified Unicode normalization and case-folding."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Spreadsheet format version is unsupported or invalid."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Spreadsheet envelope metadata or sheets collection is missing or duplicated."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Spreadsheet contains no Sheet."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet identity or name is missing."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet metadata, schema, data, or views container is missing or duplicated."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet schema, data, and views containers are out of order."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet contains no Table."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet contains no Grid View."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet default View does not resolve."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Reference Field target identifiers are incomplete."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-011",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Reference Field deletion policy is invalid."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-012",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Reference Field target Sheet does not resolve in the containing Spreadsheet."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-013",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Inline enum dropdown has no options."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-014",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Addressable identifiers are duplicated within the Spreadsheet."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-015",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Reference Field target Table does not resolve in its target Sheet."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-016",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Reference Field display Field does not resolve in its target Table."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-017",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Reference value does not resolve to a Record in the declared target Table."
+    },
+    {
+      "code": "SHEET-SPREADSHEET-018",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Reference Field contains a copied options list instead of deriving choices from target records."
+    },
+    {
+      "code": "SHEET-VIEW-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet must contain exactly one Grid view."
+    },
+    {
+      "code": "SHEET-VIEW-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Sheet declares an unsupported view type."
+    },
+    {
+      "code": "SHEET-VIEW-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A built-in view type occurs more than once."
+    },
+    {
+      "code": "SHEET-VIEW-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A view table reference does not resolve."
+    },
+    {
       "code": "SHEET-VIEW-005",
       "severity": "error",
       "status": "active",
       "owner": "sheet",
       "meaning": "The selected default view does not resolve to exactly one declared built-in view."
-    },
-    {
-      "code": "CORE-DEP-013",
-      "severity": "error",
-      "status": "active",
-      "owner": "core",
-      "meaning": "An extension dependency manifest has unsupported syntax, duplicate keys, or an invalid field shape."
-    },
-    {
-      "code": "CORE-REPORT-001",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "A validation report contains a duplicate stage identifier."
-    },
-    {
-      "code": "CORE-REPORT-002",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "A validation issue refers to a stage that is not declared in the report."
-    },
-    {
-      "code": "CORE-REPORT-003",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "Validation report summary counts do not match the issue list."
-    },
-    {
-      "code": "CORE-REPORT-004",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "A report is marked invalid without at least one error-severity issue."
-    },
-    {
-      "code": "CORE-REPORT-005",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "A report is marked valid despite an error issue or incomplete required stage."
-    },
-    {
-      "code": "CORE-REPORT-006",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "A report is marked indeterminate inconsistently with its issues and required stages."
-    },
-    {
-      "code": "CORE-REPORT-007",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "A report omits a required stage for its declared validation profile."
-    },
-    {
-      "code": "CORE-REPORT-008",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "A validation report uses an unknown, retired, or severity-mismatched diagnostic code."
-    },
-    {
-      "code": "CORE-VAL-002",
-      "severity": "info",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "A validation stage was intentionally skipped because it is outside the selected validation profile."
-    },
-    {
-      "code": "CORE-REPORT-009",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "Validation stages do not follow the normative processing order."
-    },
-    {
-      "code": "CORE-REPORT-010",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "Validation report generated-at does not include an explicit UTC offset."
-    },
-    {
-      "code": "CORE-REPORT-011",
-      "severity": "error",
-      "status": "active",
-      "owner": "validation",
-      "meaning": "An optional validation stage was skipped without a matching informational diagnostic."
     }
   ],
   "registrySchema": "error-codes.schema.json"

@@ -4,11 +4,12 @@
     "core/1.0.0/schematron/core.sch",
     "extensions/document/1.0.0/schematron/document.sch",
     "extensions/sheet/1.0.0/schematron/sheet.sch",
+    "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
     "validation/reports/validation-report.sch"
   ],
-  "assertionCount": 118,
+  "assertionCount": 132,
   "coverageSummary": {
-    "covered": 118,
+    "covered": 132,
     "positive-only": 0,
     "implemented-untested": 0,
     "pending": 0,
@@ -274,10 +275,10 @@
       "requirement": "Document MUST contain exactly one sections container with at least one section.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/invalid-no-sections.fdoc"
+        "conformance/document/invalid-no-sections.fdocument"
       ],
       "negativePaths": [
-        "conformance/document/invalid-no-sections.fdoc"
+        "conformance/document/invalid-no-sections.fdocument"
       ],
       "plannedWorkPackage": null
     },
@@ -456,12 +457,12 @@
       "requirement": "Image assets MUST use safe Project-relative paths under assets/.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/invalid-unsafe-asset.fdoc",
+        "conformance/document/invalid-unsafe-asset.fdocument",
         "conformance/document/semantic-vectors.json",
         "tools/test_document_semantics.py"
       ],
       "negativePaths": [
-        "conformance/document/invalid-unsafe-asset.fdoc"
+        "conformance/document/invalid-unsafe-asset.fdocument"
       ],
       "plannedWorkPackage": null
     },
@@ -775,7 +776,7 @@
       "requirement": "page-size MUST declare a standard preset or custom dimensions; custom requires width-mm and height-mm.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/valid-advanced.fdoc",
+        "conformance/document/valid-advanced.fdocument",
         "tools/test_document_schematron.py"
       ],
       "negativePaths": [],
@@ -881,11 +882,11 @@
       "requirement": "reference target-ref MUST resolve to exactly one addressable Document element.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/invalid-broken-reference.fdoc",
+        "conformance/document/invalid-broken-reference.fdocument",
         "conformance/document/semantic-vectors.json"
       ],
       "negativePaths": [
-        "conformance/document/invalid-broken-reference.fdoc"
+        "conformance/document/invalid-broken-reference.fdocument"
       ],
       "plannedWorkPackage": null
     },
@@ -899,7 +900,7 @@
       "requirement": "A Section MUST contain exactly one body.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/valid-basic.fdoc",
+        "conformance/document/valid-basic.fdocument",
         "tools/test_document_schematron.py"
       ],
       "negativePaths": [],
@@ -1036,7 +1037,7 @@
       "requirement": "style-ref MUST resolve to a style of the kind supported by its element.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/valid-advanced.fdoc",
+        "conformance/document/valid-advanced.fdocument",
         "tools/test_document_schematron.py"
       ],
       "negativePaths": [],
@@ -1142,7 +1143,7 @@
       "requirement": "Column indexes MUST be consecutive and start at 1.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/document/valid-advanced.fdoc",
+        "conformance/document/valid-advanced.fdocument",
         "tools/test_document_semantics.py"
       ],
       "negativePaths": [],
@@ -1662,6 +1663,222 @@
       "coverageStatus": "covered",
       "testPaths": [
         "tools/test_sheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-013",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:field[@type='enum']",
+      "test": "count(sp:options/sp:option) >= 1",
+      "requirement": "An inline enum dropdown MUST declare at least one option.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-010",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:field[@type='reference']",
+      "test": "@target-sheet-ref and @target-table-ref and @display-field-ref",
+      "requirement": "A reference Field MUST identify target Sheet, Table, and display Field.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-011",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:field[@type='reference']",
+      "test": "@on-delete='restrict' or @on-delete='clear' or not(@on-delete)",
+      "requirement": "Reference on-delete MUST be restrict or clear.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-012",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:field[@type='reference']",
+      "test": "/sp:spreadsheet/sp:sheets/sp:sheet/@id = current()/@target-sheet-ref",
+      "requirement": "Reference target Sheet MUST resolve within this Spreadsheet.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [
+        "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet"
+      ],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-004",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet",
+      "test": "@id and normalize-space(@name)!=''",
+      "requirement": "Every Sheet MUST have an ID and non-empty name.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-005",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet",
+      "test": "count(core:metadata)=1 and count(sp:schema)=1 and count(sp:data)=1 and count(sp:views)=1",
+      "requirement": "Every Sheet MUST contain one metadata, schema, data, and views container.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-006",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet",
+      "test": "sp:schema/following-sibling::sp:data and sp:data/following-sibling::sp:views",
+      "requirement": "Sheet containers MUST appear in schema, data, views order.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-007",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet",
+      "test": "count(sp:schema/sp:table) >= 1",
+      "requirement": "Every Sheet MUST declare at least one Table.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-008",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet",
+      "test": "count(sp:views/sp:view[@type='grid']) >= 1",
+      "requirement": "Every Sheet MUST declare at least one Grid View.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-009",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet",
+      "test": "not(@default-view) or @default-view = sp:views/sp:view/@type",
+      "requirement": "default-view MUST identify a declared View.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-001",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "spreadsheet-envelope",
+      "context": "sp:spreadsheet",
+      "test": "@format-version='1.0.0'",
+      "requirement": "Spreadsheet 1.0.0 requires format-version 1.0.0.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-002",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "spreadsheet-envelope",
+      "context": "sp:spreadsheet",
+      "test": "count(core:metadata)=1 and count(sp:sheets)=1",
+      "requirement": "Spreadsheet MUST contain one metadata block and one sheets collection.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-003",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "spreadsheet-envelope",
+      "context": "sp:spreadsheet",
+      "test": "count(sp:sheets/sp:sheet) >= 1",
+      "requirement": "Spreadsheet MUST contain at least one Sheet.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-SPREADSHEET-014",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "spreadsheet-identifiers",
+      "context": "sp:spreadsheet//*[@id]",
+      "test": "not(@id = preceding::*/@id) and not(@id = ancestor::*/@id)",
+      "requirement": "Addressable IDs MUST be unique within their Spreadsheet scope.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
       ],
       "negativePaths": [],
       "plannedWorkPackage": null
