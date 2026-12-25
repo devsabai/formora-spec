@@ -23,6 +23,15 @@
       "referenceDisplayField": "require-user-selection-when-legacy-field-has-no-display-field-ref",
       "unsupportedContent": "stop-and-request-explicit-conversion-or-preservation-choice",
       "sourceMustRemainUnchanged": true
+    },
+    {
+      "id": "legacy-reference-needs-display-field-selection",
+      "source": "legacy/reference-missing-display.fsheet",
+      "targetExtension": ".fspreadsheet",
+      "legacyReference": "target-table-ref is present; display-field-ref is absent",
+      "migration": "set target-sheet-ref to imported Sheet ID and preserve target-table-ref",
+      "requiredUserAction": "select display-field-ref from the target Table",
+      "automaticGuessing": "forbidden"
     }
   ]
 }

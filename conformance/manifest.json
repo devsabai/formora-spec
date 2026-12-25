@@ -153,6 +153,13 @@
         "SHEET-SCHEMA-001",
         "SHEET-VIEW-001"
       ]
+    },
+    {
+      "path": "legacy/reference-missing-display.fsheet",
+      "expected": "legacy-valid",
+      "rules": [
+        "SHEET-DATA-004"
+      ]
     }
   ],
   "selectedDrafts": [

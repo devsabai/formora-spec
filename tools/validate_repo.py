@@ -257,6 +257,8 @@ def main() -> None:
     sheet_positive = [
         ROOT / "extensions/sheet/1.0.0/examples/basic.fsheet",
         ROOT / "conformance/sheet/valid-basic.fsheet",
+        ROOT / "conformance/legacy/basic.fsheet",
+        ROOT / "conformance/legacy/reference-missing-display.fsheet",
     ]
     spreadsheet_positive = [ROOT / "extensions/spreadsheet/1.0.0/examples/basic.fspreadsheet", ROOT / "conformance/spreadsheet/valid-basic.fspreadsheet"]
     for path in spreadsheet_positive:
