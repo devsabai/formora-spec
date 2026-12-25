@@ -82,9 +82,19 @@ XML parsers must disable DTD and external entity processing, external network ac
 
 ## 8. Legacy compatibility and migration
 
-The former `.fsheet` format is a single-Sheet XML format using root `<sheet>` and namespace `urn:formora:sheet:1`. It is not a Spreadsheet and must not be accepted as `.fspreadsheet` by renaming its extension. Legacy import is an explicit operation that validates the old format and creates a new Spreadsheet containing one Sheet. The import must preserve all supported values and stable IDs where scope permits, report every transformation, and never overwrite the source. Automatic rename, in-place migration, and silent data loss are forbidden.
+The former `.fsheet` format is a single-Sheet XML format using root `<sheet>` and namespace `urn:formora:sheet:1`. It is not a Spreadsheet and must not be accepted as `.fspreadsheet` by renaming its extension.
 
-The former `.fdoc` extension is a legacy filename for the unchanged Document XML format. The canonical Document extension is `.fdocument`; explicit legacy opening/import remains governed by the Document compatibility policy.
+A conforming legacy importer follows this explicit mapping:
+
+1. Validate the source as a legacy Sheet using its original `.fsheet` suffix, `<sheet>` root, and `urn:formora:sheet:1` namespace. Never edit the source.
+2. Create a new `.fspreadsheet` output with a newly generated Spreadsheet UUID. Preserve the legacy root Sheet UUID as the ID of the first child `<sheet>`; preserve Table, Field, Record, and View IDs when their ownership and uniqueness scopes remain valid.
+3. Rewrite the legacy Sheet vocabulary namespace to `urn:formora:spreadsheet:1`, wrap the payload in `<spreadsheet><sheets>`, and set the child Sheet name from its metadata title. Copy the legacy descriptive metadata to the Spreadsheet and Sheet metadata blocks; the importer must report this duplication.
+4. Preserve Table schemas, Records, values, inline enum option IDs, and supported Grid configuration. Map legacy `on-delete="set-null"` to `on-delete="clear"`; preserve `restrict` unchanged.
+5. For every legacy `reference` Field, set `target-sheet-ref` to the new child Sheet ID and preserve `target-table-ref`. Because the legacy format does not require `display-field-ref`, the importer MUST ask the user to select a display Field from the target Table before producing a writable Spreadsheet. It MUST NOT guess from field order or labels.
+6. If the source contains formulas, charts, pivots, named ranges, styles/rules whose semantics are not covered by this initial Spreadsheet contract, or unsupported field types, the importer MUST stop and present the unsupported items. It may proceed only after an explicit user-approved conversion/preservation choice with a complete report; it MUST NOT discard or flatten semantics silently.
+7. Write to a new destination, validate the complete Spreadsheet, present the transformation report, and leave the `.fsheet` source unchanged. A failed or cancelled import produces no partial output.
+
+The former `.fdoc` extension is a legacy filename for the unchanged Document XML format. The canonical Document extension is `.fdocument`. Explicit legacy opening may validate the existing Document root/namespace and copy the XML byte-for-byte to a new `.fdocument` path; the original `.fdoc` file remains unchanged.
 
 ## 9. Normative requirements
 

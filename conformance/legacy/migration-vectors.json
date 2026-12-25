@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "status": "mapping-defined-importer-not-implemented",
+  "cases": [
+    {
+      "id": "legacy-document-extension-copy",
+      "source": "legacy/basic.fdoc",
+      "targetExtension": ".fdocument",
+      "rootExpandedName": "{urn:formora:document:1}document",
+      "operation": "byte-preserving-copy-to-new-path",
+      "sourceMustRemainUnchanged": true
+    },
+    {
+      "id": "legacy-single-sheet-wrap",
+      "source": "legacy/basic.fsheet",
+      "targetExtension": ".fspreadsheet",
+      "sourceRootExpandedName": "{urn:formora:sheet:1}sheet",
+      "targetRootExpandedName": "{urn:formora:spreadsheet:1}spreadsheet",
+      "operation": "explicit-import-and-wrap-as-one-sheet",
+      "spreadsheetId": "generate-new-uuid-v4",
+      "sheetId": "preserve-legacy-root-sheet-id",
+      "containedIds": "preserve-when-scope-remains-valid",
+      "referenceDisplayField": "require-user-selection-when-legacy-field-has-no-display-field-ref",
+      "unsupportedContent": "stop-and-request-explicit-conversion-or-preservation-choice",
+      "sourceMustRemainUnchanged": true
+    }
+  ]
+}

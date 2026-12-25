@@ -51,6 +51,19 @@ def check_range(value: str) -> bool:
         return False
 
 
+EXTENSION_ROOTS = {
+    ".fdoc": "{urn:formora:document:1}document",
+    ".fdocument": "{urn:formora:document:1}document",
+    ".fsheet": "{urn:formora:sheet:1}sheet",
+    ".fspreadsheet": "{urn:formora:spreadsheet:1}spreadsheet",
+}
+
+
+def extension_root_matches(path: Path, root: etree._Element) -> bool:
+    expected = EXTENSION_ROOTS.get(path.suffix)
+    return expected is None or root.tag == expected
+
+
 def validate_xsd(schema: etree.XMLSchema, path: Path, expected: bool) -> None:
     actual = schema.validate(parse(path))
     if actual != expected:
@@ -186,6 +199,8 @@ def main() -> None:
         if ".git" in path.parts:
             continue
         tree = parse(path)
+        if not extension_root_matches(path, tree.getroot()):
+            fail(f"File extension/root/namespace mismatch: {path.relative_to(ROOT)} has root {tree.getroot().tag!r}.")
         parsed_count += 1
         if path.name == "unsafe-doctype.xml":
             if not tree.docinfo.doctype:

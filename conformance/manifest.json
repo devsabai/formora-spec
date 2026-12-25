@@ -138,6 +138,21 @@
       "rules": [
         "SHEET-SPREADSHEET-012"
       ]
+    },
+    {
+      "path": "legacy/basic.fdoc",
+      "expected": "legacy-valid",
+      "rules": [
+        "DOC-SEC-001"
+      ]
+    },
+    {
+      "path": "legacy/basic.fsheet",
+      "expected": "legacy-valid",
+      "rules": [
+        "SHEET-SCHEMA-001",
+        "SHEET-VIEW-001"
+      ]
     }
   ],
   "selectedDrafts": [
@@ -150,6 +165,7 @@
     "sheet/formula-vectors.json",
     "sheet/semantic-vectors.json",
     "validation/report-vectors.json",
-    "spreadsheet/semantic-vectors.json"
+    "spreadsheet/semantic-vectors.json",
+    "legacy/migration-vectors.json"
   ]
 }

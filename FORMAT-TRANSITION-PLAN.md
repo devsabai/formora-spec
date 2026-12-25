@@ -36,7 +36,9 @@
 - [x] Define Spreadsheet/Sheet/Table/Record ownership and identity boundaries.
 - [x] Define cross-Sheet reference and source-bound dropdown semantics.
 - [x] Defer charts and pivot tables from the initial Spreadsheet scope.
-- [ ] Specify the exact legacy import mapping and preservation guarantees with fixtures.
+- [x] Specify the legacy import mapping and preservation safeguards.
+- [x] Add static legacy migration vectors and extension/root mismatch tests.
+- [ ] Implement and test the actual importer, including unsupported-content branches and source-preservation behavior.
 
 ### WP-2 — Public specification
 
@@ -79,5 +81,7 @@
 - Added a two-Sheet Tasks/People example and a negative dangling-Sheet-reference fixture.
 - Added Schematron assertions and semantic validation for target Sheet/Table/Field/Record resolution and rejection of copied options on reference fields.
 - Marked the former single-Sheet `sheet` extension as deprecated in the index and its specification. Added `.fdocument` as the canonical Document extension while retaining `.fdoc` as a legacy filename.
-- Verification: 122 unit tests pass; repository validator passes 43 XML-family files, five XSDs, five Schematron sets, registry/coverage, report vectors, and conformance fixtures. Spreadsheet Schematron inventory: 14 assertions, all covered; requirement inventory: 144 unique IDs.
-- Remaining WP-2 work: precise legacy import/migration mapping and preservation guarantees; deeper validation of duplicate Sheet/Table/Field/Record scopes; full reference deletion semantics; and independent XML interoperability review. No release claim is made.
+- Verification: 125 unit tests pass; repository validator passes 43 XML-family files, five XSDs, five Schematron sets, registry/coverage, report vectors, and conformance fixtures. Spreadsheet Schematron inventory: 14 assertions, all covered; requirement inventory: 144 unique IDs.
+- Defined the explicit `.fsheet` to `.fspreadsheet` import mapping: new Spreadsheet ID, preserve legacy Sheet and contained IDs, namespace rewrite, one-Sheet wrapping, `set-null` to `clear`, and user selection of missing `display-field-ref`. Unsupported formulas/charts/pivots/format semantics block import until an explicit conversion/preservation choice. `.fdoc` to `.fdocument` is a byte-preserving copy to a new path.
+- Added static legacy migration vectors and executable extension/root mismatch tests. Legacy `.fsheet` is proven not to validate under `.fspreadsheet` mapping; `.fdoc` and `.fdocument` share the unchanged Document root.
+- Remaining WP-2 work: actual importer implementation and source-preservation tests; deeper validation of duplicate Sheet/Table/Field/Record scopes; full reference deletion semantics; and independent XML interoperability review. No release claim is made.
