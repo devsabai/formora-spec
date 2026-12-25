@@ -139,5 +139,15 @@ class SheetSemanticTests(unittest.TestCase):
                     self.assertIn(case["diagnostic"], {code for code, _ in diagnostics})
 
 
+    def test_calculated_field_rejects_persisted_record_values(self):
+        fields = f'<s:field id="{F1}" name="Computed" type="decimal" formula="1+2"/>'
+        values = f'<s:value field-ref="{F1}">3</s:value>'
+        self.assertIn("SHEET-FORMULA-006", self.codes(make_sheet(fields, values)))
+
+    def test_calculated_field_without_persisted_value_is_valid(self):
+        fields = f'<s:field id="{F1}" name="Computed" type="decimal" formula="1+2"/>'
+        self.assertNotIn("SHEET-FORMULA-006", self.codes(make_sheet(fields)))
+
+
 if __name__ == "__main__":
     unittest.main()

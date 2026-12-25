@@ -3113,17 +3113,19 @@
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "tools/sheet_semantics.py"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_sheet_semantics.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "SHEET-VIEW-005",

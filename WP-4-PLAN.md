@@ -38,9 +38,10 @@ Make every active normative validation requirement traceable to its specificatio
 ### WP-4.3 — Sheet diagnostic coverage
 
 - [x] Add direct negative diagnostic tests for all 28 current Sheet Schematron assertions (root/order, schema, options, data references, IDs, and views).
-- [ ] Add semantic validation and tests for style/rule/chart/pivot bindings and remaining normative Sheet constraints not yet implemented.
-- [ ] Resolve or explicitly defer unsupported normative areas rather than silently accepting them.
-- Acceptance: every active Sheet code is covered and style/rule/chart/pivot behavior has explicit tests.
+- [x] Add exact-code positive/negative semantic tests for `SHEET-FORMULA-006` (calculated Fields cannot contain persisted Record values).
+- [ ] Define and test normative style inheritance/reference, conditional-rule target/predicate/order, chart source binding, and pivot source/dimension/measure contracts. The current specification only states high-level behavior; the XSD wildcard does not define these structures and the diagnostic registry has no corresponding codes. Do not invent XML shapes or silently treat these requirements as implemented.
+- [x] Explicitly record the style/rule/chart/pivot contract gap as deferred pending normative schema and diagnostic design.
+- Acceptance: every active Sheet code is covered and style/rule/chart/pivot behavior has explicit tests. **Partially met:** all 40 active Sheet diagnostic codes are covered, including `SHEET-FORMULA-006`; style/rule/chart/pivot behavior remains deferred because its normative XML contracts and stable diagnostics are not yet specified.
 
 ### WP-4.4 — Validation report and registry contract
 
@@ -96,3 +97,10 @@ Make every active normative validation requirement traceable to its specificatio
 - Added exact-code semantic tests for `CORE-VAL-001`, `DOC-NUM-007`, and `DOC-STYLE-008`.
 - Regenerated coverage and assertion inventory: all 118 Schematron assertions are covered; 157/164 diagnostic codes are covered, 1 implemented diagnostic remains untested (`SHEET-FORMULA-006`), 4 codes remain pending (preservation/security), and 2 are deprecated. Core: 38 covered, 4 pending, 2 deprecated. Document: all 80 codes covered.
 - Verification: 111 unit/semantic tests pass; full repository validator passes (30 XML-family files, four XSDs, four Schematron sets, registry/coverage, validation reports, and positive/negative fixtures); `git diff --check` passes.
+
+### 2026-12-25 — Sheet semantic coverage increment (WP-4.3)
+
+- Added negative and positive semantic tests for `SHEET-FORMULA-006`: a calculated Field with a persisted Record value is rejected; a calculated Field without a persisted value is accepted.
+- Regenerated `validation/rules/coverage.json`: 158 covered, 4 pending, 2 deprecated (164 registered codes total). All 40 active Sheet codes are now covered; `SHEET-FORMULA-006` moved from implemented-untested to covered.
+- Verification: 113 unit/semantic tests pass; full repository validator passes; `git diff --check` passes.
+- Contract audit found the current Sheet specification describes style inheritance, conditional rules, chart and pivot references only at a high level. The Sheet XSD accepts these through a namespace wildcard, and the diagnostic registry has no dedicated style/rule/chart/pivot codes. Their XML structures, binding rules, and diagnostics must be normatively designed before semantic validators/tests can be added without inventing format behavior. These areas remain explicitly deferred; WP-4.3 is not complete.

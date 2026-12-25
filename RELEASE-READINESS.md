@@ -56,13 +56,13 @@
 ## WP-4 execution status — 2026-12-25
 
 - Status: **In progress — audit baseline established**. See [WP-4-PLAN.md](WP-4-PLAN.md) for work packages and acceptance criteria.
-- Current local unit/semantic suite: **111 tests passed**. Full repository validation passes in the isolated `/tmp/formora-spec-venv` environment with lxml/jsonschema.
-- Current diagnostic coverage inventory: 164 registered codes — **157 covered**, 0 positive-only, 1 implemented-untested (`SHEET-FORMULA-006`), 4 pending (preservation/security), and 2 deprecated.
-- Core: 38 covered, 4 pending, 2 deprecated; all active Core codes have direct coverage. Document: all 80 codes covered with no active gaps. Sheet: 39 covered, 1 implemented-untested.
+- Current local unit/semantic suite: **113 tests passed**. Full repository validation passes in the isolated `/tmp/formora-spec-venv` environment with lxml/jsonschema.
+- Current diagnostic coverage inventory: 164 registered codes — **158 covered**, 0 positive-only, 0 implemented-untested, 4 pending (preservation/security), and 2 deprecated.
+- Core: 38 covered, 4 pending, 2 deprecated; all active Core codes have direct coverage. Document: all 80 codes covered with no active gaps. Sheet: all 40 active codes covered, including `SHEET-FORMULA-006`.
 - All 118 Schematron assertions now have negative diagnostic test coverage; all assertion IDs map to registered diagnostics. The inventory is reproducibly generated and a regression test detects drift.
 - Local full repository validation passes: index, JSON Schema/registry/coverage, 30 XML-family files, four XSDs, four Schematron sets, validation reports, and positive/negative fixtures.
 - All 28 Sheet Schematron assertions and all active Core/Document Schematron assertions have exact failed-diagnostic-ID tests. Document overlapping rule contexts were separated into independent patterns so all assertions execute.
-- WP-4.2 (Core/Document diagnostics) **Complete**. WP-4.3 semantic style/rule/chart/pivot coverage, WP-4.4 report contract review, and WP-4.5 exhaustive traceability remain open. G3 remains **Pending**. No release status or normative version tags are changed.
+- WP-4.2 (Core/Document diagnostics) **Complete**. WP-4.3 has closed the `SHEET-FORMULA-006` test gap, but style/rule/chart/pivot semantic behavior remains deferred because the current normative specification does not define their XML structures/binding contracts and the registry has no dedicated diagnostics. WP-4.3 is therefore still **In progress**. WP-4.4 report contract review and WP-4.5 exhaustive traceability remain open. G3 remains **Pending**. No release status or normative version tags are changed.
 
 ## Gate assessment
 
@@ -98,3 +98,11 @@ This is not a rejection of the approved roadmap. Phase 7's readiness assessment 
 7. Settle and publish a repository license and IP/trademark policy.
 8. Reconcile normative requirements, error codes, schemas, fixtures, and machine index.
 9. Only then update status to released and create immutable tags.
+
+### WP-4.3 semantic coverage update — 2026-12-25
+
+- Local unit/semantic suite: **113 tests passed**. Full repository validator and `git diff --check` pass.
+- Coverage: **158/164 covered**, 4 pending preservation/security, 2 deprecated; no positive-only or implemented-untested codes. All 40 active Sheet codes are covered.
+- Added positive/negative semantic tests for `SHEET-FORMULA-006`.
+- Style/rule/chart/pivot validation remains an explicit gap: the specification currently provides high-level prose only, the Sheet XSD uses a broad wildcard for Sheet vocabulary, and the registry defines no dedicated diagnostics. Normative XML structures and binding semantics must be designed before implementation.
+- WP-4.3 remains in progress; G3 remains pending.
