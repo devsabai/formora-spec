@@ -2,6 +2,7 @@
 
 Public, versioned XML format standards for Formora Document and Sheet files.
 
+- Session hand-off and ownership boundaries: [SESSION-HANDOFF.md](SESSION-HANDOFF.md)
 - Human/AI entry point: [FORMORA.md](FORMORA.md)
 - Machine-readable registry: [spec-index.json](spec-index.json) ([schema](spec-index.schema.json))
 - Core XML Standard: [Core 1.0.0](core/1.0.0/specification.md)
