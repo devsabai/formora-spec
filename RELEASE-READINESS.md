@@ -1,10 +1,10 @@
 # Release Readiness — Initial 1.0.0 Candidates
 
 - Status: **Not ready for normative release**
-- Reviewed: 2026-12-24
+- Reviewed: 2026-12-25
 - Candidates: Core 1.0.0, Document Extension 1.0.0, Sheet Extension 1.0.0
-- Latest CI: [Run #13 — success](https://github.com/devsabai/formora-spec/actions/runs/51597883298)
-- Verified commit: 593f3330c249378da2c1bfdc8f455ae0d16b0c75
+- Latest CI: [Run #21 — success](https://github.com/devsabai/formora-spec/actions/runs/51756754095)
+- Verified commit: `f60520c9fb816087dda9c91a5a0bd464bae94cdc`
 
 ## Release gate assessment
 
@@ -56,7 +56,7 @@
 ## WP-4 execution status — 2026-12-25
 
 - Status: **In progress — audit baseline established**. See [WP-4-PLAN.md](WP-4-PLAN.md) for work packages and acceptance criteria.
-- Current local unit/semantic suite: **116 tests passed**. Full repository validation passes in the isolated `/tmp/formora-spec-venv` environment with lxml/jsonschema.
+- Current local unit/semantic suite: **116 tests passed**. GitHub Actions Run #21 passed on commit `f60520c9fb816087dda9c91a5a0bd464bae94cdc`. Full repository validation passes in the isolated `/tmp/formora-spec-venv` environment with lxml/jsonschema.
 - Current diagnostic coverage inventory: 164 registered codes — **158 covered**, 0 positive-only, 0 implemented-untested, 4 pending (preservation/security), and 2 deprecated.
 - Core: 38 covered, 4 pending, 2 deprecated; all active Core codes have direct coverage. Document: all 80 codes covered with no active gaps. Sheet: all 40 active codes covered, including `SHEET-FORMULA-006`.
 - All 118 Schematron assertions now have negative diagnostic test coverage; all assertion IDs map to registered diagnostics. The inventory is reproducibly generated and a regression test detects drift.
@@ -121,4 +121,4 @@ This is not a rejection of the approved roadmap. Phase 7's readiness assessment 
 - Document, Sheet, and Validation Report contain 51, 21, and 29 normative keyword occurrences respectively but currently no stable requirement IDs. These counts are keyword occurrences, not unique requirement counts.
 - Diagnostic links are candidate family-prefix matches only and remain unverified; 24 Core requirements have no family-matched diagnostic candidate. The audit and test suite prevent candidate links from being mistaken for verified mappings.
 - `tools/validate_repo.py` now rejects stale traceability audit output. Full semantic review, stable IDs for the three remaining normative specifications, and explicit dispositions for unmapped requirements remain required.
-- Current local suite: **116 tests passed**; full repository validator and `git diff --check` pass. WP-4.5 and G3 remain pending.
+- Current local suite: **116 tests passed**; full repository validator and `git diff --check` pass. GitHub Actions [Run #21](https://github.com/devsabai/formora-spec/actions/runs/51756754095) passed on `f60520c9fb816087dda9c91a5a0bd464bae94cdc`. WP-4.5 and G3 remain pending.

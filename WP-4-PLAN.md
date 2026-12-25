@@ -56,7 +56,7 @@ Make every active normative validation requirement traceable to its specificatio
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
 - [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (latest coverage remains 158 covered, 4 pending, 2 deprecated).
 - [ ] Assign stable requirement IDs to normative Document, Sheet, and Validation Report statements, then review exact links for all Core and extension requirements.
-- [ ] Update RELEASE-READINESS.md with final measured counts and CI run/commit evidence.
+- [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.
 
@@ -122,3 +122,5 @@ Make every active normative validation requirement traceable to its specificatio
 - Candidate links include matching diagnostic family, registry status, coverage status, rule/implementation source paths, and test paths. They are deliberately marked unverified because family-prefix matching is not proof of semantic traceability. 24 Core requirements have no family-matched diagnostic candidate.
 - Added `requirement-traceability-audit.md`, regression tests, and repository-validator freshness enforcement. The artifact remains `audit-incomplete`; WP-4.5 is not complete until extension requirements receive IDs and all candidate links are semantically reviewed with explicit dispositions.
 - Verification: 116 unit/semantic tests pass; full repository validator and `git diff --check` pass.
+
+- GitHub Actions Run #21 passed for commit `f60520c9fb816087dda9c91a5a0bd464bae94cdc`; readiness record updated with this evidence.
