@@ -3,6 +3,8 @@ import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
+
+from lxml import etree, isoschematron
 from pathlib import Path
 
 from validation_contract import validate_error_registry, validate_report
@@ -13,6 +15,13 @@ REGISTRY = json.loads((ROOT / "validation/error-codes/error-codes.json").read_te
 
 
 class ValidationReportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report_schema = etree.XMLSchema(etree.parse(str(ROOT / "validation/reports/validation-report.xsd")))
+        cls.report_schematron = isoschematron.Schematron(
+            etree.parse(str(ROOT / "validation/reports/validation-report.sch")), store_report=True
+        )
+
     def report(self, name):
         return ET.parse(ROOT / "conformance/validation" / name).getroot()
 
@@ -38,11 +47,16 @@ class ValidationReportTests(unittest.TestCase):
         registry["codes"].append(copy.deepcopy(registry["codes"][0]))
         self.assertTrue(validate_error_registry(registry))
 
-    def test_published_report_vectors(self):
+    def test_published_report_vectors_pass_all_contract_layers(self):
         vectors = json.loads((ROOT / "conformance/validation/report-vectors.json").read_text(encoding="utf-8"))
         for case in vectors["cases"]:
             with self.subTest(case=case["id"]):
-                root = self.report(Path(case["fixture"]).name)
+                path = ROOT / "conformance" / case["fixture"]
+                tree = etree.parse(str(path))
+                self.assertTrue(self.report_schema.validate(tree), str(self.report_schema.error_log))
+                self.assertTrue(self.report_schematron.validate(tree))
+                root = ET.parse(path).getroot()
+                self.assertEqual(root.get("status"), case["expected"])
                 self.assertEqual(validate_report(root, REGISTRY), [])
 
     def test_duplicate_stage_id_is_rejected(self):

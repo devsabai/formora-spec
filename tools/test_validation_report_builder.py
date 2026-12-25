@@ -1,6 +1,8 @@
 import json
 import unittest
 import xml.etree.ElementTree as ET
+
+from lxml import etree, isoschematron
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,6 +15,19 @@ CORE = "{urn:formora:core:1}"
 
 
 class ValidationReportBuilderTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report_schema = etree.XMLSchema(etree.parse(str(ROOT / "validation/reports/validation-report.xsd")))
+        cls.report_schematron = isoschematron.Schematron(
+            etree.parse(str(ROOT / "validation/reports/validation-report.sch")), store_report=True
+        )
+
+    def assert_all_report_contract_layers(self, root):
+        tree = etree.fromstring(ET.tostring(root))
+        self.assertTrue(self.report_schema.validate(tree), str(self.report_schema.error_log))
+        self.assertTrue(self.report_schematron.validate(tree))
+        self.assertEqual(validate_report(root, REGISTRY), [])
+
     def builder(self, profile="read"):
         return ValidationReportBuilder(
             REGISTRY,
@@ -30,7 +45,7 @@ class ValidationReportBuilderTests(unittest.TestCase):
         self.add_read_stages(builder)
         root = builder.build()
         self.assertEqual(root.get("status"), "valid")
-        self.assertEqual(validate_report(root, REGISTRY), [])
+        self.assert_all_report_contract_layers(root)
 
     def test_builder_emits_invalid_report_for_error_issue(self):
         builder = self.builder()
@@ -38,14 +53,14 @@ class ValidationReportBuilderTests(unittest.TestCase):
         builder.add_issue("SHEET-DATA-007", "semantic", "Typed value is invalid.")
         root = builder.build()
         self.assertEqual(root.get("status"), "invalid")
-        self.assertEqual(validate_report(root, REGISTRY), [])
+        self.assert_all_report_contract_layers(root)
 
     def test_builder_emits_indeterminate_report_when_required_stage_did_not_run(self):
         builder = self.builder("write")
         builder.add_stage("secure-parse", "passed")
         root = builder.build()
         self.assertEqual(root.get("status"), "indeterminate")
-        self.assertEqual(validate_report(root, REGISTRY), [])
+        self.assert_all_report_contract_layers(root)
         self.assertEqual(len(root.findall(f"{CORE}stage")), len(PROFILE_REQUIRED["write"]))
 
     def test_builder_records_optional_skips_as_info(self):
@@ -55,7 +70,7 @@ class ValidationReportBuilderTests(unittest.TestCase):
         root = builder.build()
         self.assertEqual(root.get("status"), "valid")
         self.assertEqual(root.find(f"{CORE}summary").get("info-count"), "1")
-        self.assertEqual(validate_report(root, REGISTRY), [])
+        self.assert_all_report_contract_layers(root)
 
     def test_builder_rejects_severity_mismatch_and_deprecated_codes(self):
         builder = self.builder()

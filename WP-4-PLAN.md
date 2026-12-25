@@ -45,9 +45,9 @@ Make every active normative validation requirement traceable to its specificatio
 
 ### WP-4.4 — Validation report and registry contract
 
-- [ ] Verify report XSD, Schematron, semantic contract, and all report vectors run in the local repository validator and CI.
-- [ ] Test diagnostic severity, stage, status, summary counts, deprecation, and replacement behavior against the registry.
-- [ ] Ensure report examples cover valid, invalid, and indeterminate outcomes.
+- [x] Verify report XSD, Schematron, semantic contract, and every report vector run in the local repository validator and CI.
+- [x] Test diagnostic severity, stage, status, summary counts, deprecation, and replacement behavior against the registry.
+- [x] Ensure report examples cover valid, invalid, and indeterminate outcomes.
 - Acceptance: report artifacts and executable contract agree; no registry/report mismatch.
 
 ### WP-4.5 — Requirement traceability and release gate
@@ -104,3 +104,11 @@ Make every active normative validation requirement traceable to its specificatio
 - Regenerated `validation/rules/coverage.json`: 158 covered, 4 pending, 2 deprecated (164 registered codes total). All 40 active Sheet codes are now covered; `SHEET-FORMULA-006` moved from implemented-untested to covered.
 - Verification: 113 unit/semantic tests pass; full repository validator passes; `git diff --check` passes.
 - Contract audit found the current Sheet specification describes style inheritance, conditional rules, chart and pivot references only at a high level. The Sheet XSD accepts these through a namespace wildcard, and the diagnostic registry has no dedicated style/rule/chart/pivot codes. Their XML structures, binding rules, and diagnostics must be normatively designed before semantic validators/tests can be added without inventing format behavior. These areas remain explicitly deferred; WP-4.3 is not complete.
+
+### 2026-12-25 — Validation Report contract verification (WP-4.4)
+
+- Upgraded report-vector tests to validate every published vector through XSD, Schematron, semantic contract, and expected outcome status.
+- Upgraded Builder tests so generated valid, invalid, and indeterminate reports (including optional-stage info behavior) must pass all three contract layers.
+- Updated the repository validator to load `conformance/validation/report-vectors.json` as the source of report fixtures and check fixture existence, XSD, Schematron, expected status, and semantic contract. CI already runs both the unit suite and repository validator, so these checks execute in CI.
+- Existing tests cover registry severity matching, unknown/retired codes, historical deprecated-code recognition, current Builder rejection of deprecated codes, active replacement integrity, stage references/order/profile completeness, status semantics, and summary counts.
+- Verification: 113 unit/semantic tests pass; full repository validator passes; `git diff --check` passes. WP-4.4 complete.

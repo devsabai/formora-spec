@@ -251,11 +251,17 @@ def main() -> None:
     validate_schematron(sheet_sch, ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
     validate_sheet_semantics_fixture(ROOT / "conformance/sheet/invalid-missing-table-data.fsheet", False)
     report_schema = schemas["validation-report.xsd"]
-    for report_name in ("valid-report.xml", "invalid-report.xml", "indeterminate-report.xml"):
-        report_path = ROOT / "conformance/validation" / report_name
+    report_vectors = json.loads((ROOT / "conformance/validation/report-vectors.json").read_text(encoding="utf-8"))
+    for case in report_vectors.get("cases", []):
+        report_path = ROOT / "conformance" / case["fixture"]
+        if not report_path.is_file():
+            fail(f"Validation report vector fixture missing: {case['fixture']}")
         validate_xsd(report_schema, report_path, True)
         validate_schematron(report_sch, report_path, True)
-        report_diagnostics = validate_report(parse(report_path).getroot(), registry)
+        report_root = parse(report_path).getroot()
+        if report_root.get("status") != case.get("expected"):
+            fail(f"Validation report vector status mismatch for {case['id']}: expected {case.get('expected')!r}")
+        report_diagnostics = validate_report(report_root, registry)
         if report_diagnostics:
             fail(f"Validation report contract failed for {report_path.relative_to(ROOT)}: {report_diagnostics}", report_diagnostics[0][0])
 
