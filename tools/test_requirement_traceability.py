@@ -21,9 +21,35 @@ class RequirementTraceabilityTests(unittest.TestCase):
         for requirement in published["requirements"]:
             for link in requirement["candidateDiagnosticLinks"]:
                 self.assertIn(link["code"], registered)
-                self.assertEqual(requirement["mappingStatus"], "candidate-family-match-needs-review")
+                self.assertIn(requirement["mappingStatus"], {"candidate-family-match-needs-review", "reviewed-partial", "reviewed-complete"})
                 for relative in link["ruleSourcePaths"] + link["implementationSourcePaths"] + link["testPaths"]:
                     self.assertTrue((ROOT / relative).is_file(), relative)
+
+
+    def test_reviewed_mappings_match_exact_assertion_and_test_evidence(self):
+        published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
+        reviewed = json.loads((ROOT / "validation/rules/requirement-traceability-reviewed.json").read_text(encoding="utf-8"))
+        assertions = json.loads((ROOT / "validation/rules/assertion-inventory.json").read_text(encoding="utf-8"))["assertions"]
+        assertions_by_code = {item["code"]: item for item in assertions}
+        requirements_by_id = {item["id"]: item for item in published["requirements"]}
+        self.assertEqual(published["reviewedMappingCount"], len(reviewed["mappings"]))
+        self.assertEqual(len(reviewed["mappings"]), 3)
+        for mapping in reviewed["mappings"]:
+            assertion = assertions_by_code[mapping["code"]]
+            requirement = requirements_by_id[mapping["requirementId"]]
+            self.assertEqual(assertion["requirement"], mapping["requirementFragment"])
+            self.assertEqual(assertion["sourcePath"], mapping["ruleSourcePath"])
+            self.assertEqual(sorted(assertion["testPaths"]), sorted(mapping["testPaths"]))
+            self.assertIn(mapping, requirement["reviewedMappings"])
+            self.assertIn(mapping["scope"], {"partial", "complete"})
+            self.assertTrue(mapping["reviewNote"].strip())
+
+    def test_partial_review_does_not_claim_complete_requirement_coverage(self):
+        published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
+        requirements = {item["id"]: item for item in published["requirements"]}
+        self.assertEqual(requirements["REQ-DOC-014"]["mappingStatus"], "reviewed-partial")
+        self.assertEqual(requirements["REQ-DOC-025"]["mappingStatus"], "reviewed-partial")
+        self.assertEqual(requirements["REQ-SPREADSHEET-004"]["mappingStatus"], "reviewed-complete")
 
     def test_normative_sources_without_stable_ids_are_reported(self):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewPolicy": "A reviewed mapping identifies an exact requirement fragment and exact assertion inventory record. Partial mappings do not claim coverage of the entire parent requirement.",
+  "mappings": [
+    {
+      "requirementId": "REQ-DOC-014",
+      "code": "DOC-TABLE-001",
+      "requirementFragment": "A table MUST contain at least one body row.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "reviewNote": "The parent requirement defines the complete table content model. This assertion specifically enforces its minimum-one-body-row clause; other clauses require separate evidence."
+    },
+    {
+      "requirementId": "REQ-DOC-025",
+      "code": "DOC-FOOTNOTE-002",
+      "requirementFragment": "Footnote content MUST NOT contain another footnote reference.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The parent requirement covers the full footnote content model. This assertion enforces only the prohibition on nested footnote references; the remaining constraints are not claimed by this mapping."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-004",
+      "code": "SHEET-SPREADSHEET-008",
+      "requirementFragment": "Every Sheet MUST declare at least one Grid View.",
+      "scope": "complete",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "reviewNote": "The assertion's normative statement exactly matches the complete requirement statement. The positive conformance fixture and Schematron tests provide evidence."
+    }
+  ]
+}

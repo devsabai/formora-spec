@@ -135,3 +135,11 @@ The preceding WP-4 metrics above are historical snapshots and are superseded by 
 - Requirement inventory: **151 unique IDs** — 75 Core, 32 Document, 11 legacy Sheet, 19 Spreadsheet, 14 Validation Report; no duplicates and no normative source without IDs.
 - Requirement mapping audit remains incomplete: 51 links are family-based candidates requiring semantic review; 100 requirements have no family match and require an explicit reviewed disposition. No candidate is treated as verified.
 - G3 remains **Pending** until WP-4.5 semantic traceability is complete and CI passes on the exact resulting commit. G4/G5 blockers remain unchanged; all candidates remain Draft and no release tags are authorized.
+
+
+### WP-4.5 progress update — 2026-12-25
+
+- The reviewed traceability register now contains **3 exact mappings**: 1 complete and 2 partial. Each is checked against the assertion inventory's exact normative fragment, Schematron source path, and test paths; the generator also verifies evidence-file existence.
+- Partial mappings are explicitly scoped to one clause and do not imply complete parent-requirement coverage.
+- Local suite: **144 tests passed**; repository validator passed; `git diff --check` passed.
+- WP-4.5 remains open and G3 remains Pending. The rest of the requirement inventory still needs semantic mappings or explicit reviewed dispositions; no Stable release or tag is authorized.

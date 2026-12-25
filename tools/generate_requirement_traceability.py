@@ -26,6 +26,11 @@ FAMILY_ALIASES = {"VER": "VERSION"}
 def build() -> dict:
     registry = json.loads((ROOT / "validation/error-codes/error-codes.json").read_text(encoding="utf-8"))
     coverage = json.loads((ROOT / "validation/rules/coverage.json").read_text(encoding="utf-8"))
+    assertion_inventory = json.loads((ROOT / "validation/rules/assertion-inventory.json").read_text(encoding="utf-8"))
+    reviewed = json.loads((ROOT / "validation/rules/requirement-traceability-reviewed.json").read_text(encoding="utf-8"))
+    reviewed_by_id: dict[str, list[dict]] = {}
+    for mapping in reviewed["mappings"]:
+        reviewed_by_id.setdefault(mapping["requirementId"], []).append(mapping)
     coverage_by_code = {item["code"]: item for item in coverage["diagnosticCodes"]}
     codes_by_family: dict[str, list[str]] = {}
     for item in registry["codes"]:
@@ -60,13 +65,15 @@ def build() -> dict:
                     "implementationSourcePaths": [item for item in record.get("sourcePaths", []) if not item.endswith(".sch")],
                     "testPaths": sorted(set(record.get("directTestPaths", [])) | set(record.get("positivePaths", [])) | set(record.get("negativePaths", [])) | set(record.get("vectorPaths", []))),
                 })
+            reviewed_mappings = reviewed_by_id.get(requirement_id, [])
             requirements.append({
                 "id": requirement_id,
                 "source": relative,
                 "line": line_number,
                 "statement": statement.strip(),
                 "candidateDiagnosticLinks": linked,
-                "mappingStatus": "candidate-family-match-needs-review" if linked else "no-family-diagnostic-match",
+                "reviewedMappings": reviewed_mappings,
+                "mappingStatus": ("reviewed-complete" if any(item["scope"] == "complete" for item in reviewed_mappings) else "reviewed-partial") if reviewed_mappings else ("candidate-family-match-needs-review" if linked else "no-family-diagnostic-match"),
             })
         normative_inventory.append({
             "source": relative,
@@ -74,11 +81,33 @@ def build() -> dict:
             "normativeKeywordOccurrences": count,
         })
 
+    # Reviewed links must point to an exact assertion record and its existing evidence.
+    assertions_by_code = {item["code"]: item for item in assertion_inventory["assertions"]}
+    requirement_by_id = {item["id"]: item for item in requirements}
+    for mapping in reviewed["mappings"]:
+        if mapping["requirementId"] not in requirement_by_id:
+            raise ValueError(f"Unknown reviewed requirement: {mapping['requirementId']}")
+        assertion = assertions_by_code.get(mapping["code"])
+        if assertion is None:
+            raise ValueError(f"Reviewed mapping references unknown assertion code: {mapping['code']}")
+        if assertion.get("requirement") != mapping["requirementFragment"]:
+            raise ValueError(f"Reviewed fragment does not exactly match assertion inventory: {mapping['code']}")
+        if assertion.get("sourcePath") != mapping["ruleSourcePath"]:
+            raise ValueError(f"Reviewed rule path does not match assertion inventory: {mapping['code']}")
+        if sorted(mapping["testPaths"]) != sorted(assertion.get("testPaths", [])):
+            raise ValueError(f"Reviewed test paths do not match assertion inventory: {mapping['code']}")
+        if mapping["scope"] not in {"partial", "complete"}:
+            raise ValueError(f"Invalid reviewed mapping scope: {mapping['scope']}")
+        for relative in [mapping["ruleSourcePath"], *mapping["testPaths"]]:
+            if not (ROOT / relative).is_file():
+                raise ValueError(f"Reviewed evidence path does not exist: {relative}")
+
     ids = [item["id"] for item in requirements]
     return {
         "schemaVersion": "1.0.0",
         "status": "audit-incomplete",
-        "mappingPolicy": "Candidate links are grouped by requirement family only. They are not verified traceability until a reviewer confirms the exact rule/code/test relationship.",
+        "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed mappings are separately recorded against exact assertion inventory fragments, rule paths, and test paths; partial mappings do not imply whole-requirement coverage.",
+        "reviewedMappingCount": len(reviewed["mappings"]),
         "requirements": requirements,
         "normativeInventory": normative_inventory,
         "duplicateRequirementIds": sorted({item for item in ids if ids.count(item) > 1}),

@@ -165,3 +165,13 @@ Make every active normative validation requirement traceable to its specificatio
 - Current registry coverage: **195 codes** — 189 covered, 4 pending (preservation/security), 2 deprecated; no positive-only or implemented-untested codes. The 151 requirement inventory consists of 75 Core, 32 Document, 11 legacy Sheet, 19 Spreadsheet, and 14 Validation Report requirement IDs; there are no duplicate IDs or normative sources missing IDs.
 - WP-4.5 remains open: the generated traceability file still has 51 family-based candidate mappings and 100 requirements with no family match; none of those candidates is verified semantic traceability, and no unmapped requirement has a reviewed disposition. This is the next active task. Do not infer that code coverage alone proves requirement traceability.
 - No normative XML contract or release status was changed during this revalidation. The next increment must review requirement semantics against exact Schematron assertions, semantic validator functions, registry entries, and tests; requirements that do not belong to validation need explicit reviewed dispositions rather than invented code links.
+
+
+### 2026-12-25 — Reviewed traceability evidence increment
+
+- Added `validation/rules/requirement-traceability-reviewed.json` as a human-reviewed register separate from family-prefix candidates.
+- Reviewed three exact assertion relationships: `REQ-SPREADSHEET-004` → `SHEET-SPREADSHEET-008` (complete), `REQ-DOC-014` → `DOC-TABLE-001` (partial), and `REQ-DOC-025` → `DOC-FOOTNOTE-002` (partial). The two Document mappings explicitly limit their claim to the precise clause enforced by the assertion; neither claims full parent-requirement coverage.
+- Extended the traceability generator to reject unknown requirement IDs/codes, assertion-fragment mismatches, rule-path mismatches, test-path mismatches, missing evidence files, and invalid mapping scope. The generated audit now distinguishes `reviewed-complete` and `reviewed-partial` from unreviewed candidates.
+- Added regression tests for exact evidence correspondence and partial-vs-complete semantics.
+- Verification: **144 unit tests passed**; full repository validator passed; `git diff --check` passed.
+- WP-4.5 and G3 remain open. The 3 reviewed links are only the first increment; all remaining candidate links and requirements without family matches still need semantic review or explicit disposition.
