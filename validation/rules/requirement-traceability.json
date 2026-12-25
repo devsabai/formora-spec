@@ -1,0 +1,3862 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "audit-incomplete",
+  "mappingPolicy": "Candidate links are grouped by requirement family only. They are not verified traceability until a reviewer confirms the exact rule/code/test relationship.",
+  "requirements": [
+    {
+      "id": "REQ-CORE-XML-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 26,
+      "statement": "Every Formora file MUST be an XML 1.0 document.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-XML-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 28,
+      "statement": "Every Formora file MUST be encoded as UTF-8. A UTF-8 BOM MAY be accepted by a reader, but writers MUST emit UTF-8 without a BOM.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-XML-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 30,
+      "statement": "Every Formora file MUST begin with the XML declaration `<?xml version=\"1.0\" encoding=\"UTF-8\"?>`. No whitespace, comment, or processing instruction may precede it.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-XML-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 32,
+      "statement": "A file MUST contain exactly one document element. Its expanded name MUST match a registered Formora root.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-XML-005",
+      "source": "core/1.0.0/specification.md",
+      "line": 34,
+      "statement": "Namespace prefixes are aliases. Implementations MUST identify vocabulary by namespace URI and local name, never by prefix spelling.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-XML-006",
+      "source": "core/1.0.0/specification.md",
+      "line": 36,
+      "statement": "A writer MUST NOT change the namespace URI or local name of unknown content.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-ROOT-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 64,
+      "statement": "Root `id` MUST be a UUID version 4.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-ROOT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-missing-core-range.xml",
+            "conformance/core/valid-envelope.xml"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-root-core-namespace.xml"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-ROOT-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 66,
+      "statement": "Root `format-version` MUST be a valid three-component Semantic Version, with optional prerelease/build metadata per SemVer 2.0.0.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-ROOT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-missing-core-range.xml",
+            "conformance/core/valid-envelope.xml"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-root-core-namespace.xml"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-ROOT-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 68,
+      "statement": "Root `core-version-range` MUST use the Core Version Range grammar defined below.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-ROOT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-missing-core-range.xml",
+            "conformance/core/valid-envelope.xml"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-root-core-namespace.xml"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-ROOT-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 70,
+      "statement": "The extension-owned root MUST NOT be replaced by a Core wrapper root.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-ROOT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-missing-core-range.xml",
+            "conformance/core/valid-envelope.xml"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-root-core-namespace.xml"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-ROOT-005",
+      "source": "core/1.0.0/specification.md",
+      "line": 72,
+      "statement": "A file MUST preserve its root ID when editing the same logical file.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-ROOT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-envelope.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-missing-core-range.xml",
+            "conformance/core/valid-envelope.xml"
+          ]
+        },
+        {
+          "code": "CORE-ROOT-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/invalid-root-core-namespace.xml"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VERSION-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 110,
+      "statement": "A consumer MUST use this grammar, not a package-manager-specific range dialect.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VERSION-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-002",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-VERSION-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VERSION-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 112,
+      "statement": "Before editing, a consumer MUST verify that the selected runtime Core version satisfies the root `core-version-range`.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VERSION-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-002",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-VERSION-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VERSION-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 114,
+      "statement": "An invalid or unsatisfied Core range MUST prevent modification of the file.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VERSION-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-002",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-VERSION-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VERSION-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 116,
+      "statement": "A syntactically valid but unsatisfiable range MUST be rejected.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VERSION-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-002",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-VERSION-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VERSION-005",
+      "source": "core/1.0.0/specification.md",
+      "line": 118,
+      "statement": "SemVer comparison MUST implement numeric and non-numeric prerelease precedence and ignore build metadata.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VERSION-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-002",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-VERSION-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-META-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 135,
+      "statement": "Metadata is optional unless an owning extension makes a field mandatory.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-META-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-META-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 137,
+      "statement": "Metadata values are descriptive. They MUST NOT be treated as proof of identity, authentication, authorization, ownership, or provenance integrity.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-META-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-META-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 139,
+      "statement": "Date-time metadata MUST include an explicit timezone offset or Z. Local timezone inference is prohibited.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-META-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-META-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 141,
+      "statement": "A writer updating `modified-at` SHOULD use the actual modification instant and SHOULD update `last-modified-by` only when a meaningful actor identity is available.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-META-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-EXT-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 156,
+      "statement": "Every non-owning extension vocabulary used by a file MUST be declared in `core:extensions`.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-EXT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-extension-manifest.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005-DUP",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-EXT-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 158,
+      "statement": "A required unsupported extension or a required extension outside its declared range MUST prevent editing of the file.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-EXT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-extension-manifest.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005-DUP",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-EXT-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 160,
+      "statement": "An optional unsupported extension MAY coexist with edits to supported content only if the writer can guarantee semantic preservation of all unsupported content.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-EXT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-extension-manifest.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005-DUP",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-EXT-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 162,
+      "statement": "The `required` flag controls whether the file can be meaningfully edited without the extension; it never authorizes deletion of that extension's data.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-EXT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-extension-manifest.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005-DUP",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-EXT-005",
+      "source": "core/1.0.0/specification.md",
+      "line": 164,
+      "statement": "Duplicate namespace declarations or invalid ranges are validation errors.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-EXT-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "conformance/core/valid-extension-manifest.xml",
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-005-DUP",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        },
+        {
+          "code": "CORE-EXT-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "core/1.0.0/schematron/core.sch"
+          ],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 207,
+      "statement": "Every extension release MUST publish its dependency manifest.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 209,
+      "statement": "An extension MUST NOT depend on itself.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 211,
+      "statement": "The dependency graph MUST be acyclic.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 213,
+      "statement": "An unsatisfied required dependency prevents conforming editing of dependent content.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-005",
+      "source": "core/1.0.0/specification.md",
+      "line": 215,
+      "statement": "A dependency manifest identity MUST match the extension ID, version, and namespace in the registry.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-006",
+      "source": "core/1.0.0/specification.md",
+      "line": 217,
+      "statement": "Dependency namespaces MUST be unique within a manifest and resolve to an eligible artifact.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-007",
+      "source": "core/1.0.0/specification.md",
+      "line": 219,
+      "statement": "Dependency ranges MUST be valid, satisfiable, and evaluated using Core Version Range rules.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-008",
+      "source": "core/1.0.0/specification.md",
+      "line": 221,
+      "statement": "A Draft dependency MUST be explicitly selected for the current operation.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-009",
+      "source": "core/1.0.0/specification.md",
+      "line": 223,
+      "statement": "The highest matching SemVer-precedence version MUST be selected; equal-precedence ambiguity MUST be rejected.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-010",
+      "source": "core/1.0.0/specification.md",
+      "line": 225,
+      "statement": "Resolution MUST be transitive and MUST reject cycles before dependent semantics are used.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-011",
+      "source": "core/1.0.0/specification.md",
+      "line": 227,
+      "statement": "An unavailable optional dependency MAY be bypassed only for supported content when semantic preservation is guaranteed.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-DEP-012",
+      "source": "core/1.0.0/specification.md",
+      "line": 229,
+      "statement": "If the machine-readable registry duplicates dependency information, that summary MUST exactly match the authoritative dependency manifest.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-DEP-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-003",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": [
+            "tools/test_validation_report.py",
+            "tools/test_validation_report_builder.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-006",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-007",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-008",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py",
+            "tools/validate_repo.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-009",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-010",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-011",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py",
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-012",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-DEP-013",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-TYPE-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 247,
+      "statement": "A reader MUST distinguish absent, explicit null, empty string, and invalid/error values where the extension defines those states.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-TYPE-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 249,
+      "statement": "Decimal values MUST preserve base-10 value semantics. Implementations MUST NOT silently round through binary floating-point.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-TYPE-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 251,
+      "statement": "Date-time values MUST NOT be interpreted using the reader's local timezone implicitly.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-TYPE-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 253,
+      "statement": "Nullability MUST be declared by the owning element/attribute. Null MUST NOT be inferred from an empty string or omitted node.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-TYPE-005",
+      "source": "core/1.0.0/specification.md",
+      "line": 255,
+      "statement": "UUID v4 MUST be used by default when a new addressable logical object ID is generated.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-ID-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 261,
+      "statement": "Editing or moving an existing logical object MUST preserve its ID.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-ID-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 263,
+      "statement": "Duplicating an object as a new logical object MUST create a new ID for it and for copied addressable descendants.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-ID-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 265,
+      "statement": "IDs MUST NOT be derived from labels, display names, row/column positions, page numbers, or ordering.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-REF-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 267,
+      "statement": "Internal references MUST use the reference syntax defined by the owning extension and resolve to exactly one target of the declared target type.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-REF-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 269,
+      "statement": "A dangling or ambiguous required internal reference is a validation error.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-REF-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 271,
+      "statement": "Cross-file references MUST use an explicitly specified external-reference form. Arbitrary paths and implicit filesystem resolution are prohibited.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-REF-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 273,
+      "statement": "Deleting a referenced target MUST NOT silently retarget its references.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-PLACE-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 277,
+      "statement": "Extension vocabulary MAY appear only at extension points defined by Core or the owning extension.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-PLACE-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 279,
+      "statement": "Each extension MUST document contributed elements, permitted parents, content models, ordering, and cardinality.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-PLACE-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 281,
+      "statement": "An extension MUST NOT redefine Core or another extension's semantics.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-PLACE-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 283,
+      "statement": "A writer MUST NOT move unknown content to an arbitrary location to satisfy validation.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-PRES-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 302,
+      "statement": "Unknown XML information MUST be preserved semantically through a conforming preservation workflow.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-PRES-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-002",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-003",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-PRES-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 304,
+      "statement": "Comments and processing instructions MUST be retained.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-PRES-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-002",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-003",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-PRES-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 306,
+      "statement": "CDATA character content MUST be retained exactly as character data.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-PRES-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-002",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-003",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-PRES-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 308,
+      "statement": "If preservation cannot be guaranteed, the implementation MUST NOT save a destructive whole-document rewrite. It MUST provide read-only analysis or another non-destructive path.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-PRES-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-002",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-003",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-PRES-005",
+      "source": "core/1.0.0/specification.md",
+      "line": 310,
+      "statement": "A preservation implementation MUST retain the namespace context required to interpret unknown QName-valued content.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-PRES-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-002",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-PRES-003",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-C14N-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 318,
+      "statement": "Implementations MUST identify the canonicalization algorithm and options used for a digest/comparison.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-C14N-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 320,
+      "statement": "If comments are in scope, implementations MUST use Canonical XML 1.1 with comments. A no-comments digest MUST NOT be represented as covering comments.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-CORE-VAL-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 333,
+      "statement": "A conforming validator MUST report stable diagnostic codes and severity.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VAL-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/validate_repo.py",
+            "tools/validation_contract.py"
+          ],
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-VAL-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "validation/reports/validation-report.sch"
+          ],
+          "implementationSourcePaths": [
+            "tools/validation_contract.py",
+            "tools/validation_report.py"
+          ],
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VAL-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 335,
+      "statement": "Programmatic decisions MUST use diagnostic code, severity, stage, and status, never localized message text.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VAL-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/validate_repo.py",
+            "tools/validation_contract.py"
+          ],
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-VAL-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "validation/reports/validation-report.sch"
+          ],
+          "implementationSourcePaths": [
+            "tools/validation_contract.py",
+            "tools/validation_report.py"
+          ],
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VAL-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 337,
+      "statement": "XSD success MUST NOT be presented as proof of full conformance.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VAL-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/validate_repo.py",
+            "tools/validation_contract.py"
+          ],
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-VAL-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "validation/reports/validation-report.sch"
+          ],
+          "implementationSourcePaths": [
+            "tools/validation_contract.py",
+            "tools/validation_report.py"
+          ],
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VAL-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 339,
+      "statement": "A writer MUST validate the complete output before delivery.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VAL-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/validate_repo.py",
+            "tools/validation_contract.py"
+          ],
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ]
+        },
+        {
+          "code": "CORE-VAL-002",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [
+            "validation/reports/validation-report.sch"
+          ],
+          "implementationSourcePaths": [
+            "tools/validation_contract.py",
+            "tools/validation_report.py"
+          ],
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-SEC-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 347,
+      "statement": "DTD processing MUST be disabled.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-SEC-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-SEC-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 349,
+      "statement": "External general and parameter entity resolution MUST be disabled.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-SEC-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-SEC-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 351,
+      "statement": "External DTD retrieval and implicit network access MUST be prohibited.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-SEC-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-SEC-004",
+      "source": "core/1.0.0/specification.md",
+      "line": 353,
+      "statement": "XInclude MUST be disabled unless a future explicit specification defines a constrained safe profile.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-SEC-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-SEC-005",
+      "source": "core/1.0.0/specification.md",
+      "line": 355,
+      "statement": "Parsers MUST enforce resource limits appropriate to the environment, including input size, nesting depth, node count, attribute count, and processing time.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-SEC-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-SEC-006",
+      "source": "core/1.0.0/specification.md",
+      "line": 357,
+      "statement": "Implementations MUST mitigate entity expansion and XML resource-exhaustion attacks.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-SEC-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-SEC-007",
+      "source": "core/1.0.0/specification.md",
+      "line": 359,
+      "statement": "Scripts, formulas, macros, embedded code, and instruction-like text are data during parsing and validation; they MUST NOT execute merely because a file is opened or validated.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-SEC-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-SEC-008",
+      "source": "core/1.0.0/specification.md",
+      "line": 361,
+      "statement": "External asset references MUST NOT trigger file or network access without explicit authorization and extension-defined safe resolution.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-SEC-001",
+          "registryStatus": "active",
+          "coverageStatus": "pending",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VER-001",
+      "source": "core/1.0.0/specification.md",
+      "line": 390,
+      "statement": "Existing meanings MUST NOT be silently redefined within a compatible release line.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VERSION-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-002",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-VERSION-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VER-002",
+      "source": "core/1.0.0/specification.md",
+      "line": 392,
+      "statement": "A published release MUST NOT be modified in place.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VERSION-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-002",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-VERSION-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    },
+    {
+      "id": "REQ-CORE-VER-003",
+      "source": "core/1.0.0/specification.md",
+      "line": 394,
+      "statement": "A correction to published content MUST be issued as a new release.",
+      "candidateDiagnosticLinks": [
+        {
+          "code": "CORE-VERSION-001",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-002",
+          "registryStatus": "deprecated",
+          "coverageStatus": "deprecated",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [],
+          "testPaths": []
+        },
+        {
+          "code": "CORE-VERSION-003",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-004",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        },
+        {
+          "code": "CORE-VERSION-005",
+          "registryStatus": "active",
+          "coverageStatus": "covered",
+          "ruleSourcePaths": [],
+          "implementationSourcePaths": [
+            "tools/core_compatibility.py"
+          ],
+          "testPaths": [
+            "tools/test_core_compatibility.py"
+          ]
+        }
+      ],
+      "mappingStatus": "candidate-family-match-needs-review"
+    }
+  ],
+  "normativeInventory": [
+    {
+      "source": "core/1.0.0/specification.md",
+      "requirementIdCount": 75,
+      "normativeKeywordOccurrences": 131
+    },
+    {
+      "source": "extensions/document/1.0.0/specification.md",
+      "requirementIdCount": 0,
+      "normativeKeywordOccurrences": 51
+    },
+    {
+      "source": "extensions/sheet/1.0.0/specification.md",
+      "requirementIdCount": 0,
+      "normativeKeywordOccurrences": 21
+    },
+    {
+      "source": "validation/reports/validation-report.md",
+      "requirementIdCount": 0,
+      "normativeKeywordOccurrences": 29
+    }
+  ],
+  "duplicateRequirementIds": [],
+  "unidentifiedNormativeStatementSources": [
+    "extensions/document/1.0.0/specification.md",
+    "extensions/sheet/1.0.0/specification.md",
+    "validation/reports/validation-report.md"
+  ]
+}

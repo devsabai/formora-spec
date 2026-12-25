@@ -12,6 +12,7 @@ from core_compatibility import CompatibilityError, parse_range, validate_depende
 from document_semantics import validate_document_semantics as check_document_semantics
 from sheet_semantics import validate_sheet_semantics as check_sheet_semantics
 from validation_contract import validate_coverage_matrix, validate_error_registry, validate_report
+from generate_requirement_traceability import build as build_requirement_traceability
 
 ROOT = Path(__file__).resolve().parents[1]
 NS_SCH = {"sch": "http://purl.oclc.org/dsdl/schematron"}
@@ -146,6 +147,13 @@ def main() -> None:
     coverage_contract_errors = validate_coverage_matrix(coverage_matrix, registry, ROOT)
     if coverage_contract_errors:
         fail(f"Validation coverage matrix contract failed: {coverage_contract_errors[:5]}")
+    traceability_path = ROOT / "validation/rules/requirement-traceability.json"
+    try:
+        published_traceability = json.loads(traceability_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        fail(f"Requirement traceability audit is missing or invalid JSON: {exc}")
+    if published_traceability != build_requirement_traceability():
+        fail("Requirement traceability audit is stale; regenerate it with tools/generate_requirement_traceability.py.")
     codes = [item["code"] for item in registry.get("codes", [])]
     if len(codes) != len(set(codes)):
         fail("Error Code Registry contains duplicate codes.")

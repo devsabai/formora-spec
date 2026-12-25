@@ -56,13 +56,13 @@
 ## WP-4 execution status — 2026-12-25
 
 - Status: **In progress — audit baseline established**. See [WP-4-PLAN.md](WP-4-PLAN.md) for work packages and acceptance criteria.
-- Current local unit/semantic suite: **113 tests passed**. Full repository validation passes in the isolated `/tmp/formora-spec-venv` environment with lxml/jsonschema.
+- Current local unit/semantic suite: **116 tests passed**. Full repository validation passes in the isolated `/tmp/formora-spec-venv` environment with lxml/jsonschema.
 - Current diagnostic coverage inventory: 164 registered codes — **158 covered**, 0 positive-only, 0 implemented-untested, 4 pending (preservation/security), and 2 deprecated.
 - Core: 38 covered, 4 pending, 2 deprecated; all active Core codes have direct coverage. Document: all 80 codes covered with no active gaps. Sheet: all 40 active codes covered, including `SHEET-FORMULA-006`.
 - All 118 Schematron assertions now have negative diagnostic test coverage; all assertion IDs map to registered diagnostics. The inventory is reproducibly generated and a regression test detects drift.
 - Local full repository validation passes: index, JSON Schema/registry/coverage, 30 XML-family files, four XSDs, four Schematron sets, validation reports, and positive/negative fixtures.
 - All 28 Sheet Schematron assertions and all active Core/Document Schematron assertions have exact failed-diagnostic-ID tests. Document overlapping rule contexts were separated into independent patterns so all assertions execute.
-- WP-4.2 (Core/Document diagnostics) **Complete**. WP-4.3 has closed the `SHEET-FORMULA-006` test gap, but style/rule/chart/pivot semantic behavior remains deferred because the current normative specification does not define their XML structures/binding contracts and the registry has no dedicated diagnostics. WP-4.3 is therefore still **In progress**. WP-4.4 Validation Report contract verification is **Complete**: every report vector and Builder outcome is checked through XSD, Schematron, and semantic contract, and the repository validator/CI consumes the report vector catalog. WP-4.5 exhaustive requirement traceability remains open. G3 remains **Pending**. No release status or normative version tags are changed.
+- WP-4.2 (Core/Document diagnostics) **Complete**. WP-4.3 has closed the `SHEET-FORMULA-006` test gap, but style/rule/chart/pivot semantic behavior remains deferred because the current normative specification does not define their XML structures/binding contracts and the registry has no dedicated diagnostics. WP-4.3 is therefore still **In progress**. WP-4.4 Validation Report contract verification is **Complete**: every report vector and Builder outcome is checked through XSD, Schematron, and semantic contract, and the repository validator/CI consumes the report vector catalog. WP-4.5 has an initial requirement inventory and candidate-link audit, but exhaustive semantic traceability remains open: 75 Core requirement IDs are inventoried; Document, Sheet, and Validation Report still lack stable requirement IDs. Candidate links are explicitly unverified. G3 remains **Pending**. No release status or normative version tags are changed.
 
 ## Gate assessment
 
@@ -114,3 +114,11 @@ This is not a rejection of the approved roadmap. Phase 7's readiness assessment 
 - `tools/validate_repo.py` now reads `conformance/validation/report-vectors.json` rather than a hard-coded fixture list and checks each vector end-to-end. The existing CI workflow executes both the full test suite and repository validator.
 - Registry severity, historical deprecated-code acceptance, current Builder deprecated-code rejection, replacement integrity, stage/profile/status/summary constraints are covered.
 - Verification: 113 tests pass; repository validator and `git diff --check` pass. WP-4.4 complete; WP-4.5 remains open.
+
+### WP-4.5 requirement traceability audit baseline — 2026-12-25
+
+- Added a reproducible requirement inventory at `validation/rules/requirement-traceability.json`; it records all 75 unique Core requirement IDs with source line and statement.
+- Document, Sheet, and Validation Report contain 51, 21, and 29 normative keyword occurrences respectively but currently no stable requirement IDs. These counts are keyword occurrences, not unique requirement counts.
+- Diagnostic links are candidate family-prefix matches only and remain unverified; 24 Core requirements have no family-matched diagnostic candidate. The audit and test suite prevent candidate links from being mistaken for verified mappings.
+- `tools/validate_repo.py` now rejects stale traceability audit output. Full semantic review, stable IDs for the three remaining normative specifications, and explicit dispositions for unmapped requirements remain required.
+- Current local suite: **116 tests passed**; full repository validator and `git diff --check` pass. WP-4.5 and G3 remain pending.
