@@ -36,7 +36,8 @@ Make every active normative validation requirement traceable to its specificatio
 
 ### WP-4.3 — Sheet diagnostic coverage
 
-- [ ] Add focused negative fixtures/tests for Sheet root, schema, typed values, references, views, styles, rules, analysis, charts, pivots, and formula binding.
+- [x] Add direct negative diagnostic tests for all 28 current Sheet Schematron assertions (root/order, schema, options, data references, IDs, and views).
+- [ ] Add semantic validation and tests for style/rule/chart/pivot bindings and remaining normative Sheet constraints not yet implemented.
 - [ ] Resolve or explicitly defer unsupported normative areas rather than silently accepting them.
 - Acceptance: every active Sheet code is covered and style/rule/chart/pivot behavior has explicit tests.
 
@@ -66,7 +67,10 @@ Make every active normative validation requirement traceable to its specificatio
 - Added `tools/generate_assertion_inventory.py` and committed generated `validation/rules/assertion-inventory.json`; 118 Schematron assertions are mapped to registry and coverage data, with zero unregistered IDs.
 - Added a regression test proving the published assertion inventory is reproducible and current.
 - Full validation now passes locally: 105 unit/semantic tests; repository validator passes index, JSON Schema/registry/coverage, 30 XML-family files, four XSDs, four Schematron sets, validation reports, and positive/negative fixtures.
-- Remaining WP-4 work is substantial: among 118 Schematron assertions, 21 are covered, 8 positive-only, and 89 implemented-untested. Prioritize Document and Sheet assertion coverage next.
+- Added 27 focused negative Sheet Schematron cases and corrected the Sheet ordering assertions so rules/analysis order checks are compiled as independent patterns. All 28 Sheet Schematron assertion IDs now have negative diagnostic test coverage.
+- Regenerated coverage: 164 diagnostic codes — 84 covered, 6 positive-only, 68 implemented-untested, 4 pending, 2 deprecated. Across 118 Schematron assertions: 48 covered, 6 positive-only, 64 implemented-untested.
+- Full suite now passes: 106 unit/semantic tests and full repository validation.
+- Remaining WP-4 work: Core/Document Schematron diagnostics, remaining Sheet semantic features (especially styles/rules/charts/pivots), report contract integration/traceability, and pending diagnostic implementations.
 
 ## Scope boundaries
 
@@ -74,3 +78,11 @@ Make every active normative validation requirement traceable to its specificatio
 - WP-6 owns hostile XML/resource-limit testing (DTD/entity expansion, XInclude, depth/size/expansion limits, and external access).
 - WP-7 owns independent implementation/interoperability review.
 - WP-8 owns license, IP, trademark, and release policy.
+
+### 2026-12-25 — Sheet Schematron coverage increment
+
+- Added `tools/test_sheet_schematron.py` with 27 negative mutation cases asserting exact failed-assert IDs against the Sheet Schematron. Together with existing coverage, all 28 Sheet Schematron assertions are now covered.
+- Fixed Sheet Schematron pattern organization: the rules-order and analysis-order assertions are now separate patterns, and tests prove their diagnostics fire for invalid ordering.
+- Regenerated `validation/rules/coverage.json` and `validation/rules/assertion-inventory.json`. Diagnostic coverage improved from 57 to 84 covered codes; positive-only decreased from 8 to 6; implemented-untested decreased from 93 to 68.
+- Assertion coverage improved from 21 to 48 covered; positive-only decreased from 8 to 6; implemented-untested decreased from 89 to 64.
+- Verification: 106 unit/semantic tests pass; full repository validator passes.

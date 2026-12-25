@@ -57,10 +57,11 @@
 
 - Status: **In progress — audit baseline established**. See [WP-4-PLAN.md](WP-4-PLAN.md) for work packages and acceptance criteria.
 - Current local unit/semantic suite: 105 tests passed. Full repository validation passes in an isolated environment with lxml/jsonschema.
-- Current diagnostic coverage inventory: 164 registered codes — 57 covered, 8 positive-only, 93 implemented-untested, 4 pending, and 2 deprecated.
+- Current diagnostic coverage inventory: 164 registered codes — 84 covered, 6 positive-only, 68 implemented-untested, 4 pending, and 2 deprecated.
 - The largest gaps are Document (62 implemented-untested; 3 positive-only) and Sheet (26 implemented-untested; 2 positive-only). Core has 5 implemented-untested and 3 positive-only codes.
-- Added a reproducible inventory for all 118 Schematron assertions; all assertion IDs map to registered diagnostics. Current assertion-level coverage is 21 covered, 8 positive-only, and 89 implemented-untested. A regression test detects inventory drift.
+- Added a reproducible inventory for all 118 Schematron assertions; all assertion IDs map to registered diagnostics. Current assertion-level coverage is 48 covered, 6 positive-only, and 64 implemented-untested. A regression test detects inventory drift.
 - Local full repository validation passes: index, JSON Schema/registry/coverage, 30 XML-family files, four XSDs, four Schematron sets, validation reports, and positive/negative fixtures.
+- All 28 Sheet Schematron assertions now have negative diagnostic test coverage; rules-order and analysis-order checks were separated into independently compiled patterns and verified.
 - G3 remains **Pending**. No release status or normative version tags are changed by this audit.
 
 ## Gate assessment

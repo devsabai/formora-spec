@@ -8,9 +8,9 @@
   ],
   "assertionCount": 118,
   "coverageSummary": {
-    "covered": 21,
-    "positive-only": 8,
-    "implemented-untested": 89,
+    "covered": 48,
+    "positive-only": 6,
+    "implemented-untested": 64,
     "pending": 0,
     "deprecated": 0,
     "unregistered": 0
@@ -1104,6 +1104,21 @@
       "plannedWorkPackage": "WP-4"
     },
     {
+      "code": "SHEET-ROOT-011",
+      "kind": "assert",
+      "sourcePath": "extensions/sheet/1.0.0/schematron/sheet.sch",
+      "pattern": "analysis-order",
+      "context": "sheet:analysis",
+      "test": "not(preceding-sibling::sheet:references)",
+      "requirement": "analysis MUST precede references.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
       "code": "SHEET-ID-001",
       "kind": "assert",
       "sourcePath": "extensions/sheet/1.0.0/schematron/sheet.sch",
@@ -1111,36 +1126,27 @@
       "context": "//*[@id and not(self::sheet:option)]",
       "test": "not(@id = preceding::*/@id) and not(@id = ancestor::*/@id)",
       "requirement": "Addressable object IDs MUST be unique within the Sheet.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
-    },
-    {
-      "code": "SHEET-ROOT-011",
-      "kind": "assert",
-      "sourcePath": "extensions/sheet/1.0.0/schematron/sheet.sch",
-      "pattern": "sheet-root",
-      "context": "sheet:analysis",
-      "test": "not(preceding-sibling::sheet:references)",
-      "requirement": "analysis MUST precede references.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
-      "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-010",
       "kind": "assert",
       "sourcePath": "extensions/sheet/1.0.0/schematron/sheet.sch",
-      "pattern": "sheet-root",
+      "pattern": "rules-order",
       "context": "sheet:rules",
       "test": "not(preceding-sibling::sheet:analysis or preceding-sibling::sheet:references)",
       "requirement": "rules MUST precede analysis and references.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-001",
@@ -1150,10 +1156,12 @@
       "context": "sheet:sheet",
       "test": "@format-version = '1.0.0'",
       "requirement": "Draft Sheet 1.0.0 profile requires format-version 1.0.0.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-002",
@@ -1163,10 +1171,12 @@
       "context": "sheet:sheet",
       "test": "count(sheet:schema)=1 and count(sheet:data)=1 and count(sheet:views)=1",
       "requirement": "Sheet MUST contain exactly one schema, data, and views container.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-003",
@@ -1176,10 +1186,12 @@
       "context": "sheet:sheet",
       "test": "count(core:metadata)=1 and count(core:extensions) <= 1 and count(core:metadata/core:title)=1 and normalize-space(core:metadata/core:title)!=''",
       "requirement": "Sheet MUST contain one Core metadata block with one non-empty title.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-004",
@@ -1189,10 +1201,12 @@
       "context": "sheet:sheet",
       "test": "not(@default-view) or @default-view='grid' or @default-view='kanban' or @default-view='gantt'",
       "requirement": "default-view MUST be grid, kanban, or gantt.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-005",
@@ -1202,10 +1216,12 @@
       "context": "sheet:sheet",
       "test": "sheet:schema/following-sibling::sheet:data and sheet:data/following-sibling::sheet:views",
       "requirement": "schema, data, and views MUST appear in canonical order.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-006",
@@ -1215,10 +1231,12 @@
       "context": "sheet:sheet",
       "test": "not(@default-view) or @default-view = sheet:views/sheet:view/@type",
       "requirement": "The root default-view MUST match a declared view.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-007",
@@ -1228,10 +1246,12 @@
       "context": "sheet:sheet",
       "test": "core:metadata/following-sibling::sheet:schema and (not(core:extensions) or core:metadata/following-sibling::core:extensions)",
       "requirement": "Core metadata MUST precede extension manifest and Sheet payload.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-008",
@@ -1241,10 +1261,12 @@
       "context": "sheet:sheet",
       "test": "not(core:extensions) or core:extensions/following-sibling::sheet:schema",
       "requirement": "Core extensions MUST precede Sheet payload.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-ROOT-009",
@@ -1254,10 +1276,12 @@
       "context": "sheet:styles | sheet:rules | sheet:analysis | sheet:references",
       "test": "preceding-sibling::sheet:views",
       "requirement": "Optional presentation/analysis containers MUST follow views.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-DATA-001",
@@ -1287,10 +1311,12 @@
       "context": "sheet:field",
       "test": "not(preceding-sibling::sheet:field[translate(normalize-space(@name), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = translate(normalize-space(current()/@name), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')])",
       "requirement": "Field names MUST be unique within a table after case-insensitive normalization.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-SCHEMA-005",
@@ -1300,10 +1326,12 @@
       "context": "sheet:field",
       "test": "@type='text' or @type='rich-text' or @type='integer' or @type='decimal' or @type='boolean' or @type='date' or @type='time' or @type='date-time' or @type='duration' or @type='currency' or @type='percent' or @type='url' or @type='email' or @type='enum' or @type='reference' or @type='attachment-ref'",
       "requirement": "Field type MUST be defined by Sheet 1.0.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-OPTION-001",
@@ -1313,10 +1341,12 @@
       "context": "sheet:option",
       "test": "@id and not(@id = preceding-sibling::sheet:option/@id)",
       "requirement": "Enum option tokens MUST be present and unique within the field.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-SCHEMA-001",
@@ -1326,12 +1356,13 @@
       "context": "sheet:schema",
       "test": "count(sheet:table) >= 1",
       "requirement": "Sheet schema MUST declare at least one table.",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "testPaths": [
-        "conformance/sheet/valid-basic.fsheet"
+        "conformance/sheet/valid-basic.fsheet",
+        "tools/test_sheet_schematron.py"
       ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-SCHEMA-002",
@@ -1341,10 +1372,12 @@
       "context": "sheet:table",
       "test": "not(preceding-sibling::sheet:table[translate(normalize-space(@name), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = translate(normalize-space(current()/@name), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')])",
       "requirement": "Table names MUST be unique after case-insensitive normalization.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-SCHEMA-003",
@@ -1354,10 +1387,12 @@
       "context": "sheet:table",
       "test": "count(sheet:field) >= 1",
       "requirement": "Each table MUST define at least one field.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-DATA-002",
@@ -1367,10 +1402,12 @@
       "context": "sheet:table-data",
       "test": "@table-ref and /sheet:sheet/sheet:schema/sheet:table/@id = @table-ref",
       "requirement": "table-ref MUST resolve to a declared table.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-DATA-005",
@@ -1380,10 +1417,12 @@
       "context": "sheet:table-data",
       "test": "not(@table-ref = preceding-sibling::sheet:table-data/@table-ref)",
       "requirement": "A table MUST NOT have duplicate table-data entries.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-DATA-003",
@@ -1393,10 +1432,12 @@
       "context": "sheet:value",
       "test": "@field-ref",
       "requirement": "Every value MUST identify its field by field-ref.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-DATA-004",
@@ -1406,10 +1447,12 @@
       "context": "sheet:value",
       "test": "@field-ref = /sheet:sheet/sheet:schema/sheet:table[@id = $tableId]/sheet:field/@id",
       "requirement": "Value field-ref MUST resolve within its table.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-DATA-006",
@@ -1419,10 +1462,12 @@
       "context": "sheet:value",
       "test": "not(@field-ref = preceding-sibling::sheet:value/@field-ref)",
       "requirement": "A record MUST NOT contain duplicate values for one field.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-VIEW-003",
@@ -1432,10 +1477,12 @@
       "context": "sheet:view",
       "test": "not(@type = preceding-sibling::sheet:view/@type)",
       "requirement": "Each built-in view type may occur at most once.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-VIEW-004",
@@ -1445,10 +1492,12 @@
       "context": "sheet:view",
       "test": "@table-ref = /sheet:sheet/sheet:schema/sheet:table/@id",
       "requirement": "Every view table-ref MUST resolve.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-VIEW-001",
@@ -1458,12 +1507,13 @@
       "context": "sheet:views",
       "test": "count(sheet:view[@type='grid']) = 1",
       "requirement": "Exactly one Grid view is required.",
-      "coverageStatus": "positive-only",
+      "coverageStatus": "covered",
       "testPaths": [
-        "conformance/sheet/valid-basic.fsheet"
+        "conformance/sheet/valid-basic.fsheet",
+        "tools/test_sheet_schematron.py"
       ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "SHEET-VIEW-002",
@@ -1473,10 +1523,12 @@
       "context": "sheet:views",
       "test": "count(sheet:view[@type='grid' or @type='kanban' or @type='gantt']) = count(sheet:view)",
       "requirement": "Only built-in Grid, Kanban, and Gantt view types are allowed in 1.0.",
-      "coverageStatus": "implemented-untested",
-      "testPaths": [],
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_sheet_schematron.py"
+      ],
       "negativePaths": [],
-      "plannedWorkPackage": "WP-4"
+      "plannedWorkPackage": null
     },
     {
       "code": "CORE-REPORT-004",

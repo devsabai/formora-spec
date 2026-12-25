@@ -16,9 +16,13 @@
     <sch:rule context="sheet:styles | sheet:rules | sheet:analysis | sheet:references">
       <sch:assert id="SHEET-ROOT-009" test="preceding-sibling::sheet:views">Optional presentation/analysis containers MUST follow views.</sch:assert>
     </sch:rule>
+  </sch:pattern>
+  <sch:pattern id="rules-order">
     <sch:rule context="sheet:rules">
       <sch:assert id="SHEET-ROOT-010" test="not(preceding-sibling::sheet:analysis or preceding-sibling::sheet:references)">rules MUST precede analysis and references.</sch:assert>
     </sch:rule>
+  </sch:pattern>
+  <sch:pattern id="analysis-order">
     <sch:rule context="sheet:analysis">
       <sch:assert id="SHEET-ROOT-011" test="not(preceding-sibling::sheet:references)">analysis MUST precede references.</sch:assert>
     </sch:rule>
