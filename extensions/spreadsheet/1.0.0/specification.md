@@ -64,7 +64,16 @@ A `reference` Field is a relationship to a Record in another Table, including a 
 
 The stored value is the target Record ID. A renderer derives the dropdown choices from the current records in the target Table and displays each record's `display-field-ref` value. It must not copy a snapshot of labels/options into the referencing Field. Consequently, adding or editing a person in a People Sheet is reflected by subsequent reads/renders of task assignee dropdowns without editing the task Sheet's schema.
 
-A target Sheet, Table, and display Field must resolve within the same Spreadsheet. A reference value must resolve to a Record in the declared target Table. If the target is deleted or unavailable, the reference is unresolved and must be surfaced; it must never silently bind to a different Record. With `restrict`, deletion of a referenced Record is rejected until references are resolved. With `clear`, affected values are explicitly cleared as part of the confirmed deletion operation.
+A target Sheet, Table, and display Field must resolve within the same Spreadsheet. A reference value must resolve to a Record in the declared target Table. If the target is deleted or unavailable, the reference is unresolved and must be surfaced; it must never silently bind to a different Record.
+
+### 5.3 Reference updates and deletion
+
+- The dropdown's default option order is the current XML Record order in the target Table. A later explicit sort configuration may change presentation order but not stored Record identity.
+- Renaming a target Record's display value updates the rendered dropdown label because the renderer resolves `display-field-ref` and the current Record value at read/render time. It does not rewrite the referencing value.
+- Renaming the display Field preserves the relationship because `display-field-ref` is a stable Field ID. Deleting that Field is rejected while it is used as a display Field; the relationship must first be changed to another Field.
+- Before deleting a target Record, the writer identifies every reference value in the Spreadsheet that targets that Record. If any referencing Field uses `restrict`, the entire deletion is rejected and no reference value is changed. A `clear` policy permits deletion only after all matching reference values are cleared as part of the same atomic operation.
+- If a deletion is referenced by both `restrict` and `clear` Fields, `restrict` wins: reject the deletion and leave every reference value unchanged. The writer must not partially clear values before discovering a restricting reference.
+- Deleting a target Sheet or Table follows the same incoming-reference policy across all of its Records. The operation is atomic; unresolved incoming references block deletion unless every affected Field uses `clear` and all values are cleared in the same operation.
 
 Cross-Sheet formulas, arbitrary external references, and live external-service entities are outside this initial contract.
 
@@ -132,3 +141,6 @@ The former `.fdoc` extension is a legacy filename for the unchanged Document XML
 - **REQ-SPREADSHEET-014**: Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.
 - **REQ-SPREADSHEET-015**: Formatting metadata MUST NOT alter canonical stored values.
 - **REQ-SPREADSHEET-016**: Type-specific formatting properties MUST be valid for the referenced Field type and MUST use the defined 1.0 value ranges/enumerations.
+- **REQ-SPREADSHEET-017**: A writer MUST reject deletion atomically when any incoming reference uses `restrict`, leaving all references unchanged.
+- **REQ-SPREADSHEET-018**: A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.
+- **REQ-SPREADSHEET-019**: A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.

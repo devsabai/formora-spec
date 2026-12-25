@@ -173,6 +173,7 @@
     "sheet/semantic-vectors.json",
     "validation/report-vectors.json",
     "spreadsheet/semantic-vectors.json",
-    "legacy/migration-vectors.json"
+    "legacy/migration-vectors.json",
+    "spreadsheet/reference-deletion-vectors.json"
   ]
 }

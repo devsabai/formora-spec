@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "status": "normative-operation-vectors-runtime-tests-pending",
+  "cases": [
+    {
+      "id": "restrict-reference-blocks-delete",
+      "incomingPolicies": ["restrict"],
+      "expected": "reject-delete",
+      "referenceValuesAfter": "unchanged",
+      "atomic": true
+    },
+    {
+      "id": "clear-reference-clears-and-deletes",
+      "incomingPolicies": ["clear"],
+      "expected": "clear-all-incoming-values-and-delete-record",
+      "referenceValuesAfter": "cleared",
+      "atomic": true
+    },
+    {
+      "id": "restrict-wins-over-clear",
+      "incomingPolicies": ["clear", "restrict"],
+      "expected": "reject-delete",
+      "referenceValuesAfter": "all-unchanged",
+      "partialClearForbidden": true,
+      "atomic": true
+    },
+    {
+      "id": "display-value-rename-keeps-reference",
+      "operation": "rename-target-display-value",
+      "expected": "dropdown-label-updates-on-next-read-without-rewriting-reference-value"
+    },
+    {
+      "id": "display-field-delete-is-blocked",
+      "operation": "delete-referenced-display-field",
+      "expected": "reject-delete-until-reference-field-is-reconfigured"
+    }
+  ]
+}

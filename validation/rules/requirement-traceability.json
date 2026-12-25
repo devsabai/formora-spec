@@ -4177,7 +4177,7 @@
     {
       "id": "REQ-SPREADSHEET-001",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 119,
+      "line": 128,
       "statement": ": A `.fspreadsheet` file MUST contain exactly one `spreadsheet` root in `urn:formora:spreadsheet:1`.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4185,7 +4185,7 @@
     {
       "id": "REQ-SPREADSHEET-002",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 120,
+      "line": 129,
       "statement": ": A Spreadsheet MUST contain one or more Sheets with unique stable IDs.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4193,7 +4193,7 @@
     {
       "id": "REQ-SPREADSHEET-003",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 121,
+      "line": 130,
       "statement": ": Every Sheet MUST declare at least one Table and exactly one matching data container.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4201,7 +4201,7 @@
     {
       "id": "REQ-SPREADSHEET-004",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 122,
+      "line": 131,
       "statement": ": Every Sheet MUST declare at least one Grid View.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4209,7 +4209,7 @@
     {
       "id": "REQ-SPREADSHEET-005",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 123,
+      "line": 132,
       "statement": ": A reference Field MUST identify its target Sheet, Table, and display Field by stable IDs.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4217,7 +4217,7 @@
     {
       "id": "REQ-SPREADSHEET-006",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 124,
+      "line": 133,
       "statement": ": A reference value MUST identify a Record in its declared target Table.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4225,7 +4225,7 @@
     {
       "id": "REQ-SPREADSHEET-007",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 125,
+      "line": 134,
       "statement": ": Reference dropdown choices MUST be derived from current target records and MUST NOT be stored as a copied option snapshot.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4233,7 +4233,7 @@
     {
       "id": "REQ-SPREADSHEET-008",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 126,
+      "line": 135,
       "statement": ": Cross-Sheet references MUST resolve only within the containing Spreadsheet.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4241,7 +4241,7 @@
     {
       "id": "REQ-SPREADSHEET-009",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 127,
+      "line": 136,
       "statement": ": Deletion of a referenced Record MUST follow the declared `restrict` or `clear` policy and MUST NOT silently retarget references.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4249,7 +4249,7 @@
     {
       "id": "REQ-SPREADSHEET-010",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 128,
+      "line": 137,
       "statement": ": Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4257,7 +4257,7 @@
     {
       "id": "REQ-SPREADSHEET-011",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 129,
+      "line": 138,
       "statement": ": Legacy `.fsheet` files MUST NOT be silently renamed or treated as `.fspreadsheet` files.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4265,7 +4265,7 @@
     {
       "id": "REQ-SPREADSHEET-012",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 130,
+      "line": 139,
       "statement": ": A legacy import MUST preserve supported data, report transformations, and leave the source unchanged.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4273,7 +4273,7 @@
     {
       "id": "REQ-SPREADSHEET-013",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 131,
+      "line": 140,
       "statement": ": A Field or Value MUST contain no more than one `format` element.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4281,7 +4281,7 @@
     {
       "id": "REQ-SPREADSHEET-014",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 132,
+      "line": 141,
       "statement": ": Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4289,7 +4289,7 @@
     {
       "id": "REQ-SPREADSHEET-015",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 133,
+      "line": 142,
       "statement": ": Formatting metadata MUST NOT alter canonical stored values.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4297,8 +4297,32 @@
     {
       "id": "REQ-SPREADSHEET-016",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 134,
+      "line": 143,
       "statement": ": Type-specific formatting properties MUST be valid for the referenced Field type and MUST use the defined 1.0 value ranges/enumerations.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-017",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 144,
+      "statement": ": A writer MUST reject deletion atomically when any incoming reference uses `restrict`, leaving all references unchanged.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-018",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 145,
+      "statement": ": A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.",
+      "candidateDiagnosticLinks": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-019",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 146,
+      "statement": ": A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.",
       "candidateDiagnosticLinks": [],
       "mappingStatus": "no-family-diagnostic-match"
     },
@@ -4433,8 +4457,8 @@
     },
     {
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "requirementIdCount": 16,
-      "normativeKeywordOccurrences": 25
+      "requirementIdCount": 19,
+      "normativeKeywordOccurrences": 28
     },
     {
       "source": "validation/reports/validation-report.md",

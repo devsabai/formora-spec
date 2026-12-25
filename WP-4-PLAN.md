@@ -151,3 +151,7 @@ Make every active normative validation requirement traceable to its specificatio
 - Added three formatting diagnostics for invalid width/alignment/color values, date-pattern type compatibility, and number precision type compatibility.
 - Coverage now reports 195 diagnostic codes: 189 covered, 4 pending preservation/security, 2 deprecated. All 132 Schematron assertions remain covered.
 - Full suite: 141 tests pass; repository validator passes.
+
+### 2026-12-25 — Reference operation vectors
+
+- Added normative Spreadsheet operation vectors for atomic `restrict`/`clear` deletion, precedence, display-value rename, and display-Field deletion. Runtime behavior remains untested because no Application runtime is present in the current Application repository.
