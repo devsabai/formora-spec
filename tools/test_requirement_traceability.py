@@ -61,7 +61,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         requirements = {item["id"]: item for item in published["requirements"]}
         dispositions = reviewed["dispositions"]
         self.assertEqual(published["reviewedDispositionCount"], len(dispositions))
-        self.assertEqual(len(dispositions), 7)
+        self.assertEqual(len(dispositions), 18)
         for disposition in dispositions:
             requirement = requirements[disposition["requirementId"]]
             self.assertIn(disposition, requirement["reviewedDispositions"])
@@ -80,6 +80,9 @@ class RequirementTraceabilityTests(unittest.TestCase):
         self.assertEqual(by_id["REQ-CORE-XML-002"]["status"], "partial-conformance-check")
         self.assertEqual(by_id["REQ-CORE-XML-006"]["status"], "implementation-pending")
         self.assertEqual(by_id["REQ-CORE-ROOT-005"]["status"], "implementation-pending")
+        retired_sheet = {key: value for key, value in by_id.items() if key.startswith("REQ-SHEET-")}
+        self.assertEqual(len(retired_sheet), 11)
+        self.assertTrue(all(item["status"] == "not-applicable" for item in retired_sheet.values()))
 
     def test_core_root_envelope_mappings_distinguish_presence_from_semantic_validation(self):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))

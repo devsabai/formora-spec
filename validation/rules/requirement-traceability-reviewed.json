@@ -572,6 +572,116 @@
       ],
       "testPaths": [],
       "reviewNote": "This is Writer-side unknown-content preservation behavior. No preservation-capable Reader/Writer round-trip harness exists yet; implementation and deterministic evidence are assigned to WP-5. Do not claim conformance from parser acceptance alone."
+    },
+    {
+      "requirementId": "REQ-SHEET-001",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-002",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-003",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-004",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-005",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-006",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-007",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-008",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-009",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-010",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
+    },
+    {
+      "requirementId": "REQ-SHEET-011",
+      "status": "not-applicable",
+      "evidencePaths": [
+        "spec-index.json",
+        "extensions/sheet/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
     }
   ]
 }
