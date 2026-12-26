@@ -15,7 +15,7 @@
 | AIR-05 | Complete authoring and preservation guidance | Complete — conservative create/edit workflow documented | AI authoring guide defines create/read/edit/save workflows, IDs/references, unknown content, deterministic output, formula caches, and safe edit boundaries. |
 | AIR-06 | Verify XML security and format-level round-trip expectations | Complete at specification/tooling level — security/resource tests pass; real Reader/Writer round-trip remains a consumer implementation gate | Parser profile, adversarial vectors, preservation requirements, and independent testable round-trip expectations are explicit. |
 | AIR-07 | Complete conformance fixtures and validation entry points | Complete — 128 tests and repository validation pass locally | Positive/negative fixtures cover the normative surface; a clean checkout can run documented validation and obtain actionable diagnostics. |
-| AIR-08 | Final AI-readiness review and publish | In progress — final audit, commit/push, and CI evidence pending | Readiness checklist passes; indexes/manifests/hashes/docs are synchronized; CI passes; changes committed and pushed. |
+| AIR-08 | Final AI-readiness review and publish | Complete — committed, pushed, and GitHub Actions Run #58 passed | Readiness checklist passes; indexes/manifests/hashes/docs are synchronized; CI passes; changes committed and pushed. |
 
 ## Scope decisions
 
@@ -53,3 +53,9 @@
 - Confirmed Formula Language baseline and formula XML contract are present.
 - Confirmed open specification gaps: Spreadsheet styles/conditional formatting; chart/pivot scope; incomplete requirement-to-rule-code-test semantic review; preservation round-trip and XML security evidence; no independent implementation evidence.
 - Application work is intentionally paused until AIR-08 passes.
+
+### 2026-12-26 — AI authoring baseline verified
+
+- Committed and pushed as `55273e30bc1c2845364ae5e588c5cba99e9a25fa` (`spec: prepare AI file authoring baseline`).
+- GitHub Actions Run #58 completed successfully. Unit/semantic conformance tests and JSON/XML/XSD/Schematron/conformance validation steps all passed.
+- AIR-01 through AIR-08 are complete for the Specification-only AI authoring milestone. This does not claim normative release readiness or real Reader/Writer preservation interoperability.

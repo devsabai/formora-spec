@@ -48,12 +48,12 @@ Executed against the current AI-authoring-readiness working tree on 2026-12-26; 
 
 ## AI authoring readiness — separate from normative release readiness
 
-- Status: **Candidate ready for independent AI file authoring, pending CI verification of this change set.**
+- Status: **Ready for independent AI file authoring against the current Draft 1.0.0 contracts. GitHub Actions Run #58 passed for commit `55273e30bc1c2845364ae5e588c5cba99e9a25fa`.**
 - Entry point: `FORMORA.md`; operational workflow: `AI-AUTHORING-GUIDE.md`.
 - Supported outputs: current `.fdocument` and `.fspreadsheet` 1.0.0 files only. A Sheet is an element within a Spreadsheet workbook, not a standalone file.
 - Spreadsheet authoring scope is explicit: Tables/Fields/Records/Views, typed values, formulas using the published A1 language and initial function catalog, dropdown/reference behavior, and direct Field/Value formatting.
 - Named styles, style inheritance, conditional formatting, charts, and pivot tables are explicitly not authorable in Spreadsheet 1.0.0. Former standalone-Sheet diagnostics are retired.
-- Repository validation and all 128 unit tests pass locally. A new CI run is required before treating this exact revision as verified.
+- Repository validation and all 128 unit tests pass locally. GitHub Actions Run #58 passed for the exact Specification commit `55273e30bc1c2845364ae5e588c5cba99e9a25fa`.
 - Limitation: the Spec repository does not contain a real Preservation Reader/Writer round-trip implementation. An AI editing an existing file must preserve unknown content semantically or refuse a destructive save; independent implementation evidence remains a normative-release gate.
 
 ## Requirement and diagnostic evidence
@@ -121,4 +121,9 @@ A passing local maintainer suite proves only that the repository's current autom
 - Retired the 34 diagnostics belonging to the former standalone Sheet format and updated report fixtures/tests to use current Spreadsheet diagnostics.
 - Completed the requirement audit with explicit dispositions for every requirement that lacks a complete exact mapping.
 - Hardened the reference XML parser profile and added DTD/entity, XInclude, size, depth, node-count, and attribute-count tests.
-- Local verification passed: repository validator and 128 unit tests. GitHub Actions evidence for this change set is pending commit/push.
+- Local verification passed: repository validator and 128 unit tests. GitHub Actions Run #58 passed for exact commit `55273e30bc1c2845364ae5e588c5cba99e9a25fa`.
+
+### 2026-12-26 — AI authoring baseline CI verification
+
+- GitHub Actions Run #58 passed for `55273e30bc1c2845364ae5e588c5cba99e9a25fa`. The unit/semantic conformance and repository validation steps completed successfully.
+- AI file-authoring readiness is achieved for the current Draft 1.0.0 file contracts. Normative release remains blocked on real Preservation Reader/Writer round-trip evidence, independent interoperability, and the outstanding release policy decisions.
