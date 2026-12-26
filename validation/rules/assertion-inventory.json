@@ -1319,6 +1319,22 @@
       "plannedWorkPackage": null
     },
     {
+      "code": "SHEET-FORMULA-001",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet",
+      "test": "not(@formula-view-ref) or count(sp:views/sp:view[@type='grid'][@id = ../../@formula-view-ref]) = 1",
+      "requirement": "formula-view-ref MUST identify a Grid View declared by the same Sheet.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
       "code": "SHEET-SPREADSHEET-004",
       "kind": "assert",
       "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
@@ -1404,22 +1420,6 @@
       "requirement": "default-view MUST identify a declared View.",
       "coverageStatus": "covered",
       "testPaths": [
-        "tools/test_spreadsheet_schematron.py"
-      ],
-      "negativePaths": [],
-      "plannedWorkPackage": null
-    },
-    {
-      "code": "SHEET-FORMULA-001",
-      "kind": "assert",
-      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
-      "pattern": "sheet-contract",
-      "context": "sp:sheet[@formula-view-ref]",
-      "test": "count(sp:views/sp:view[@type='grid'][@id = ../../@formula-view-ref]) = 1",
-      "requirement": "formula-view-ref MUST identify a Grid View declared by the same Sheet.",
-      "coverageStatus": "covered",
-      "testPaths": [
-        "conformance/spreadsheet/formulas-basic.fspreadsheet",
         "tools/test_spreadsheet_schematron.py"
       ],
       "negativePaths": [],

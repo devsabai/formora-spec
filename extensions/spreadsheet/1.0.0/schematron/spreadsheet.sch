@@ -18,8 +18,8 @@
       <sch:assert id="SHEET-SPREADSHEET-008" test="count(sp:views/sp:view[@type='grid']) &gt;= 1">Every Sheet MUST declare at least one Grid View.</sch:assert>
       <sch:assert id="SHEET-SPREADSHEET-009" test="not(@default-view) or @default-view = sp:views/sp:view/@type">default-view MUST identify a declared View.</sch:assert>
     </sch:rule>
-    <sch:rule context="sp:sheet[@formula-view-ref]">
-      <sch:assert id="SHEET-FORMULA-001" test="count(sp:views/sp:view[@type='grid'][@id = ../../@formula-view-ref]) = 1">formula-view-ref MUST identify a Grid View declared by the same Sheet.</sch:assert>
+    <sch:rule context="sp:sheet">
+      <sch:assert id="SHEET-FORMULA-001" test="not(@formula-view-ref) or count(sp:views/sp:view[@type='grid'][@id = ../../@formula-view-ref]) = 1">formula-view-ref MUST identify a Grid View declared by the same Sheet.</sch:assert>
     </sch:rule>
     <sch:rule context="sp:field[@computed]">
       <sch:assert id="SHEET-FORMULA-002" test="@computed='true' or @computed='false'">computed MUST be true or false.</sch:assert>
