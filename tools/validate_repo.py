@@ -17,12 +17,20 @@ from generate_requirement_traceability import build as build_requirement_traceab
 ROOT = Path(__file__).resolve().parents[1]
 NS_SCH = {"sch": "http://purl.oclc.org/dsdl/schematron"}
 NS_SVRL = {"svrl": "http://purl.oclc.org/dsdl/svrl"}
+# Reference-validator resource profile. Implementations may choose lower limits
+# for their environment, but must always enforce finite limits (Core SEC-005).
+MAX_XML_BYTES = 64 * 1024 * 1024
+MAX_XML_DEPTH = 256
+MAX_XML_NODES = 1_000_000
+MAX_XML_ATTRIBUTES_PER_ELEMENT = 256
+
 PARSER = etree.XMLParser(
     resolve_entities=False,
     load_dtd=False,
     no_network=True,
     remove_comments=False,
     strip_cdata=False,
+    huge_tree=False,
 )
 
 
@@ -34,10 +42,28 @@ def fail(message: str, code: str = "CORE-VAL-001") -> None:
 def parse(path: Path) -> etree._ElementTree:
     try:
         raw = path.read_bytes()
+        if len(raw) > MAX_XML_BYTES:
+            fail(f"XML input exceeds the {MAX_XML_BYTES}-byte reference-validator limit: {path.relative_to(ROOT)}", "CORE-SEC-005")
         raw.decode("utf-8")
         if not raw.startswith(b'<?xml version="1.0" encoding="UTF-8"?>'):
             fail(f"Missing mandatory XML declaration or UTF-8 encoding: {path.relative_to(ROOT)}")
-        return etree.parse(str(path), PARSER)
+        # Parse from the document, not fromstring(), so document-level comments
+        # and processing instructions remain part of the ElementTree.
+        tree = etree.parse(str(path), PARSER)
+        root = tree.getroot()
+        stack = [(root, 1)]
+        node_count = 0
+        while stack:
+            node, depth = stack.pop()
+            node_count += 1
+            if depth > MAX_XML_DEPTH:
+                fail(f"XML nesting depth exceeds the {MAX_XML_DEPTH}-level reference-validator limit: {path.relative_to(ROOT)}", "CORE-SEC-005")
+            if isinstance(node.tag, str) and len(node.attrib) > MAX_XML_ATTRIBUTES_PER_ELEMENT:
+                fail(f"An XML element exceeds the {MAX_XML_ATTRIBUTES_PER_ELEMENT}-attribute reference-validator limit: {path.relative_to(ROOT)}", "CORE-SEC-005")
+            if node_count > MAX_XML_NODES:
+                fail(f"XML node count exceeds the {MAX_XML_NODES}-node reference-validator limit: {path.relative_to(ROOT)}", "CORE-SEC-005")
+            stack.extend((child, depth + 1) for child in node)
+        return tree
     except (etree.XMLSyntaxError, OSError, UnicodeDecodeError) as exc:
         fail(f"Cannot parse {path.relative_to(ROOT)}: {exc}")
 

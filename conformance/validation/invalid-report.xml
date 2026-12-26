@@ -11,7 +11,7 @@
   <core:stage id="xsd" status="passed" required="true"/>
   <core:stage id="schematron" status="passed" required="true"/>
   <core:stage id="semantic" status="failed" required="true"/>
-  <core:issue code="SHEET-DATA-007" severity="error" stage="semantic"
+  <core:issue code="SHEET-SPREADSHEET-028" severity="error" stage="semantic"
               location="/sheet/data/table-data/record/value"
               target-ref="550e8400-e29b-41d4-a716-446655440002">
     <core:message>Value is not valid for its declared field type.</core:message>

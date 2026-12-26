@@ -226,9 +226,9 @@ def validate_coverage_matrix(
                 or positive_paths != actual_positive or negative_paths != actual_negative or vector_paths != actual_vectors):
             add(f"Coverage source/test paths for {code} are stale.")
         status = item.get("coverageStatus")
-        if registry_item.get("status") == "deprecated":
+        if registry_item.get("status") in {"deprecated", "retired"}:
             if status != "deprecated":
-                add(f"Deprecated registry code {code} MUST be marked deprecated in coverage.")
+                add(f"Non-active registry code {code} MUST be marked deprecated in coverage.")
             continue
         if not actual_sources:
             expected_status = "pending"

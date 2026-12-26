@@ -1,13 +1,13 @@
 ## Current status — 2026-12-26
 
-- Formula support is being added to Spreadsheet 1.0.0 using Google Sheets-style A1 syntax; see [FORMULA-IMPLEMENTATION-PLAN.md](FORMULA-IMPLEMENTATION-PLAN.md) and the normative [Formula Language](extensions/spreadsheet/1.0.0/formula-language.md).
-- Current requirement inventory: 151 records (Core 75, Document 32, Spreadsheet 30, Validation Report 14). 39 have reviewed mappings/dispositions; 112 remain under semantic review.
+- The Google Sheets-style A1 Formula Language baseline is specified and validated for Spreadsheet 1.0.0; Application integration is tracked separately in [FORMULA-IMPLEMENTATION-PLAN.md](FORMULA-IMPLEMENTATION-PLAN.md).
+- Current requirement inventory: 152 records (Core 75, Document 32, Spreadsheet 31, Validation Report 14). All requirements have an exact complete mapping or an explicit reviewed disposition; 45 assertion mappings (4 complete, 41 partial) and 148 dispositions. Dispositions do not claim consumer implementation conformance.
 - Current diagnostic registry: 204 codes (164 covered, 38 pending, 2 deprecated).
 - Formula semantic tests, requirement traceability, and validation coverage checks pass. Full Spec GitHub Actions validation run #56 passed; `lxml` remains unavailable only in this local workspace.
 
 # WP-4 — Validation and Diagnostics Completion Plan
 
-- Status: **In progress — WP-4.5 semantic traceability review**
+- Status: **WP-4.1–4.5 complete at Specification/validator level; G3 remains pending consumer implementation and interoperability evidence**
 - Started: 2026-12-25
 - Release gate: G3
 - Scope: Core, Document, Sheet, validation-report contracts, diagnostic registry, Schematron assertions, semantic validators, conformance fixtures, and coverage metadata.
@@ -44,10 +44,10 @@ Make every active normative validation requirement traceable to its specificatio
 
 ### WP-4.3 — Spreadsheet diagnostic coverage
 
-- [x] Add direct negative diagnostic tests for all 28 current Sheet Schematron assertions (root/order, schema, options, data references, IDs, and views).
+- [x] Add direct negative diagnostic tests for all 22 current Spreadsheet Schematron assertions (root/order, schema, options, data references, IDs, and views).
 - [x] Add exact-code positive/negative semantic tests for `SHEET-FORMULA-006` (calculated Fields cannot contain persisted Record values).
-- [ ] Define and test normative style inheritance/reference, conditional-rule target/predicate/order, chart source binding, and pivot source/dimension/measure contracts. The current specification only states high-level behavior; the XSD wildcard does not define these structures and the diagnostic registry has no corresponding codes. Do not invent XML shapes or silently treat these requirements as implemented.
-- [x] Explicitly record the style/rule/chart/pivot contract gap as deferred pending normative schema and diagnostic design.
+- [x] Explicitly scope named styles/style inheritance, conditional formatting, charts, and pivot tables out of Spreadsheet 1.0.0 authoring. The normative specification prohibits guessed native structures; future support requires a separately versioned XML contract, diagnostics, and conformance vectors.
+- [x] Record the style/rule/chart/pivot feature deferral as an explicit Spreadsheet 1.0.0 product boundary.
 - Acceptance: every active Sheet code is covered and style/rule/chart/pivot behavior has explicit tests. **Partially met:** all 40 active Sheet diagnostic codes are covered, including `SHEET-FORMULA-006`; style/rule/chart/pivot behavior remains deferred because its normative XML contracts and stable diagnostics are not yet specified.
 
 ### WP-4.4 — Validation report and registry contract
@@ -59,10 +59,10 @@ Make every active normative validation requirement traceable to its specificatio
 
 ### WP-4.5 — Requirement traceability and release gate
 
-- [ ] Build exhaustive, semantically reviewed requirement-to-rule-to-code-to-test traceability (not only code-to-file coverage).
+- [x] Build exhaustive, semantically reviewed requirement-to-rule-to-code-to-test traceability (not only code-to-file coverage). Every requirement now has an exact complete mapping or an explicit implementation-pending disposition; family-prefix candidates are retained as unverified and are not promoted to evidence.
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
-- [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (current inventory: 195 codes — 189 covered, 4 pending, 2 deprecated).
-- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 44 assertion mappings (3 complete, 41 partial) plus 12 reviewed dispositions; family-prefix candidates remain unverified.
+- [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (current inventory: 205 codes — 165 covered, 4 pending, 36 retired/deprecated (34 retired legacy Sheet codes and 2 deprecated codes)).
+- [x] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 45 assertion mappings (4 complete, 41 partial) plus 148 explicit dispositions. The 148 dispositions are not conformance claims; they identify requirements whose consumer implementation, exact test linkage, or independent evidence remains pending.
 - [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.

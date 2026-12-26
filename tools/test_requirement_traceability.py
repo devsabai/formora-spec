@@ -10,8 +10,8 @@ class RequirementTraceabilityTests(unittest.TestCase):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
         generated = build()
         self.assertEqual(published, generated)
-        self.assertEqual(published["status"], "audit-incomplete")
-        self.assertEqual(len(published["requirements"]), 151)
+        self.assertEqual(published["status"], "audit-reviewed")
+        self.assertEqual(len(published["requirements"]), 152)
         self.assertEqual(published["duplicateRequirementIds"], [])
 
     def test_candidate_links_are_explicitly_unverified_and_paths_exist(self):
@@ -32,7 +32,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         assertions_by_code = {item["code"]: item for item in assertions}
         requirements_by_id = {item["id"]: item for item in published["requirements"]}
         self.assertEqual(published["reviewedMappingCount"], len(reviewed["mappings"]))
-        self.assertEqual(len(reviewed["mappings"]), 44)
+        self.assertEqual(len(reviewed["mappings"]), 45)
         mapping_keys = {(item["requirementId"], item["code"]): item for item in reviewed["mappings"]}
         self.assertEqual(mapping_keys[("REQ-CORE-META-003", "CORE-META-003")]["scope"], "partial")
         self.assertEqual(mapping_keys[("REQ-CORE-EXT-005", "CORE-EXT-005-DUP")]["scope"], "partial")
@@ -61,11 +61,12 @@ class RequirementTraceabilityTests(unittest.TestCase):
         requirements = {item["id"]: item for item in published["requirements"]}
         dispositions = reviewed["dispositions"]
         self.assertEqual(published["reviewedDispositionCount"], len(dispositions))
-        self.assertEqual(len(dispositions), 12)
+        self.assertEqual(len(dispositions), 148)
         for disposition in dispositions:
             requirement = requirements[disposition["requirementId"]]
             self.assertIn(disposition, requirement["reviewedDispositions"])
-            self.assertEqual(requirement["mappingStatus"], "reviewed-disposition")
+            self.assertTrue(requirement["reviewedDispositions"])
+            self.assertIn(requirement["mappingStatus"], {"reviewed-disposition", "reviewed-partial"})
             self.assertIn(disposition["status"], {
                 "verified-conformance-check",
                 "partial-conformance-check",
@@ -113,7 +114,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
             {
                 "core/1.0.0/specification.md": 75,
                 "extensions/document/1.0.0/specification.md": 32,
-                "extensions/spreadsheet/1.0.0/specification.md": 30,
+                "extensions/spreadsheet/1.0.0/specification.md": 31,
                 "validation/reports/validation-report.md": 14,
             },
         )

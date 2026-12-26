@@ -28,8 +28,8 @@ A Spreadsheet contains one or more Sheet elements. A Sheet exists only inside a 
 | Repository/discovery | README, FORMORA.md, index and index schema authored | Draft complete |
 | Core contract | Root, metadata, SemVer compatibility, transitive dependency resolution, preservation and security requirements documented; Core compatibility tests exist | WP-1 complete; G1 passed. Independent implementation evidence remains WP-7 |
 | Document contract | Content model, cardinality, referenceability, nested structures and semantic rules specified and tested | WP-2 complete; G2 passed jointly with Spreadsheet |
-| Spreadsheet contract | Formula grammar, precedence, Decimal arithmetic, coercion, function signatures, date/time context, references, cycle rules, typed values and formula vectors specified | WP-3 complete; G2 passed. Styles and conditional rules still need normative detail; charts/pivots remain deferred pending product decision |
-| Validation and diagnostics | 204 registered codes: 164 covered, 38 pending, 2 deprecated; 151 requirement IDs; 44 reviewed assertion mappings (3 complete, 41 partial) and 12 reviewed dispositions | WP-4.1–4.4 complete; WP-4.5 and G3 pending |
+| Spreadsheet contract | Formula grammar, precedence, Decimal arithmetic, coercion, function signatures, date/time context, references, cycle rules, typed values and formula vectors specified; basic Field/Value formatting is normative | WP-3 complete; G2 passed. Named styles, conditional formatting, charts and pivot tables are explicitly excluded from Spreadsheet 1.0.0 authoring; opaque extension content follows Core preservation rules |
+| Validation and diagnostics | 205 registered codes: 165 covered, 4 pending, 36 retired/deprecated (34 retired legacy Sheet codes and 2 deprecated codes); 152 requirement IDs; 45 reviewed assertion mappings (4 complete, 41 partial) and 148 explicit reviewed dispositions. The 34 retired standalone-Sheet diagnostics are deprecated; 4 Core preservation/security codes remain pending consumer implementation evidence. | WP-4.1–4.5 traceability audit reviewed; G3 still pending for consumer/interop evidence |
 | Validation Report | Report XSD, Schematron, semantic contract, vectors and Builder outcomes checked by repository validation | WP-4.4 complete |
 | Preservation | Preservation requirements and fixtures exist | **Blocker:** no preservation-capable Reader/Writer round-trip harness |
 | Security | Secure XML processing requirements and parser profile documented | **Blocker:** adversarial DTD/entity, XInclude, external access and resource-limit evidence incomplete |
@@ -38,24 +38,34 @@ A Spreadsheet contains one or more Sheet elements. A Sheet exists only inside a 
 
 ## Latest local verification — 2026-12-26
 
-Executed against the code/test baseline `e312c8c`; documentation and reviewed-register follow-ups were committed through `3a53e8a`:
+Executed against the current AI-authoring-readiness working tree on 2026-12-26; the current changes are not yet committed or covered by a new GitHub Actions run:
 
-- Unit/semantic tests: **150 passed** using `/tmp/formora-spec-venv/bin/python -m unittest discover -s tools -p 'test_*.py'`.
+- Unit/semantic tests: **128 passed** using `/tmp/formora-spec-venv/bin/python -m unittest discover -s tools -p 'test_*.py'`.
 - Repository validator: **passed** using `/tmp/formora-spec-venv/bin/python tools/validate_repo.py`.
-- Validator result: index, JSON Schema/registry/coverage, 31 XML-family files, five XSDs, five Schematron sets, Validation Reports, and positive/negative fixtures passed.
+- Validator result: index, JSON Schema/registry/coverage, 32 XML-family files, five XSDs, five Schematron sets, Validation Reports, and positive/negative fixtures passed.
 - The validator explicitly notes that Preservation round-trip behavior still requires a real Reader/Writer implementation harness.
-- GitHub Actions Run #45 passed for exact code/test commit `3a53e8a`; the subsequent documentation-only handoff/readiness commit is not a new code/test baseline.
+- GitHub Actions verification for this working tree is pending commit/push. Prior successful CI runs do not validate the changes in this readiness work.
+
+## AI authoring readiness — separate from normative release readiness
+
+- Status: **Candidate ready for independent AI file authoring, pending CI verification of this change set.**
+- Entry point: `FORMORA.md`; operational workflow: `AI-AUTHORING-GUIDE.md`.
+- Supported outputs: current `.fdocument` and `.fspreadsheet` 1.0.0 files only. A Sheet is an element within a Spreadsheet workbook, not a standalone file.
+- Spreadsheet authoring scope is explicit: Tables/Fields/Records/Views, typed values, formulas using the published A1 language and initial function catalog, dropdown/reference behavior, and direct Field/Value formatting.
+- Named styles, style inheritance, conditional formatting, charts, and pivot tables are explicitly not authorable in Spreadsheet 1.0.0. Former standalone-Sheet diagnostics are retired.
+- Repository validation and all 128 unit tests pass locally. A new CI run is required before treating this exact revision as verified.
+- Limitation: the Spec repository does not contain a real Preservation Reader/Writer round-trip implementation. An AI editing an existing file must preserve unknown content semantically or refuse a destructive save; independent implementation evidence remains a normative-release gate.
 
 ## Requirement and diagnostic evidence
 
-- Requirement inventory: **151 unique requirement IDs**:
+- Requirement inventory: **152 unique requirement IDs**:
   - Core: 75
   - Document: 32
-  - Spreadsheet: 19
+  - Spreadsheet: 31
   - Validation Report: 14
 - Duplicate requirement IDs: **0**.
 - Normative source files missing requirement IDs: **0**.
-- Reviewed requirement-to-assertion relationships: **44** (3 complete, 41 partial).
+- Reviewed requirement-to-assertion relationships: **45** (4 complete, 41 partial).
 - Reviewed non-diagnostic requirement dispositions: **12** (7 verified conformance checks, 3 partial conformance checks, 2 implementation-pending items).
 - Requirements with an explicit reviewed mapping or disposition: **39 of 151**. Remaining 112 requirements are still under semantic review; candidate-family links remain unverified.
 - Family-prefix candidates are discovery hints only; they are not verified mappings. Requirements without exact evidence need an explicit reviewed disposition.
@@ -103,3 +113,12 @@ A passing local maintainer suite proves only that the repository's current autom
 - Reconciled requirement counts, diagnostic coverage, local test count, and validator scope with artifacts and commands at baseline `9f72e91`.
 - Distinguished local verification from CI evidence: CI for the exact baseline commit was not confirmed.
 - Clarified that Specification and Application are coordinated product workstreams, with impact analysis across both repositories.
+
+### 2026-12-26 — AI authoring readiness baseline
+
+- Added the AI File-Authoring Guide and linked it from the public entry point.
+- Defined Spreadsheet 1.0.0 formatting/feature boundaries and added a Schematron diagnostic plus invalid conformance fixture for reserved `styles`/`rules` containers.
+- Retired the 34 diagnostics belonging to the former standalone Sheet format and updated report fixtures/tests to use current Spreadsheet diagnostics.
+- Completed the requirement audit with explicit dispositions for every requirement that lacks a complete exact mapping.
+- Hardened the reference XML parser profile and added DTD/entity, XInclude, size, depth, node-count, and attribute-count tests.
+- Local verification passed: repository validator and 128 unit tests. GitHub Actions evidence for this change set is pending commit/push.

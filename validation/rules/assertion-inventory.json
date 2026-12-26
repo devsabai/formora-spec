@@ -6,9 +6,9 @@
     "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
     "validation/reports/validation-report.sch"
   ],
-  "assertionCount": 111,
+  "assertionCount": 112,
   "coverageSummary": {
-    "covered": 111,
+    "covered": 112,
     "positive-only": 0,
     "implemented-untested": 0,
     "pending": 0,
@@ -1315,6 +1315,24 @@
       ],
       "negativePaths": [
         "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet"
+      ],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-FORMAT-001",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet",
+      "test": "not(sp:styles or sp:rules)",
+      "requirement": "Spreadsheet 1.0.0 MUST omit reserved styles and rules containers; named styles and conditional formatting are not supported.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/invalid-reserved-styles.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [
+        "conformance/spreadsheet/invalid-reserved-styles.fspreadsheet"
       ],
       "plannedWorkPackage": null
     },

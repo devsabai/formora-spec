@@ -3,15 +3,6 @@
   "status": "draft",
   "fixtures": [
     {
-      "path": "core/valid-envelope.xml",
-      "expected": "valid",
-      "rules": [
-        "CORE-ROOT-001",
-        "CORE-ROOT-002",
-        "CORE-ROOT-003"
-      ]
-    },
-    {
       "path": "core/invalid-missing-core-range.xml",
       "expected": "invalid",
       "rules": [
@@ -26,6 +17,15 @@
       ]
     },
     {
+      "path": "core/valid-envelope.xml",
+      "expected": "valid",
+      "rules": [
+        "CORE-ROOT-001",
+        "CORE-ROOT-002",
+        "CORE-ROOT-003"
+      ]
+    },
+    {
       "path": "core/valid-extension-manifest.xml",
       "expected": "valid",
       "rules": [
@@ -33,10 +33,10 @@
       ]
     },
     {
-      "path": "document/valid-basic.fdocument",
-      "expected": "valid",
+      "path": "document/invalid-broken-reference.fdocument",
+      "expected": "invalid",
       "rules": [
-        "DOC-SEC-001"
+        "DOC-REF-001"
       ]
     },
     {
@@ -44,6 +44,44 @@
       "expected": "invalid",
       "rules": [
         "DOC-ROOT-002"
+      ]
+    },
+    {
+      "path": "document/invalid-style-cycle.fdocument",
+      "expected": "invalid",
+      "rules": [
+        "DOC-STYLE-007"
+      ]
+    },
+    {
+      "path": "document/invalid-table-grid.fdocument",
+      "expected": "invalid",
+      "rules": [
+        "DOC-TABLE-010",
+        "DOC-TABLE-011"
+      ]
+    },
+    {
+      "path": "document/invalid-unsafe-asset.fdocument",
+      "expected": "invalid",
+      "rules": [
+        "DOC-ASSET-001"
+      ]
+    },
+    {
+      "path": "document/valid-advanced.fdocument",
+      "expected": "valid",
+      "rules": [
+        "DOC-PAGE-002",
+        "DOC-STYLE-006",
+        "DOC-TABLE-008"
+      ]
+    },
+    {
+      "path": "document/valid-basic.fdocument",
+      "expected": "valid",
+      "rules": [
+        "DOC-SEC-001"
       ]
     },
     {
@@ -63,50 +101,12 @@
       ]
     },
     {
-      "path": "document/valid-advanced.fdocument",
+      "path": "spreadsheet/formulas-basic.fspreadsheet",
       "expected": "valid",
       "rules": [
-        "DOC-PAGE-002",
-        "DOC-STYLE-006",
-        "DOC-TABLE-008"
-      ]
-    },
-    {
-      "path": "document/invalid-broken-reference.fdocument",
-      "expected": "invalid",
-      "rules": [
-        "DOC-REF-001"
-      ]
-    },
-    {
-      "path": "document/invalid-unsafe-asset.fdocument",
-      "expected": "invalid",
-      "rules": [
-        "DOC-ASSET-001"
-      ]
-    },
-    {
-      "path": "document/invalid-style-cycle.fdocument",
-      "expected": "invalid",
-      "rules": [
-        "DOC-STYLE-007"
-      ]
-    },
-    {
-      "path": "document/invalid-table-grid.fdocument",
-      "expected": "invalid",
-      "rules": [
-        "DOC-TABLE-010",
-        "DOC-TABLE-011"
-      ]
-    },
-    {
-      "path": "spreadsheet/valid-basic.fspreadsheet",
-      "expected": "valid",
-      "rules": [
-        "SHEET-SPREADSHEET-001",
-        "SHEET-SPREADSHEET-003",
-        "SHEET-SPREADSHEET-008"
+        "SHEET-FORMULA-001",
+        "SHEET-FORMULA-003",
+        "SHEET-FORMULA-004"
       ]
     },
     {
@@ -117,12 +117,19 @@
       ]
     },
     {
-      "path": "spreadsheet/formulas-basic.fspreadsheet",
+      "path": "spreadsheet/invalid-reserved-styles.fspreadsheet",
+      "expected": "invalid",
+      "rules": [
+        "SHEET-FORMAT-001"
+      ]
+    },
+    {
+      "path": "spreadsheet/valid-basic.fspreadsheet",
       "expected": "valid",
       "rules": [
-        "SHEET-FORMULA-001",
-        "SHEET-FORMULA-003",
-        "SHEET-FORMULA-004"
+        "SHEET-SPREADSHEET-001",
+        "SHEET-SPREADSHEET-003",
+        "SHEET-SPREADSHEET-008"
       ]
     }
   ],

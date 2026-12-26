@@ -27,3 +27,5 @@ The meaning of a published code MUST NOT change. A new failure mode requires a n
 error-codes.json MUST validate against error-codes.schema.json. CI additionally checks unique identifiers and that deprecated replacements resolve to active entries.
 
 The registry is Draft while the Formora XML standards are Draft. Diagnostic codes are stable within a published registry release; registry changes follow the Core/validation versioning policy.
+
+The retired `SHEET-DATA-*`, `SHEET-ID-*`, `SHEET-OPTION-*`, `SHEET-ROOT-*`, `SHEET-SCHEMA-*`, and `SHEET-VIEW-*` diagnostics belong to the former standalone Sheet format. They are retained only as retired historical identifiers and MUST NOT be emitted for current `.fspreadsheet` workbooks. Current Spreadsheet diagnostics use the active `SHEET-SPREADSHEET-*`, `SHEET-FORMULA-*`, and other explicitly registered current-format identifiers.

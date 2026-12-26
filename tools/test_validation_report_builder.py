@@ -50,7 +50,7 @@ class ValidationReportBuilderTests(unittest.TestCase):
     def test_builder_emits_invalid_report_for_error_issue(self):
         builder = self.builder()
         self.add_read_stages(builder)
-        builder.add_issue("SHEET-DATA-007", "semantic", "Typed value is invalid.")
+        builder.add_issue("SHEET-SPREADSHEET-028", "semantic", "Typed value is invalid.")
         root = builder.build()
         self.assertEqual(root.get("status"), "invalid")
         self.assert_all_report_contract_layers(root)
@@ -75,7 +75,7 @@ class ValidationReportBuilderTests(unittest.TestCase):
     def test_builder_rejects_severity_mismatch_and_deprecated_codes(self):
         builder = self.builder()
         with self.assertRaises(ValueError):
-            builder.add_issue("SHEET-DATA-007", "semantic", "bad", severity="warning")
+            builder.add_issue("SHEET-SPREADSHEET-028", "semantic", "bad", severity="warning")
         with self.assertRaises(ValueError):
             builder.add_issue("CORE-DEP-003", "extension-dependencies", "old code")
 

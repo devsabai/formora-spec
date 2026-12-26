@@ -44,7 +44,7 @@ for item in registry["codes"]:
     positive_tests = sorted(positive_by_code.get(code, []))
     negative_tests = sorted(negative_by_code.get(code, []))
     tests = sorted(set(direct_tests + vector_tests + positive_tests + negative_tests))
-    if item["status"] == "deprecated":
+    if item["status"] in {"deprecated", "retired"}:
         status, planned = "deprecated", None
     elif not sources:
         status = "pending"
@@ -70,7 +70,7 @@ for item in registry["codes"]:
     }
     if planned:
         record["plannedWorkPackage"] = planned
-    if item["status"] == "deprecated":
+    if item["status"] in {"deprecated", "retired"}:
         record["notes"] = "Recognized for historical reports; current validators MUST NOT emit this code."
     elif status == "implemented-untested":
         record["notes"] = "A validator/rule emits this code, but no direct conformance vector currently asserts it."

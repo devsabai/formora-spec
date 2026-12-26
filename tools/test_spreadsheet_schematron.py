@@ -13,7 +13,7 @@ ASSERTION_CODES = [
     "SHEET-SPREADSHEET-004", "SHEET-SPREADSHEET-005", "SHEET-SPREADSHEET-006",
     "SHEET-SPREADSHEET-007", "SHEET-SPREADSHEET-008", "SHEET-SPREADSHEET-009",
     "SHEET-SPREADSHEET-010", "SHEET-SPREADSHEET-011", "SHEET-SPREADSHEET-012",
-    "SHEET-SPREADSHEET-013", "SHEET-SPREADSHEET-014",
+    "SHEET-SPREADSHEET-013", "SHEET-SPREADSHEET-014", "SHEET-FORMAT-001",
     "SHEET-FORMULA-001", "SHEET-FORMULA-002", "SHEET-FORMULA-003",
     "SHEET-FORMULA-004", "SHEET-FORMULA-005", "SHEET-FORMULA-006",
     "SHEET-FORMULA-007",
@@ -35,7 +35,7 @@ class SpreadsheetSchematronTests(unittest.TestCase):
         self.assertIn(code, failed)
 
     def test_all_spreadsheet_schematron_assertions_have_negative_coverage(self):
-        self.assertEqual(len(ASSERTION_CODES), 21)
+        self.assertEqual(len(ASSERTION_CODES), 22)
         cases = {}
         t = parse_valid(); t.getroot().set("format-version", "9.0.0"); cases["001"] = t
         t = parse_valid(); t.getroot().remove(t.getroot().find("{urn:formora:core:1}metadata")); cases["002"] = t
@@ -54,6 +54,14 @@ class SpreadsheetSchematronTests(unittest.TestCase):
         for suffix, tree in cases.items():
             with self.subTest(assertion=suffix):
                 self.assert_rule(tree, f"SHEET-SPREADSHEET-{suffix}")
+
+    def test_reserved_styles_and_rules_containers_are_rejected(self):
+        for local_name in ("styles", "rules"):
+            with self.subTest(container=local_name):
+                tree = parse_valid()
+                sheet = tree.xpath("//sp:sheet", namespaces=NS)[0]
+                etree.SubElement(sheet, f"{{{NS['sp']}}}{local_name}")
+                self.assert_rule(tree, "SHEET-FORMAT-001")
 
     def test_formula_assertions_have_negative_coverage(self):
         formula_fixture = ROOT / "extensions/spreadsheet/1.0.0/examples/formulas-basic.fspreadsheet"

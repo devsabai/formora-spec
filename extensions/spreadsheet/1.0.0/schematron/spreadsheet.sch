@@ -14,6 +14,7 @@
       <sch:assert id="SHEET-SPREADSHEET-004" test="@id and normalize-space(@name)!=''">Every Sheet MUST have an ID and non-empty name.</sch:assert>
       <sch:assert id="SHEET-SPREADSHEET-005" test="count(core:metadata)=1 and count(sp:schema)=1 and count(sp:data)=1 and count(sp:views)=1">Every Sheet MUST contain one metadata, schema, data, and views container.</sch:assert>
       <sch:assert id="SHEET-SPREADSHEET-006" test="sp:schema/following-sibling::sp:data and sp:data/following-sibling::sp:views">Sheet containers MUST appear in schema, data, views order.</sch:assert>
+      <sch:assert id="SHEET-FORMAT-001" test="not(sp:styles or sp:rules)">Spreadsheet 1.0.0 MUST omit reserved styles and rules containers; named styles and conditional formatting are not supported.</sch:assert>
       <sch:assert id="SHEET-SPREADSHEET-007" test="count(sp:schema/sp:table) &gt;= 1">Every Sheet MUST declare at least one Table.</sch:assert>
       <sch:assert id="SHEET-SPREADSHEET-008" test="count(sp:views/sp:view[@type='grid']) &gt;= 1">Every Sheet MUST declare at least one Grid View.</sch:assert>
       <sch:assert id="SHEET-SPREADSHEET-009" test="not(@default-view) or @default-view = sp:views/sp:view/@type">default-view MUST identify a declared View.</sch:assert>

@@ -120,9 +120,12 @@ def build() -> dict:
                 raise ValueError(f"Reviewed disposition evidence path does not exist: {relative}")
 
     ids = [item["id"] for item in requirements]
+    complete_mapping_ids = {item["requirementId"] for item in reviewed["mappings"] if item["scope"] == "complete"}
+    disposition_ids = {item["requirementId"] for item in reviewed["dispositions"]}
+    audit_status = "audit-reviewed" if all(item["id"] in complete_mapping_ids or item["id"] in disposition_ids for item in requirements) else "audit-incomplete"
     return {
         "schemaVersion": "1.0.0",
-        "status": "audit-incomplete",
+        "status": audit_status,
         "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed assertion mappings require exact assertion fragments, rule paths, and test paths. Reviewed dispositions record non-diagnostic conformance evidence, implementation-pending work, or justified non-applicability. Partial mappings do not imply whole-requirement coverage.",
         "reviewedMappingCount": len(reviewed["mappings"]),
         "reviewedDispositionCount": len(reviewed.get("dispositions", [])),

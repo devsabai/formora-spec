@@ -360,6 +360,13 @@ XML is untrusted input.
 
 **REQ-CORE-SEC-008** External asset references MUST NOT trigger file or network access without explicit authorization and extension-defined safe resolution.
 
+
+### 14.1 Reference validator resource profile
+
+The repository's reference validator uses the following bounded profile as a reproducible baseline: maximum input size 64 MiB, maximum element nesting depth 256, maximum XML node count 1,000,000, and maximum attributes per element 256. It disables DTD loading, entity resolution, network access, and XInclude processing, and does not enable parser modes that remove normal parser safety limits (`huge_tree`).
+
+These values are reference-tool limits, not a universal maximum Formora file size. The repository validator checks input size, nesting depth, node count, and attributes per element; the invoking process is responsible for imposing a wall-clock timeout. A consumer MAY choose stricter limits or a different bounded profile appropriate to its environment, but MUST enforce finite limits for every resource category in REQ-CORE-SEC-005 and MUST fail safely when a limit is exceeded. A limit failure MUST NOT result in a partial or destructive save.
+
 ## 15. Validation report
 
 Every validation operation MUST produce or make available a machine-readable Validation Report conforming to the Core Validation Report 1.0 contract.

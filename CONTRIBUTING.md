@@ -6,7 +6,7 @@ The key words MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT, and MAY are to be in
 
 ## Authoring requirements
 
-1. Every normative requirement must have a stable identifier (for example, CORE-ROOT-001, DOC-SEC-001, SHEET-DATA-001).
+1. Every normative requirement must have a stable identifier (for example, CORE-ROOT-001, DOC-SEC-001, SHEET-SPREADSHEET-001).
 2. Keep prose, XSD, Schematron, examples, registry entries, and conformance fixtures consistent.
 3. XSD is for structure and datatype constraints. Schematron is for semantic and cross-element constraints.
 4. Never weaken preservation or security requirements to make a fixture pass.

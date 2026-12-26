@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "status": "audit-incomplete",
+  "status": "audit-reviewed",
   "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed assertion mappings require exact assertion fragments, rule paths, and test paths. Reviewed dispositions record non-diagnostic conformance evidence, implementation-pending work, or justified non-applicability. Partial mappings do not imply whole-requirement coverage.",
-  "reviewedMappingCount": 44,
-  "reviewedDispositionCount": 12,
+  "reviewedMappingCount": 45,
+  "reviewedDispositionCount": 148,
   "requirements": [
     {
       "id": "REQ-CORE-XML-001",
@@ -207,7 +207,17 @@
           "reviewNote": "The assertion verifies that the root id attribute exists. It does not validate UUID version 4 syntax or identity stability, so this is only partial evidence for the parent requirement."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-ROOT-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -282,7 +292,17 @@
           "reviewNote": "The assertion verifies that format-version exists. It does not validate the complete SemVer 2.0.0 grammar, so this is only partial evidence for the parent requirement."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-ROOT-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -357,7 +377,17 @@
           "reviewNote": "The assertion verifies that core-version-range exists. Grammar, comparator semantics, prerelease admission, and satisfiability are separate semantic obligations and are not claimed by this assertion mapping."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-ROOT-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -923,8 +953,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-META-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-META-003) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-META-002",
@@ -946,8 +986,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-META-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-META-003) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-META-003",
@@ -981,7 +1031,17 @@
           "reviewNote": "The assertion verifies an explicit timezone offset or Z. The prohibition on inferring a local timezone is a separate consumer behavior and is not established by this XML assertion."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-META-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -1004,8 +1064,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-META-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-META-003) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-EXT-001",
@@ -1064,8 +1134,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-EXT-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-EXT-001, CORE-EXT-005, CORE-EXT-005-DUP, CORE-EXT-006) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-EXT-002",
@@ -1124,8 +1204,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-EXT-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-EXT-001, CORE-EXT-005, CORE-EXT-005-DUP, CORE-EXT-006) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-EXT-003",
@@ -1184,8 +1274,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-EXT-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-EXT-001, CORE-EXT-005, CORE-EXT-005-DUP, CORE-EXT-006) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-EXT-004",
@@ -1244,8 +1344,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-EXT-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-EXT-001, CORE-EXT-005, CORE-EXT-005-DUP, CORE-EXT-006) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-EXT-005",
@@ -1316,7 +1426,17 @@
           "reviewNote": "The assertion verifies uniqueness of extension namespace declarations. The parent requirement also treats invalid extension ranges as validation errors, which this assertion does not establish."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-EXT-005",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -1484,8 +1604,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-002",
@@ -1652,8 +1782,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-003",
@@ -1820,8 +1960,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-004",
@@ -1988,8 +2138,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-005",
@@ -2156,8 +2316,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-005",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-006",
@@ -2324,8 +2494,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-006",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-007",
@@ -2492,8 +2672,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-007",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-008",
@@ -2660,8 +2850,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-008",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-009",
@@ -2828,8 +3028,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-009",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-010",
@@ -2996,8 +3206,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-010",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-011",
@@ -3164,8 +3384,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-011",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-DEP-012",
@@ -3332,8 +3562,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-DEP-012",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-DEP-001, CORE-DEP-002, CORE-DEP-003, CORE-DEP-004, CORE-DEP-005, CORE-DEP-006, CORE-DEP-007, CORE-DEP-008, CORE-DEP-009, CORE-DEP-010, CORE-DEP-011, CORE-DEP-012, CORE-DEP-013) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-TYPE-001",
@@ -3342,8 +3582,18 @@
       "statement": "A reader MUST distinguish absent, explicit null, empty string, and invalid/error values where the extension defines those states.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-TYPE-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-TYPE-002",
@@ -3352,8 +3602,18 @@
       "statement": "Decimal values MUST preserve base-10 value semantics. Implementations MUST NOT silently round through binary floating-point.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-TYPE-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-TYPE-003",
@@ -3362,8 +3622,18 @@
       "statement": "Date-time values MUST NOT be interpreted using the reader's local timezone implicitly.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-TYPE-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-TYPE-004",
@@ -3372,8 +3642,18 @@
       "statement": "Nullability MUST be declared by the owning element/attribute. Null MUST NOT be inferred from an empty string or omitted node.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-TYPE-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-TYPE-005",
@@ -3382,8 +3662,18 @@
       "statement": "UUID v4 MUST be used by default when a new addressable logical object ID is generated.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-TYPE-005",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-ID-001",
@@ -3392,8 +3682,18 @@
       "statement": "Editing or moving an existing logical object MUST preserve its ID.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-ID-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-ID-002",
@@ -3402,8 +3702,18 @@
       "statement": "Duplicating an object as a new logical object MUST create a new ID for it and for copied addressable descendants.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-ID-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-ID-003",
@@ -3412,8 +3722,18 @@
       "statement": "IDs MUST NOT be derived from labels, display names, row/column positions, page numbers, or ordering.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-ID-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-REF-001",
@@ -3422,8 +3742,18 @@
       "statement": "Internal references MUST use the reference syntax defined by the owning extension and resolve to exactly one target of the declared target type.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-REF-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-REF-002",
@@ -3432,8 +3762,18 @@
       "statement": "A dangling or ambiguous required internal reference is a validation error.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-REF-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-REF-003",
@@ -3442,8 +3782,18 @@
       "statement": "Cross-file references MUST use an explicitly specified external-reference form. Arbitrary paths and implicit filesystem resolution are prohibited.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-REF-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-REF-004",
@@ -3452,8 +3802,18 @@
       "statement": "Deleting a referenced target MUST NOT silently retarget its references.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-REF-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PLACE-001",
@@ -3462,8 +3822,18 @@
       "statement": "Extension vocabulary MAY appear only at extension points defined by Core or the owning extension.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PLACE-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PLACE-002",
@@ -3472,8 +3842,18 @@
       "statement": "Each extension MUST document contributed elements, permitted parents, content models, ordering, and cardinality.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PLACE-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PLACE-003",
@@ -3482,8 +3862,18 @@
       "statement": "An extension MUST NOT redefine Core or another extension's semantics.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PLACE-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PLACE-004",
@@ -3492,8 +3882,18 @@
       "statement": "A writer MUST NOT move unknown content to an arbitrary location to satisfy validation.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PLACE-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PRES-001",
@@ -3527,8 +3927,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PRES-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-PRES-001, CORE-PRES-002, CORE-PRES-003) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PRES-002",
@@ -3562,8 +3972,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PRES-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-PRES-001, CORE-PRES-002, CORE-PRES-003) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PRES-003",
@@ -3597,8 +4017,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PRES-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-PRES-001, CORE-PRES-002, CORE-PRES-003) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PRES-004",
@@ -3632,8 +4062,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PRES-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-PRES-001, CORE-PRES-002, CORE-PRES-003) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-PRES-005",
@@ -3667,8 +4107,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-PRES-005",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-PRES-001, CORE-PRES-002, CORE-PRES-003) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-C14N-001",
@@ -3677,8 +4127,18 @@
       "statement": "Implementations MUST identify the canonicalization algorithm and options used for a digest/comparison.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-C14N-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-C14N-002",
@@ -3687,8 +4147,18 @@
       "statement": "If comments are in scope, implementations MUST use Canonical XML 1.1 with comments. A no-comments digest MUST NOT be represented as covering comments.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-C14N-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-VAL-001",
@@ -3726,8 +4196,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-VAL-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-VAL-001, CORE-VAL-002) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-VAL-002",
@@ -3765,8 +4245,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-VAL-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-VAL-001, CORE-VAL-002) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-VAL-003",
@@ -3804,8 +4294,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-VAL-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-VAL-001, CORE-VAL-002) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-VAL-004",
@@ -3843,8 +4343,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-VAL-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-VAL-001, CORE-VAL-002) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-SEC-001",
@@ -3862,8 +4372,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-SEC-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-SEC-001) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-SEC-002",
@@ -3881,8 +4401,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-SEC-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-SEC-001) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-SEC-003",
@@ -3900,8 +4430,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-SEC-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-SEC-001) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-SEC-004",
@@ -3919,8 +4459,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-SEC-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-SEC-001) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-SEC-005",
@@ -3938,8 +4488,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-SEC-005",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-SEC-001) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-SEC-006",
@@ -3957,8 +4517,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-SEC-006",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-SEC-001) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-SEC-007",
@@ -3976,8 +4546,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-SEC-007",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-SEC-001) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-SEC-008",
@@ -3995,13 +4575,23 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-SEC-008",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-SEC-001) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-VER-001",
       "source": "core/1.0.0/specification.md",
-      "line": 390,
+      "line": 397,
       "statement": "Existing meanings MUST NOT be silently redefined within a compatible release line.",
       "candidateDiagnosticLinks": [
         {
@@ -4062,13 +4652,23 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-VER-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-VERSION-001, CORE-VERSION-002, CORE-VERSION-003, CORE-VERSION-004, CORE-VERSION-005) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-VER-002",
       "source": "core/1.0.0/specification.md",
-      "line": 392,
+      "line": 399,
       "statement": "A published release MUST NOT be modified in place.",
       "candidateDiagnosticLinks": [
         {
@@ -4129,13 +4729,23 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-VER-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-VERSION-001, CORE-VERSION-002, CORE-VERSION-003, CORE-VERSION-004, CORE-VERSION-005) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-VER-003",
       "source": "core/1.0.0/specification.md",
-      "line": 394,
+      "line": 401,
       "statement": "A correction to published content MUST be issued as a new release.",
       "candidateDiagnosticLinks": [
         {
@@ -4196,8 +4806,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-VER-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "core/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Candidate family-prefix links (CORE-VERSION-001, CORE-VERSION-002, CORE-VERSION-003, CORE-VERSION-004, CORE-VERSION-005) were not accepted as exact semantic mappings. A family match alone does not prove that an assertion enforces this requirement. The normative source remains authoritative; direct diagnostic/test mapping and consumer implementation evidence remain pending. This is an explicit non-conformance disposition, not a claim that the requirement is implemented."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-001",
@@ -4206,8 +4826,18 @@
       "statement": "A present styles or numbering container may be empty. A present citation-sources container MUST contain at least one source. The Core metadata vocabulary is defined by Core, not duplicated in this extension.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-002",
@@ -4228,7 +4858,17 @@
           "reviewNote": "The assertion checks uniqueness only. It does not prove mandatory root identity, on-demand assignment, UUID v4 syntax, ID preservation across edits/moves, or fresh IDs for copies."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4238,6 +4878,28 @@
       "statement": "A generic reference and internal hyperlink target an addressable content element. A cross-reference may target only a Section, Heading, List Item, Image, Table, or Bookmark. A footnote-ref targets a Footnote in the same Section. A citation targets a citation source. A style-ref targets a built-in or custom style; definition-ref targets a numbering definition; continue-from targets an earlier List instance. References MUST NOT use page numbers, display positions, or text labels as identity.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
+        {
+          "requirementId": "REQ-DOC-003",
+          "code": "DOC-CITATION-001",
+          "requirementFragment": "citation source-ref MUST resolve to exactly one citation source.",
+          "scope": "partial",
+          "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+          "testPaths": [
+            "tools/test_document_schematron.py"
+          ],
+          "reviewNote": "The assertion checks citation-source resolution only; it does not cover the other reference kinds in the parent requirement."
+        },
+        {
+          "requirementId": "REQ-DOC-003",
+          "code": "DOC-FOOTNOTE-001",
+          "requirementFragment": "footnote-ref MUST target a footnote in the same Section.",
+          "scope": "partial",
+          "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+          "testPaths": [
+            "tools/test_document_schematron.py"
+          ],
+          "reviewNote": "The assertion checks same-Section footnote target resolution only; it does not cover the other reference kinds in the parent requirement."
+        },
         {
           "requirementId": "REQ-DOC-003",
           "code": "DOC-REF-001",
@@ -4260,31 +4922,19 @@
             "tools/test_document_schematron.py"
           ],
           "reviewNote": "The assertion checks the permitted cross-reference target class only; it does not cover the other reference kinds or target-resolution behavior."
-        },
-        {
-          "requirementId": "REQ-DOC-003",
-          "code": "DOC-FOOTNOTE-001",
-          "requirementFragment": "footnote-ref MUST target a footnote in the same Section.",
-          "scope": "partial",
-          "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
-          "testPaths": [
-            "tools/test_document_schematron.py"
-          ],
-          "reviewNote": "The assertion checks same-Section footnote target resolution only; it does not cover the other reference kinds in the parent requirement."
-        },
-        {
-          "requirementId": "REQ-DOC-003",
-          "code": "DOC-CITATION-001",
-          "requirementFragment": "citation source-ref MUST resolve to exactly one citation source.",
-          "scope": "partial",
-          "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
-          "testPaths": [
-            "tools/test_document_schematron.py"
-          ],
-          "reviewNote": "The assertion checks citation-source resolution only; it does not cover the other reference kinds in the parent requirement."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4294,8 +4944,18 @@
       "statement": "Deleting a referenced target MUST NOT silently delete or retarget its references. The unresolved reference remains detectable and is a validation error until explicitly repaired.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-005",
@@ -4350,7 +5010,17 @@
           "reviewNote": "The assertion enforces the final-block position of section-break only; it does not prove that another Section follows or that page/section block placement is otherwise valid."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-005",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4360,8 +5030,18 @@
       "statement": "Paragraph and Heading content is mixed XML content: literal character data and zero or more inline elements. An optional format child MUST be first. Heading requires level 1 through 6. Both may carry an on-demand id and a paragraph style-ref. Inline formatting wrappers, hyperlinks, references, cross-references, and index-entry markers may carry a character style-ref.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-006",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-007",
@@ -4393,7 +5073,17 @@
           "reviewNote": "The assertion enforces the external href scheme allowlist only; it does not prove explicit-user-action behavior or the href/target-ref exclusivity clause."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-007",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4403,8 +5093,18 @@
       "statement": "Inline wrappers preserve their child order. A serializer MUST NOT flatten formatting boundaries if doing so changes meaning.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-008",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-009",
@@ -4436,7 +5136,17 @@
           "reviewNote": "The assertion reserves marker-text for custom numbering levels only; it does not prove the complete marker-format vocabulary or custom marker-text requirements."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-009",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4469,7 +5179,17 @@
           "reviewNote": "The assertion verifies that continue-from targets an earlier List instance. Mutual exclusion, start-at semantics, nested content, and copy identity are separate clauses."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-010",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4547,7 +5267,17 @@
           "reviewNote": "The assertion verifies supported style-kind usage for style-ref only; it does not prove the full style definition, uniqueness, or inheritance contract."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-011",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4557,8 +5287,18 @@
       "statement": "Built-in style references are builtin:normal, builtin:title, builtin:subtitle, and builtin:heading-1 through builtin:heading-6. Built-ins are implicit and MUST NOT be redefined in styles. Custom styles are referenced by their UUID id.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-012",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-013",
@@ -4567,8 +5307,18 @@
       "statement": "A format element contains only explicitly overridden properties. Supported properties are font-family, font-fallback, font-size-pt, font-weight (normal, bold, or 100–900), font-style (normal or italic), color, highlight-color, underline (none, single, double, dotted), alignment, line-height, letter-spacing-pt, word-spacing-pt, spacing-before-mm, spacing-after-mm, indent-first-line-mm, indent-left-mm, indent-right-mm, keep-with-next, keep-lines-together, background, border-color, border-width-mm, border-style, and padding-mm. Character-only, paragraph-only, table-only, and cell-only property applicability is defined by style kind; a validator MUST reject properties outside the style kind's allowed set.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-013",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-014",
@@ -4590,7 +5340,17 @@
           "reviewNote": "The parent requirement defines the complete table content model. This assertion specifically enforces its minimum-one-body-row clause; other clauses require separate evidence."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-014",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4600,8 +5360,18 @@
       "statement": "The table grid is evaluated top-to-bottom. Each cell occupies a rectangle of row-span by column-span beginning at the first unoccupied column in its row. Cell rectangles MUST NOT overlap, MUST remain within the table row/column bounds, and MUST NOT leave unoccupied holes in the rectangular grid. A row-span MUST NOT cross from header to body or body to footer. When columns are omitted, the grid width is the maximum occupied column count and every row MUST fill that grid through cells or active row spans. Nested Tables are permitted inside Cells.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-015",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-016",
@@ -4610,8 +5380,18 @@
       "statement": "An Image references an external binary asset; image bytes are not embedded in Document XML. Asset paths are relative to the Project and MUST begin with assets/. Absolute paths, URI schemes, backslashes, traversal segments, and paths outside the Project asset area are prohibited. Supported formats are PNG, JPEG, GIF, WebP, and SVG. SVG is untrusted data and MUST be sanitized or rendered in a non-executable mode; scripts, external entities, external resources, and event handlers MUST NOT execute or be fetched.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-016",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-017",
@@ -4620,8 +5400,18 @@
       "statement": "If an asset is missing, the Image element remains in the source and a diagnostic is reported; the element MUST NOT be silently deleted. Renderer geometry and crop rendering algorithms are implementation-defined, but the authored values remain canonical.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-017",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-018",
@@ -4630,8 +5420,18 @@
       "statement": "Attributes include id, style-ref, anchor (inline, paragraph, page), wrap, width-mm, height-mm, min-width-mm, max-width-mm, min-height-mm, max-height-mm, auto-fit, overflow (visible, clip, shrink), x-mm, y-mm, and z-index. Minimum dimensions MUST NOT exceed corresponding maximum dimensions. Positioned geometry is measured in millimeters. Collision resolution, text overflow and auto-fit algorithms are implementation-defined; the source attributes are not.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-018",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-019",
@@ -4640,8 +5440,18 @@
       "statement": "A page-setup contains zero or one of each: page-size, margins, column-layout, page-color, page-border, page-numbering. It MUST override at least one property. All lengths and positions use millimeters. Font sizes use points. Colors use #RRGGBB or #RRGGBBAA sRGB notation.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-019",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-020",
@@ -4650,8 +5460,18 @@
       "statement": "Landscape swaps width and height. If dimensions accompany a standard preset, they MUST equal the preset dimensions after orientation. Custom dimensions MUST be positive.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-020",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-021",
@@ -4660,8 +5480,18 @@
       "statement": "margins may override top-mm, right-mm, bottom-mm, left-mm, and gutter-mm independently. Values are nonnegative; effective content width and height MUST remain positive. column-layout has count 1–12 and spacing-mm. page-color is a color value. page-border has color, width-mm, style, and padding-mm. page-numbering has mode continue or restart, start-at, format decimal/lower-roman/upper-roman/lower-alpha/upper-alpha, visible, prefix, and suffix. restart requires start-at; continue forbids start-at.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-021",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-022",
@@ -4670,8 +5500,18 @@
       "statement": "A Section may contain page-rules. Each page-rule has selector first, odd, even, or boundary and one page-setup child. first/odd/even refer to page position within that Section. boundary requires boundary-ref to an identified page-break in the same Section and applies to the page following that break. Other selectors MUST NOT have boundary-ref. A selector may appear at most once; boundary targets MUST be unique. Matching precedence is boundary, then first, then odd/even. Page rules override the Section setup property-by-property.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-022",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-023",
@@ -4680,8 +5520,18 @@
       "statement": "Headers and Footers are separate from Body but reuse supported block and inline content. Each optional headers/footers container contains zero to four variants: default, first-page, odd-page, even-page. A variant MUST occur at most once per Section.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-023",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-024",
@@ -4690,8 +5540,18 @@
       "statement": "A header/footer has required variant and optional link-to-previous (default false). When link-to-previous=true, it MUST contain no local content, the Section MUST NOT be the first Section, and the immediately preceding Section MUST have the same variant in the corresponding header/footer container. When false or omitted, the region uses its own content; it does not implicitly inherit.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-024",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-025",
@@ -4712,7 +5572,17 @@
           "reviewNote": "The parent requirement covers the full footnote content model. This assertion enforces only the prohibition on nested footnote references; the remaining constraints are not claimed by this mapping."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-025",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -4722,8 +5592,18 @@
       "statement": "bibliography is a generated block with required style and optional title. It MUST NOT serialize generated bibliography entries as authoritative source content. Its entries are regenerated from citation-sources and in-text citations.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-026",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-027",
@@ -4732,8 +5612,18 @@
       "statement": "table-of-contents is a generated block with optional title, min-level (default 1), max-level (default 6), show-page-numbers (default true), hyperlinks (default true), and style-ref. It is generated from eligible headings. index is a generated block with optional title, locale, and style-ref; it is generated from explicit index-entry markers. Generated TOC, index, bibliography, and page numbers are derived output and MUST be refreshed from canonical source rather than treated as fixed authored page data.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-027",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-028",
@@ -4742,8 +5632,18 @@
       "statement": "The namespace URI of each extension child MUST be declared in core:extensions. Extension content MUST remain at its original extension point and preserve namespace URI, element/attribute names and values, significant text, child order, comments, processing instructions, and CDATA character content. Prefixes and insignificant whitespace may change only when semantics are unchanged. If a reader/writer cannot guarantee semantic preservation, it MUST refuse a potentially lossy save. Unknown content is never permission to discard data.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-028",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-029",
@@ -4752,8 +5652,18 @@
       "statement": "Foreign attributes from declared extensions may appear on Document elements. An implementation MUST preserve them even when it does not interpret them.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-029",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-030",
@@ -4762,8 +5672,18 @@
       "statement": "Stable Document diagnostics are registered in the public Error Code Registry. A validation report identifies the stable code, severity, message, and affected element/location. A missing asset or broken reference is retained in source and reported. Validation MUST NOT fetch external hyperlinks or assets.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-030",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-031",
@@ -4772,8 +5692,18 @@
       "statement": "Document versioning is independent of Core and Spreadsheet. A reader MUST verify the root core-version-range and the Document format-version before editing. A newer unsupported major, invalid version, or unsatisfied Core range prevents editing. A compatible older Document may be saved without changing format-version or introducing unsupported constructs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-031",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-DOC-033",
@@ -4782,13 +5712,46 @@
       "statement": "A conforming Formora Document file MUST use the `.fdocument` extension. Files with the former `.fdoc` extension are unsupported and MUST NOT be opened, imported, converted, renamed, or migrated as Formora Documents. No backward-compatibility path is defined.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-DOC-033",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/document/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-SPREADSHEET-033",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 131,
+      "statement": "A conforming Spreadsheet 1.0.0 producer MUST omit the reserved `styles` and `rules` containers. Named styles, style references/inheritance, conditional formatting, charts, and pivot tables are not defined as native Spreadsheet 1.0.0 structures and MUST NOT be generated.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [
+        {
+          "requirementId": "REQ-SPREADSHEET-033",
+          "code": "SHEET-FORMAT-001",
+          "requirementFragment": "Spreadsheet 1.0.0 MUST omit reserved styles and rules containers; named styles and conditional formatting are not supported.",
+          "scope": "complete",
+          "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+          "testPaths": [
+            "conformance/spreadsheet/invalid-reserved-styles.fspreadsheet",
+            "tools/test_spreadsheet_schematron.py"
+          ],
+          "reviewNote": "The Sheet contract assertion rejects either reserved container. The focused negative test independently inserts each container and verifies the stable diagnostic."
+        }
+      ],
       "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "mappingStatus": "reviewed-complete"
     },
     {
       "id": "REQ-SPREADSHEET-001",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 130,
+      "line": 147,
       "statement": ": A `.fspreadsheet` file MUST contain exactly one `spreadsheet` root in `urn:formora:spreadsheet:1`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4805,13 +5768,23 @@
           "reviewNote": "The assertion checks the declared format-version only. It does not establish the root expanded name or file-extension/namespace pairing."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-SPREADSHEET-002",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 131,
+      "line": 148,
       "statement": ": A Spreadsheet MUST contain one or more Sheets with unique stable IDs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4839,13 +5812,23 @@
           "reviewNote": "The assertion checks addressable-ID uniqueness within Spreadsheet scope only; it does not establish the minimum Sheet count or all stable-ID semantics."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-SPREADSHEET-003",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 132,
+      "line": 149,
       "statement": ": Every Sheet MUST declare at least one Table and exactly one matching data container.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4872,13 +5855,23 @@
           "reviewNote": "The assertion checks that a Sheet declares at least one Table only; it does not establish the container pairing/order clauses."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-SPREADSHEET-004",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 133,
+      "line": 150,
       "statement": ": Every Sheet MUST declare at least one Grid View.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4901,7 +5894,7 @@
     {
       "id": "REQ-SPREADSHEET-005",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 134,
+      "line": 151,
       "statement": ": A reference Field MUST identify its target Sheet, Table, and display Field by stable IDs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4917,33 +5910,63 @@
           "reviewNote": "The assertion checks the reference Field target Sheet/Table/display Field declarations only; it does not prove stable-ID semantics or that those targets resolve."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-005",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-SPREADSHEET-006",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 135,
+      "line": 152,
       "statement": ": A reference value MUST identify a Record in its declared target Table.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-006",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-007",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 136,
+      "line": 153,
       "statement": ": Reference dropdown choices MUST be derived from current target records and MUST NOT be stored as a copied option snapshot.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-007",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-008",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 137,
+      "line": 154,
       "statement": ": Cross-Sheet references MUST resolve only within the containing Spreadsheet.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4961,13 +5984,23 @@
           "reviewNote": "The assertion checks that the target Sheet is scoped to the containing Spreadsheet only; it does not prove the full target Table/display Field resolution contract."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-008",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-SPREADSHEET-009",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 138,
+      "line": 155,
       "statement": ": Deletion of a referenced Record MUST follow the declared `restrict` or `clear` policy and MUST NOT silently retarget references.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4983,218 +6016,438 @@
           "reviewNote": "The assertion restricts on-delete values to restrict or clear only; it does not prove atomic deletion, no partial mutation, or no silent retargeting at runtime."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-009",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-SPREADSHEET-010",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 139,
+      "line": 156,
       "statement": ": Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-010",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-013",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 141,
+      "line": 158,
       "statement": ": A Field or Value MUST contain no more than one `format` element.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-013",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-014",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 142,
+      "line": 159,
       "statement": ": Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-014",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-015",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 143,
+      "line": 160,
       "statement": ": Formatting metadata MUST NOT alter canonical stored values.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-015",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-016",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 144,
+      "line": 161,
       "statement": ": Type-specific formatting properties MUST be valid for the referenced Field type and MUST use the defined 1.0 value ranges/enumerations.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-016",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-017",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 145,
+      "line": 162,
       "statement": ": A writer MUST reject deletion atomically when any incoming reference uses `restrict`, leaving all references unchanged.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-017",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-018",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 146,
+      "line": 163,
       "statement": ": A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-018",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-019",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 147,
+      "line": 164,
       "statement": ": A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-019",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-020",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 148,
+      "line": 165,
       "statement": ": A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-020",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-021",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 149,
+      "line": 166,
       "statement": ": A formula value MUST store its formula source separately from any cached calculated result.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-021",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-022",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 150,
+      "line": 167,
       "statement": ": A formula MUST be stored only in a Value whose owning Field is marked `computed=\"true\"`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-022",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-023",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 151,
+      "line": 168,
       "statement": ": Formula source MUST use the leading `=` and Google Sheets-style A1 syntax defined by Formula Language 1.0.0.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-023",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-024",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 152,
+      "line": 169,
       "statement": ": Same-Sheet A1 references MUST resolve against the formula cell's containing Table using Field declaration order and Record order.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-024",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-025",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 153,
+      "line": 170,
       "statement": ": A Sheet targeted by a cross-Sheet A1 formula MUST identify its target Grid View using `formula-view-ref`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-025",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-026",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 154,
+      "line": 171,
       "statement": ": Cross-Sheet formulas MUST resolve only within the containing Spreadsheet.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-026",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-027",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 155,
+      "line": 172,
       "statement": ": Formula structural edits MUST adjust affected references to preserve logical cell identity or reject the edit atomically.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-027",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-028",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 156,
+      "line": 173,
       "statement": ": Formula evaluation MUST be deterministic and MUST NOT execute formula source as host-language code.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-028",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-029",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 157,
+      "line": 174,
       "statement": ": Formula dependencies MUST be recalculated when an input changes, and circular dependencies MUST produce a defined formula error.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-029",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-030",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 158,
+      "line": 175,
       "statement": ": Formula functions MUST be limited to the explicitly supported catalog; unsupported functions MUST NOT be approximated.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-030",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-031",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 159,
+      "line": 176,
       "statement": ": Formula parsing and evaluation MUST be locale-independent.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-031",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-SPREADSHEET-032",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 160,
+      "line": 177,
       "statement": ": A cached formula result MUST be treated as non-authoritative and recalculated when stale or invalid.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-SPREADSHEET-032",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "extensions/spreadsheet/1.0.0/specification.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-001",
@@ -5203,8 +6456,18 @@
       "statement": "A Validation Report is a machine-readable record of the checks performed on one source document or calculation request. Consumers MUST make decisions using status, stage status, diagnostic code, and severity. Human-readable message text is explanatory and MAY be localized.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-001",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-002",
@@ -5225,7 +6488,17 @@
           "reviewNote": "The assertion verifies the UTC-offset clause for generated-at. It does not cover the other report identity and processor metadata clauses in the parent requirement."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-002",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -5258,7 +6531,17 @@
           "reviewNote": "The assertion verifies issue-to-stage referential integrity, one part of the stage contract; it does not cover stage vocabulary or uniqueness."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-003",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -5268,8 +6551,18 @@
       "statement": "- severity: error, warning, or info; MUST match the registry entry.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-004",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-005",
@@ -5300,8 +6593,18 @@
       "statement": "- custom permits an implementation-defined stage set, but MUST accurately mark required and skipped stages.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-006",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-007",
@@ -5322,7 +6625,17 @@
           "reviewNote": "The assertion verifies the matching informational issue for skipped optional stages. Required-stage omission, skipped required stages, and resulting indeterminate status are additional clauses not covered by this assertion."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-007",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -5344,7 +6657,17 @@
           "reviewNote": "The assertion verifies that the profile declares its required stages. It does not establish that a particular read, write, or calculation report actually ran every required stage."
         }
       ],
-      "reviewedDispositions": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-008",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "The reviewed mapping for this requirement is intentionally partial and covers only its exact mapped fragment. The remaining requirement clauses are retained as normative consumer/producer obligations; this disposition does not claim complete validator or independent Reader/Writer conformance. Add direct implementation and round-trip evidence before claiming normative release readiness."
+        }
+      ],
       "mappingStatus": "reviewed-partial"
     },
     {
@@ -5354,8 +6677,18 @@
       "statement": "- error: the affected operation MUST NOT claim conformance or commit the affected invalid change. An error does not necessarily prevent a safe read-only display.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-009",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-010",
@@ -5364,8 +6697,18 @@
       "statement": "- warning: does not automatically block reading or saving; the condition MUST be surfaced to the caller. A specific normative rule MAY require explicit confirmation.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-010",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-011",
@@ -5374,8 +6717,18 @@
       "statement": "- info: informational only and MUST NOT block an operation.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-011",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-012",
@@ -5384,8 +6737,18 @@
       "statement": "A validator MUST use the stable registered code and severity, never parse message strings for control flow. A code's meaning is immutable. Deprecated codes remain recognizable for old reports but MUST NOT be emitted by a current validator; retired codes MUST NOT be emitted or accepted as active diagnostics.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-012",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-013",
@@ -5394,8 +6757,18 @@
       "statement": "If secure parsing fails, later stages MAY be recorded as skipped. If a required schema, processor capability, or preservation-capable Writer is unavailable, the report MUST identify the unavailable stage and MUST NOT claim valid. A write profile MUST fail safely when semantic preservation of unknown content cannot be guaranteed.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-013",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-REPORT-014",
@@ -5404,15 +6777,25 @@
       "statement": "A conforming report MUST validate against the XSD and Schematron, use registered diagnostic codes with matching severity, satisfy profile-stage requirements, and have consistent status and summary counts. The reference Python emitter is tools/validation_report.py; it builds reports from stage outcomes and registered diagnostics. The public report fixtures and tests cover valid, invalid, and indeterminate outcomes.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-REPORT-014",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "validation/reports/validation-report.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "No direct stable diagnostic mapping is claimed for this requirement. It remains a normative authoring, preservation, or consumer behavior obligation. This disposition records that repository validation does not prove consumer behavior; implementation and independent conformance evidence remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     }
   ],
   "normativeInventory": [
     {
       "source": "core/1.0.0/specification.md",
       "requirementIdCount": 75,
-      "normativeKeywordOccurrences": 131
+      "normativeKeywordOccurrences": 135
     },
     {
       "source": "extensions/document/1.0.0/specification.md",
@@ -5421,8 +6804,8 @@
     },
     {
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "requirementIdCount": 30,
-      "normativeKeywordOccurrences": 40
+      "requirementIdCount": 31,
+      "normativeKeywordOccurrences": 46
     },
     {
       "source": "validation/reports/validation-report.md",

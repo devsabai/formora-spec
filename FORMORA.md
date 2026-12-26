@@ -2,6 +2,8 @@
 
 This file is the starting point for any AI system, developer, or tool that needs to read, create, validate, or edit current Formora XML files.
 
+For a step-by-step file creation and safe-editing workflow, read [AI File-Authoring Guide](AI-AUTHORING-GUIDE.md) alongside the normative specifications.
+
 ## 1. No Formora runtime or Python environment is required
 
 Formora files are standalone XML. The XML file is the canonical source of truth. An AI consumer does not need the Formora application, an API, SDK, MCP server, plugin, service, account, Python interpreter, or repository-maintainer toolchain.

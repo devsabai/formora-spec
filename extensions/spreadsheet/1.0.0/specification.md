@@ -95,11 +95,24 @@ The initial format attributes are:
 - `number-decimals`: integer from 0 through 10; valid only for `integer` and `decimal` Fields.
 - `date-pattern`: `iso`, `dmy-slash`, `mdy-slash`, `d-mmm-yyyy`, or `mmm-d-yyyy`; valid only for `date` and `date-time` Fields.
 
-For Value-level formatting, the referenced Field determines which type-specific properties are permitted. Unspecified Value properties inherit the Field's format. There is no style inheritance chain or executable formatting expression in this initial contract.
+For Value-level formatting, the referenced Field determines which type-specific properties are permitted. Unspecified Value properties inherit the Field's format. The precedence is therefore: renderer defaults, Field `format`, then Value `format` properties explicitly present. A Value-level property replaces the same Field-level property; omitted properties continue to inherit. There is no named-style reference, parent-style chain, theme, or executable formatting expression in this contract.
 
 `date` values are stored as ISO 8601 calendar dates regardless of display pattern. A Formora UI may provide a date picker for `date` Fields; the picker interaction is not serialized as a separate object. Time-zone and locale presentation must not rewrite the stored date.
 
-The initial scope focuses on ordinary tabular editing, basic field/cell formatting, dropdowns, and practical date display. Charts and pivot tables are explicitly deferred and are not part of Spreadsheet 1.0.0. Advanced spreadsheet analytics and automation are also excluded.
+#### 6.1.1 Spreadsheet 1.0.0 formatting scope
+
+The supported formatting model in Spreadsheet 1.0.0 is limited to the `format` attributes listed above, attached directly to a Field or Value. Producers MUST NOT emit named style definitions, style references, style inheritance chains, themes, or conditional-formatting rules. Consumers MUST NOT infer formatting semantics from undocumented children of the optional `styles` or `rules` containers; those containers are reserved and MUST be omitted in conforming 1.0.0 files. An implementation encountering such content must treat it as unsupported content and follow the Core extension/preservation rules; it must not silently discard or reinterpret it.
+
+The following features are explicitly outside the Spreadsheet 1.0.0 authoring contract and MUST NOT be generated as native Spreadsheet structures:
+
+- Conditional formatting, including formula-driven rules and rule-priority evaluation.
+- Charts and chart data-series/source bindings.
+- Pivot tables, pivot dimensions, aggregations, and calculated measures.
+- Macros, scripts, external data connections, and spreadsheet automation.
+
+These exclusions are deliberate scope boundaries, not implied support through the XSD's permissive extension points. A producer that needs one of these features must report that the current format version does not define it. A consumer may preserve opaque optional extension content only when the Core preservation contract can be met; unsupported required extensions make the file non-editable.
+
+The initial scope focuses on ordinary tabular editing, basic field/cell formatting, dropdowns, formulas, and practical date display. Advanced spreadsheet presentation, analytics, and automation are deferred to a future format decision.
 
 ## 6.2 Formulas
 
@@ -112,6 +125,10 @@ The formula language uses familiar Google Sheets A1 references, including ranges
 A1 coordinates map to the containing Table's Field declaration order and Record order. Because a Sheet may contain multiple Tables, a Sheet targeted by a cross-Sheet formula MUST identify one Grid View through `formula-view-ref`; that View's Table supplies the target Sheet's cross-Sheet A1 address space. Formula structural edits MUST adjust references to preserve logical cell identity or fail atomically.
 
 Formula evaluation is deterministic, safe, locale-independent, and performed without executing formula text as host-language code. The initial supported function catalog is explicit; unknown functions produce a defined formula error rather than an approximation. External workbooks, network functions, macros, Apps Script, add-ons, and custom functions are outside this contract.
+
+### 6.3 Formatting and advanced-feature scope requirements
+
+**REQ-SPREADSHEET-033** A conforming Spreadsheet 1.0.0 producer MUST omit the reserved `styles` and `rules` containers. Named styles, style references/inheritance, conditional formatting, charts, and pivot tables are not defined as native Spreadsheet 1.0.0 structures and MUST NOT be generated.
 
 ## 7. Validation and safety
 

@@ -2,8 +2,10 @@ import contextlib
 import io
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
+import validate_repo
 from validate_repo import ROOT, extension_root_matches, parse
 
 
@@ -58,6 +60,50 @@ class XmlProfileTests(unittest.TestCase):
         ))
         self.assertTrue(extension_root_matches(Path("sample.fdocument"), tree.getroot()))
         self.assertFalse(extension_root_matches(Path("sample.fspreadsheet"), tree.getroot()))
+
+    def test_external_entities_are_not_resolved(self):
+        secret = self.path.parent / "external-secret.txt"
+        secret.write_text("FORMORA_EXTERNAL_ENTITY_MUST_NOT_APPEAR", encoding="utf-8")
+        content = (
+            b'<?xml version="1.0" encoding="UTF-8"?>'
+            b'<!DOCTYPE document [<!ENTITY xxe SYSTEM "' + secret.as_uri().encode("ascii") + b'">]>'
+            b'<document>&xxe;</document>'
+        )
+        tree = parse(self.write(content))
+        self.assertNotIn("FORMORA_EXTERNAL_ENTITY_MUST_NOT_APPEAR", "".join(tree.getroot().itertext()))
+
+    def test_xinclude_is_not_processed_implicitly(self):
+        secret = self.path.parent / "xinclude-secret.txt"
+        secret.write_text("FORMORA_XINCLUDE_MUST_NOT_APPEAR", encoding="utf-8")
+        content = (
+            b'<?xml version="1.0" encoding="UTF-8"?>'
+            b'<document xmlns:xi="http://www.w3.org/2001/XInclude">'
+            b'<xi:include href="' + secret.as_uri().encode("ascii") + b'" parse="text"/>'
+            b'</document>'
+        )
+        tree = parse(self.write(content))
+        self.assertEqual(tree.getroot()[0].tag, "{http://www.w3.org/2001/XInclude}include")
+        self.assertNotIn("FORMORA_XINCLUDE_MUST_NOT_APPEAR", "".join(tree.getroot().itertext()))
+
+    def test_reference_validator_enforces_input_size_limit(self):
+        content = b'<?xml version="1.0" encoding="UTF-8"?><document />'
+        with patch.object(validate_repo, "MAX_XML_BYTES", 8):
+            self.assert_parse_fails(content)
+
+    def test_reference_validator_enforces_nesting_depth_limit(self):
+        content = b'<?xml version="1.0" encoding="UTF-8"?><a><b><c/></b></a>'
+        with patch.object(validate_repo, "MAX_XML_DEPTH", 2):
+            self.assert_parse_fails(content)
+
+    def test_reference_validator_enforces_node_count_limit(self):
+        content = b'<?xml version="1.0" encoding="UTF-8"?><a><b/><c/></a>'
+        with patch.object(validate_repo, "MAX_XML_NODES", 2):
+            self.assert_parse_fails(content)
+
+    def test_reference_validator_enforces_attribute_count_limit(self):
+        content = b'<?xml version="1.0" encoding="UTF-8"?><a x="1" y="2" z="3"/>'
+        with patch.object(validate_repo, "MAX_XML_ATTRIBUTES_PER_ELEMENT", 2):
+            self.assert_parse_fails(content)
 
 
 if __name__ == "__main__":

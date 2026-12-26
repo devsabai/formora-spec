@@ -877,72 +877,89 @@
     {
       "code": "SHEET-DATA-001",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet data does not contain exactly one table-data for each table."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-002",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A table reference does not resolve."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-003",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A value does not identify its field."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-004",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A value field reference does not resolve within its owning table."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-005",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A table has duplicate table-data entries."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-006",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A record contains duplicate values for one field."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-007",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A Sheet value does not conform to its declared Field type lexical and structural rules."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-008",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A required Field is absent, null, or empty in a Record."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-009",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A unique Field contains duplicate non-Blank values in its Table."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-DATA-010",
       "severity": "error",
+      "status": "retired",
+      "owner": "sheet",
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
+    },
+    {
+      "code": "SHEET-FORMAT-001",
+      "severity": "error",
       "status": "active",
       "owner": "sheet",
-      "meaning": "A reference Field value does not resolve to a Record in its declared target Table."
+      "meaning": "Spreadsheet 1.0.0 contains reserved styles/rules containers or unsupported formatting structures."
     },
     {
       "code": "SHEET-FORMULA-001",
@@ -1052,135 +1069,154 @@
     {
       "code": "SHEET-ID-001",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet contains duplicate addressable logical identifiers."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-OPTION-001",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Enum option token is missing or duplicated within its field."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-001",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet format version is unsupported or invalid."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-002",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet schema, data, or views container is missing or duplicated."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-003",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet Core metadata/title or extension manifest cardinality is invalid."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-004",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet default-view value is invalid."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-005",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet top-level containers are not in canonical order."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-006",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Root default-view does not match a declared view."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-007",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Core metadata is not positioned before Sheet payload and extension manifest."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-008",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Core extension manifest is not positioned before Sheet payload."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-009",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Optional presentation/analysis containers do not follow views."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-010",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Rules container occurs after analysis or references."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-ROOT-011",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Analysis container occurs after references."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-SCHEMA-001",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet schema contains no table definition."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-SCHEMA-002",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet table names are not unique after case-insensitive normalization."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-SCHEMA-003",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A Sheet table contains no field definitions."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-SCHEMA-004",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Field names are not unique within a table after case-insensitive normalization."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-SCHEMA-005",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A field type is not supported by Sheet 1.0."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-SCHEMA-006",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Table and Field names or formula identifiers are invalid or duplicate after the specified Unicode normalization and case-folding."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-SPREADSHEET-001",
@@ -1402,37 +1438,42 @@
     {
       "code": "SHEET-VIEW-001",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet must contain exactly one Grid view."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-VIEW-002",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "Sheet declares an unsupported view type."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-VIEW-003",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A built-in view type occurs more than once."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-VIEW-004",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "A view table reference does not resolve."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     },
     {
       "code": "SHEET-VIEW-005",
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner": "sheet",
-      "meaning": "The selected default view does not resolve to exactly one declared built-in view."
+      "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
+      "retiredIn": "1.0.0"
     }
   ],
   "registrySchema": "error-codes.schema.json"

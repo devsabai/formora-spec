@@ -97,3 +97,13 @@ For every meaningful product request:
 - Formula Language 1.0.0 and Spreadsheet XML semantics are being added. Formula source and cached result are separate; formula values belong to computed Fields. Cross-Sheet references use a designated Grid View via `formula-view-ref`.
 - The Spec includes formula examples, conformance vectors, semantic tests, and diagnostics. Application has a parser/evaluator foundation, but the XML reader/model, dependency graph, persistence, and actual Sheet Editor integration are still pending.
 - Local semantic/traceability/coverage tests pass (21 tests). Spec GitHub Actions run #56 passed the full validation suite. The local Serena workspace lacks `lxml`; Application tests/typecheck remain unverified because Node.js/pnpm are unavailable on PATH and the private repo workflow endpoint returned 404.
+
+## 2026-12-26 — AI file-authoring readiness work
+
+- Application implementation is intentionally paused. Continue the Specification-only plan in `AI-AUTHORING-READINESS-PLAN.md` until AIR-08 is verified.
+- AI entry point: `FORMORA.md`; detailed authoring workflow: `AI-AUTHORING-GUIDE.md`.
+- Current formats remain `.fdocument` and `.fspreadsheet`; standalone Sheet is not a format. Spreadsheet 1.0.0 defines formula and basic direct Field/Value formatting; named styles, conditional formatting, charts, and pivot tables are explicitly excluded from authoring.
+- Retired 34 diagnostics from the former standalone Sheet format. Current registry has 205 codes: 165 covered, 4 pending consumer implementation evidence, and 36 retired/deprecated (34 retired legacy Sheet + 2 deprecated historical codes).
+- Requirement inventory has 152 unique requirements. All have an exact complete assertion mapping or an explicit reviewed disposition; current reviewed evidence is 45 mappings (4 complete, 41 partial) and 148 dispositions. Dispositions do not claim Reader/Writer implementation conformance.
+- Local validation: `PYTHONPATH=tools /tmp/formora-spec-venv/bin/python tools/validate_repo.py` passed; full suite: `PYTHONPATH=tools /tmp/formora-spec-venv/bin/python -m unittest discover -s tools -p 'test_*.py'` passed (128 tests).
+- Remaining before declaring this AI-authoring milestone complete: commit/push this Specification change set and verify the corresponding GitHub Actions run. Preservation round-trip still requires a real Reader/Writer harness and remains a normative-release/consumer-implementation gate.

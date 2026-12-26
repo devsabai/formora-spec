@@ -1,0 +1,55 @@
+# AI File-Authoring Readiness Plan
+
+- Goal: make the public Formora Specification sufficient for an independent AI implementation to create, inspect, validate, edit, and preserve `.fdocument` and `.fspreadsheet` files without depending on the Formora Application.
+- Scope: Specification repository only. Do not resume Application implementation until this plan reaches its exit criteria.
+- Compatibility target: current Draft 1.0.0 formats only. The former standalone Sheet format and legacy extensions are out of scope; no backwards-compatibility requirement is introduced.
+
+## Work plan
+
+| ID | Workstream | Status | Exit evidence |
+|---|---|---|---|
+| AIR-01 | Audit the complete authoring surface and establish a gap register | Complete | Every normative format feature, XML construct, semantic rule, diagnostic, example, and test has an owner/status. |
+| AIR-02 | Complete Spreadsheet formatting contracts | Complete — 1.0.0 scope clarified | Normative styles, inheritance, number/date formats, conditional formatting, targets, precedence, and invalid cases are specified and validated. |
+| AIR-03 | Decide and specify Charts and Pivot Tables for Draft 1.0.0 | Complete — explicitly deferred | Either complete normative contracts and conformance evidence, or explicit, machine-checkable deferral with preservation/unknown-extension behavior. |
+| AIR-04 | Close Core, Document, Spreadsheet and Validation Report traceability | Complete — every requirement reviewed or explicitly dispositioned | Every requirement has exact rule/code/test evidence or an explicit reviewed disposition; no unreviewed candidate links. |
+| AIR-05 | Complete authoring and preservation guidance | Complete — conservative create/edit workflow documented | AI authoring guide defines create/read/edit/save workflows, IDs/references, unknown content, deterministic output, formula caches, and safe edit boundaries. |
+| AIR-06 | Verify XML security and format-level round-trip expectations | Complete at specification/tooling level — security/resource tests pass; real Reader/Writer round-trip remains a consumer implementation gate | Parser profile, adversarial vectors, preservation requirements, and independent testable round-trip expectations are explicit. |
+| AIR-07 | Complete conformance fixtures and validation entry points | Complete — 128 tests and repository validation pass locally | Positive/negative fixtures cover the normative surface; a clean checkout can run documented validation and obtain actionable diagnostics. |
+| AIR-08 | Final AI-readiness review and publish | In progress — final audit, commit/push, and CI evidence pending | Readiness checklist passes; indexes/manifests/hashes/docs are synchronized; CI passes; changes committed and pushed. |
+
+## Scope decisions
+
+- `.fdocument` and `.fspreadsheet` are the only current file formats in scope.
+- A `.fspreadsheet` is a workbook containing one or more Sheets; a Sheet is not a standalone file format.
+- Formula syntax follows the specified Google Sheets-style A1 model and the published supported-function catalog. Unsupported functions must be identified, not guessed or silently rewritten.
+- Charts and Pivot Tables must not be assumed supported merely because a generic XML extension point exists. AIR-03 must record an explicit product-scope decision and normative behavior for deferred content.
+- The target is authoring interoperability, not implementation of the Formora UI. A third-party AI must be able to create a valid file using the published contract and validation tools.
+
+## Definition of ready for independent AI authoring
+
+1. All normative requirements map to authoritative specification text, schema/semantic rule, stable diagnostic where applicable, and positive/negative test evidence or an explicit reviewed disposition.
+2. XML structures, namespaces, ordering, cardinality, references, value types, defaults, and edit/preservation behavior are unambiguous.
+3. AI-facing instructions explain how to create a new file and safely modify an existing file without losing unsupported content.
+4. Formula behavior, cached values, recalculation expectations, and unsupported-function behavior are testable.
+5. Security and resource limits for reading untrusted XML are documented and have adversarial tests.
+6. Examples and conformance fixtures cover the features claimed as supported; deferred features are clearly and consistently marked.
+7. Repository validation and CI pass from the documented commands; release readiness is not claimed solely from documentation review.
+
+## Progress log
+
+### 2026-12-26 — Scope and authoring baseline
+
+- Completed the format-surface audit and recorded the remaining readiness gaps.
+- Clarified Spreadsheet 1.0.0 formatting: direct Field/Value formatting only; named styles, inheritance chains, and conditional formatting are not authorable in this version.
+- Confirmed Charts and Pivot Tables are explicitly deferred from Spreadsheet 1.0.0; no guessed XML structures may be generated.
+- Added `AI-AUTHORING-GUIDE.md` and linked it from `FORMORA.md` with create/edit/validate/preservation workflow guidance.
+- Strengthened the reference XML validator with finite input/depth/node/attribute limits, DTD/entity/network protections, and no implicit XInclude processing; added focused security/resource-limit tests. Local execution remains blocked by missing `lxml`, so CI evidence is still required.
+- Completed the requirement audit: 152 requirements now have an exact complete mapping or an explicit reviewed disposition. Current evidence is 45 exact assertion mappings (4 complete, 41 partial) and 148 dispositions; dispositions explicitly do not claim consumer implementation or independent conformance.
+- Retired 34 diagnostics from the former standalone Sheet format; current Spreadsheet 1.0.0 diagnostics no longer advertise those identifiers.
+- Repository validator passed and all 128 unit tests passed in the temporary dependency environment. A real preservation Reader/Writer round-trip remains intentionally outside this Specification-only milestone and must be proven by consumer implementations.
+
+### 2026-12-26 — Plan established
+
+- Confirmed Formula Language baseline and formula XML contract are present.
+- Confirmed open specification gaps: Spreadsheet styles/conditional formatting; chart/pivot scope; incomplete requirement-to-rule-code-test semantic review; preservation round-trip and XML security evidence; no independent implementation evidence.
+- Application work is intentionally paused until AIR-08 passes.
