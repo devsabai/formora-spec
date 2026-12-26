@@ -6,7 +6,7 @@
 - Retired artifact: standalone Sheet Extension 1.0.0 (`urn:formora:sheet:1`); historical only, not a current release candidate.
 - Repository baseline: `3a53e8a` on `main`.
 - Local verification on this baseline: **150 unit tests passed** and the full repository validator passed using `/tmp/formora-spec-venv/bin/python`.
-- CI evidence for the exact baseline commit: **not yet recorded/verified**. Earlier CI runs do not establish CI success for this commit.
+- CI evidence: GitHub Actions Run #45 completed successfully for code/test commit `3a53e8af3bd12fac650f67e571790499af64ff84` (push event). Later documentation-only commits have not been independently re-run in CI.
 
 ## Product and format policy
 
@@ -45,7 +45,7 @@ Executed against the code/test baseline `e312c8c`; documentation and reviewed-re
 - Repository validator: **passed** using `/tmp/formora-spec-venv/bin/python tools/validate_repo.py`.
 - Validator result: index, JSON Schema/registry/coverage, 31 XML-family files, five XSDs, five Schematron sets, Validation Reports, and positive/negative fixtures passed.
 - The validator explicitly notes that Preservation round-trip behavior still requires a real Reader/Writer implementation harness.
-- CI has not yet been confirmed for exact commit `3a53e8a`; local verification must not be represented as CI success.
+- GitHub Actions Run #45 passed for exact code/test commit `3a53e8a`; the subsequent documentation-only handoff/readiness commit is not a new code/test baseline.
 
 ## Requirement and diagnostic evidence
 

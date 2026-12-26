@@ -66,7 +66,7 @@ For every meaningful product request:
 - `RELEASE-READINESS.md` is the current release-gate and evidence summary.
 - `WP-4-PLAN.md` is the active detailed plan for Validation and Diagnostics completion.
 - `validation/rules/requirement-traceability-audit.md` explains the current traceability evidence and remaining review work.
-- At code/test baseline `3a53e8a`, local verification reports 150 unit tests passing and the full repository validator passing in `/tmp/formora-spec-venv`.
+- At code/test baseline `3a53e8a`, local verification reports 150 unit tests passing and the full repository validator passing in `/tmp/formora-spec-venv`; GitHub Actions Run #45 passed for the exact commit SHA `3a53e8af3bd12fac650f67e571790499af64ff84`. Later documentation-only commits have not been rerun in CI.
 - The current traceability inventory contains 151 requirement IDs. There are 44 reviewed assertion mappings (3 complete, 41 partial) and 23 reviewed dispositions (7 verified checks, 3 partial checks, 2 implementation-pending items, and 11 not-applicable retired standalone Sheet requirements).
 - Exactly 50 of 151 requirements have an explicit reviewed mapping or disposition; 101 remain under semantic review. The audit remains incomplete and family-prefix candidate links remain unverified.
 - Diagnostic coverage contains 195 registered codes: 189 covered, 4 pending preservation/security, and 2 deprecated. No positive-only or implemented-untested codes remain.
