@@ -1,6 +1,6 @@
 # Spreadsheet Formula Implementation Plan
 
-- Status: **In progress — requirements and architecture discovery**
+- Status: **In progress — Specification baseline validated; Application integration pending**
 - Product scope: formulas in Sheets contained by the current `.fspreadsheet` Spreadsheet format.
 - Exclusions: the former standalone Sheet format; legacy extensions/import compatibility.
 
@@ -18,17 +18,17 @@ A range is written with a colon: `SUM(A1:A10)`. The expression `SUM(A1+A10)` is 
 | FML-02 | Define A1 cell identity and formula reference semantics over the current data model | **Complete** | Normative mapping of Sheet + Grid/Table + row/column coordinates to stable Record/Field identities; insertion, deletion, reorder, and multiple-table behavior. |
 | FML-03 | Define Google Sheets-compatible formula grammar and evaluation semantics | **Complete — initial baseline** | Operators, precedence, literals, ranges, absolute/mixed references, Sheet names, locale-independent parsing, errors, and dependency/cycle behavior. |
 | FML-04 | Define supported function catalog and compatibility policy | **Complete — initial function subset; expand compatibly** | Function catalog grouped by category; exact behavior and argument rules; explicit handling of unsupported functions. |
-| FML-05 | Update Spreadsheet Spec, XML schema/semantic validation, examples, diagnostics, and conformance vectors | In progress — contract, fixtures, diagnostics, traceability added; full validation pending | Formula storage and cached-result contract, normative requirements, tests and generated traceability. |
+| FML-05 | Update Spreadsheet Spec, XML schema/semantic validation, examples, diagnostics, and conformance vectors | **Complete — GitHub Actions validation run #56 passed** | Formula storage and cached-result contract, normative requirements, tests and generated traceability. |
 | FML-06 | Implement parser/evaluator and dependency recalculation in Formora | Pending | Safe deterministic formula engine; no dynamic code execution; dependency graph and circular-reference handling. |
 | FML-07 | Implement XML reader/writer and Sheet Editor formula UX | Pending | Formula bar/input, displayed calculated values, error display, editing and persistence. |
-| FML-08 | Cross-repository conformance, tests, docs, CI, commit and push | Pending | Application and Spec agree; all required checks pass; scoped commits pushed. |
+| FML-08 | Cross-repository conformance, tests, docs, CI, commit and push | In progress — Spec CI passed; Application integration and validation pending | Application and Spec agree; all required checks pass; scoped commits pushed. |
 
 ## Progress update
 
 - Added the normative Formula Language companion and linked it from the Spreadsheet 1.0.0 contract and spec index.
 - Added XML representation for formula source and cached values, computed Field semantics, formula-view-ref for cross-Sheet A1 context, formula errors, and structural-reference adjustment rules.
 - Added a formula example and conformance vectors, semantic validation, 9 focused semantic tests, Schematron assertions, error-code registry entries, and regenerated requirement/coverage inventories.
-- Local XML/JSON parsing, Python compilation, semantic fixture checks, and the 9 focused semantic tests pass. The full repository suite is currently blocked because this workspace lacks the `lxml` dependency.
+- Local XML/JSON parsing, Python compilation, semantic fixture checks, and the focused semantic/audit tests pass. The full Spec repository suite passed in GitHub Actions run #56; the local workspace itself lacks `lxml`.
 
 ## Design constraints
 
