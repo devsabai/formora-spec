@@ -11,7 +11,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         generated = build()
         self.assertEqual(published, generated)
         self.assertEqual(published["status"], "audit-incomplete")
-        self.assertEqual(len(published["requirements"]), 151)
+        self.assertEqual(len(published["requirements"]), 139)
         self.assertEqual(published["duplicateRequirementIds"], [])
 
     def test_candidate_links_are_explicitly_unverified_and_paths_exist(self):
@@ -61,7 +61,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         requirements = {item["id"]: item for item in published["requirements"]}
         dispositions = reviewed["dispositions"]
         self.assertEqual(published["reviewedDispositionCount"], len(dispositions))
-        self.assertEqual(len(dispositions), 23)
+        self.assertEqual(len(dispositions), 12)
         for disposition in dispositions:
             requirement = requirements[disposition["requirementId"]]
             self.assertIn(disposition, requirement["reviewedDispositions"])
@@ -85,9 +85,6 @@ class RequirementTraceabilityTests(unittest.TestCase):
         self.assertEqual(by_id["REQ-CORE-VERSION-003"]["status"], "partial-conformance-check")
         self.assertEqual(by_id["REQ-CORE-VERSION-004"]["status"], "verified-conformance-check")
         self.assertEqual(by_id["REQ-CORE-VERSION-005"]["status"], "verified-conformance-check")
-        retired_sheet = {key: value for key, value in by_id.items() if key.startswith("REQ-SHEET-")}
-        self.assertEqual(len(retired_sheet), 11)
-        self.assertTrue(all(item["status"] == "not-applicable" for item in retired_sheet.values()))
 
     def test_core_root_envelope_mappings_distinguish_presence_from_semantic_validation(self):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
@@ -116,8 +113,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
             {
                 "core/1.0.0/specification.md": 75,
                 "extensions/document/1.0.0/specification.md": 32,
-                "extensions/sheet/1.0.0/specification.md": 11,
-                "extensions/spreadsheet/1.0.0/specification.md": 19,
+                "extensions/spreadsheet/1.0.0/specification.md": 18,
                 "validation/reports/validation-report.md": 14,
             },
         )

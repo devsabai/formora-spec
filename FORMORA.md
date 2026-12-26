@@ -17,7 +17,7 @@ Only these file extensions are supported:
 
 Inspect the XML declaration, root expanded name (namespace URI + local name), root `id`, `format-version`, and `core-version-range`. Namespace prefixes are aliases; compare namespace URIs.
 
-Files named `.fdoc` or `.fsheet` are unsupported. Do not open them as Formora files, reinterpret them, rename them, import them, convert them, or attempt compatibility/migration handling. The former single-Sheet vocabulary `urn:formora:sheet:1` is retired. A Sheet is now an element inside a `.fspreadsheet` file, not a standalone file format.
+Files named `.fdoc` are unsupported. Do not open them as Formora files, reinterpret them, rename them, import them, convert them, or attempt compatibility/migration handling. A Sheet exists only as an element inside a `.fspreadsheet` file.
 
 ## 3. Read specifications in this order
 
@@ -28,7 +28,7 @@ Files named `.fdoc` or `.fsheet` are unsupported. Do not open them as Formora fi
 3. Matching XSD and Schematron artifacts, the [Validation Report contract](validation/reports/validation-report.md), the [Error Code Registry](validation/error-codes/error-codes.json), and the [Rule/Diagnostic Coverage Matrix](validation/rules/coverage.json).
 4. [Conformance suite](conformance/README.md) and [examples](examples/README.md).
 
-The machine-readable [spec-index.json](spec-index.json), described by [spec-index.schema.json](spec-index.schema.json), lists versions, namespaces, status and artifact locations. Use only entries with status `draft` or `released` for current format handling. Entries marked `retired` are historical records and MUST NOT be used to recognize or process files.
+The machine-readable [spec-index.json](spec-index.json), described by [spec-index.schema.json](spec-index.schema.json), lists versions, namespaces, status and artifact locations. The index lists only current format families; use entries with status `draft` or `released` for current format handling.
 
 ## 4. Safe editing requirements
 

@@ -48,35 +48,6 @@
       "notes": "Core Document semantics are tested; many individual Schematron assertions still need direct negative vectors."
     },
     {
-      "id": "sheet-formula-language",
-      "title": "Sheet Formula Language",
-      "status": "covered",
-      "artifacts": [
-        "extensions/sheet/1.0.0/formula-language.md",
-        "tools/formula_language.py",
-        "conformance/sheet/formula-vectors.json"
-      ],
-      "testPaths": [
-        "tools/test_formula_language.py"
-      ],
-      "notes": "Grammar, precedence, Decimal arithmetic, standard functions, date/time context, references, errors, and cycle detection are executable."
-    },
-    {
-      "id": "sheet-data-and-views",
-      "title": "Sheet typed data, references, and views",
-      "status": "partial",
-      "artifacts": [
-        "extensions/sheet/1.0.0/specification.md",
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py",
-        "conformance/sheet/semantic-vectors.json"
-      ],
-      "notes": "Typed values, required/unique fields, formula binding/cycles, and default views are tested; style/rule/chart/pivot and several structural assertions remain."
-    },
-    {
       "id": "validation-report-contract",
       "title": "Validation report, status, stages, and severity",
       "status": "partial",
@@ -2613,683 +2584,529 @@
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/sheet/semantic-vectors.json",
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [
-        "conformance/sheet/semantic-vectors.json"
-      ]
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-002",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-003",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-004",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-005",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-006",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-007",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
       "testPaths": [
-        "tools/test_sheet_semantics.py",
         "tools/test_validation_report_builder.py"
       ],
       "directTestPaths": [
-        "tools/test_sheet_semantics.py",
         "tools/test_validation_report_builder.py"
       ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-008",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-009",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-DATA-010",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-FORMULA-001",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-FORMULA-002",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-FORMULA-003",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-FORMULA-004",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-FORMULA-005",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "conformance/sheet/semantic-vectors.json",
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [
-        "conformance/sheet/semantic-vectors.json"
-      ]
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-FORMULA-006",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ID-001",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-OPTION-001",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-001",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-002",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-003",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-004",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-005",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-006",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-007",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-008",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-009",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-010",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-ROOT-011",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-SCHEMA-001",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-SCHEMA-002",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-SCHEMA-003",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-SCHEMA-004",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-SCHEMA-005",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-SCHEMA-006",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-SPREADSHEET-001",
@@ -3900,99 +3717,75 @@
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-VIEW-002",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-VIEW-003",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-VIEW-004",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch",
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_schematron.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     },
     {
       "code": "SHEET-VIEW-005",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "covered",
-      "sourcePaths": [
-        "tools/sheet_semantics.py"
-      ],
-      "testPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
-      "directTestPaths": [
-        "tools/test_sheet_semantics.py"
-      ],
+      "coverageStatus": "pending",
+      "sourcePaths": [],
+      "testPaths": [],
+      "directTestPaths": [],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": []
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
     }
   ]
 }

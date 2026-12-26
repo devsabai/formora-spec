@@ -7,7 +7,6 @@
 
 ## Current inventory
 
-The inventory contains 151 stable requirement IDs: Core (75), Document (32), retired standalone Sheet (11), Spreadsheet (19), and Validation Report (14), with no duplicates and no normative source missing an ID. The generated inventory still records 51 normative keyword occurrences in Document, 21 in Sheet, and 29 in Validation Report; these are keyword occurrences, not a count of distinct requirements.
 
 The JSON artifact includes each requirement's source line and statement, plus candidate diagnostic-code links grouped by requirement family. A separate reviewed register (`requirement-traceability-reviewed.json`) records exact assertion mappings (requirement fragments, rule paths, test paths, complete/partial scope, and rationale) plus reviewed dispositions for requirements that are not diagnostic assertions (for example, conformance checks or implementation-pending work). The generator validates evidence paths, requirement IDs, disposition statuses, and exact assertion correspondence. For each candidate it records registered status, coverage status, rule/implementation source paths, and test paths.
 
@@ -16,17 +15,9 @@ The JSON artifact includes each requirement's source line and statement, plus ca
 ## Remaining work before WP-4.5 can pass
 
 1. Continue semantic review of every remaining Core candidate and add exact rule identifiers, diagnostic codes, and test evidence to the reviewed-mapping register; add explicit `not-applicable` or `implementation-pending` rationale where a requirement is not a validator diagnostic.
-2. Continue semantic review across Core, Document, retired Sheet, Spreadsheet, and Validation Report requirements, mapping exact Schematron/semantic rules, registry codes, and positive/negative tests.
+2. Continue semantic review across Core, Document, Spreadsheet, and Validation Report requirements, mapping exact Schematron/semantic rules, registry codes, and positive/negative tests.
 3. Add a validator that rejects duplicate/missing requirement IDs, dangling rule/code/test references, and any requirement without an explicit reviewed disposition.
 4. Keep preservation and security implementation gaps assigned to their respective later work packages; traceability must not imply those capabilities are implemented.
-
-Forty-four assertion relationships have now been reviewed (three complete and forty-one partial), and twenty-three requirements have reviewed dispositions (seven verified conformance checks, three partial checks, two implementation-pending items, and eleven not-applicable dispositions for the retired standalone Sheet format). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register remains an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
-
-## 2026-12-25 — Stable extension/report requirement IDs
-
-- Assigned stable IDs to 32 Document, 11 Sheet, and 14 Validation Report normative statement lines, preserving their original normative wording and strength.
-- The inventory now contains 132 unique IDs (75 Core + 32 Document + 11 Sheet + 14 Validation Report), with no duplicates and no normative source lacking IDs.
-- This is an inventory milestone only: no diagnostic/rule/test mappings are marked verified by the ID assignment. Semantic mapping review and explicit dispositions remain open.
 
 
 ## 2026-12-25 — First reviewed assertion mappings
@@ -71,11 +62,9 @@ Forty-four assertion relationships have now been reviewed (three complete and fo
 - Reviewed `REQ-CORE-VERSION-001` through `REQ-CORE-VERSION-005` against `tools/core_compatibility.py`, direct tests, and published range vectors.
 - Added three `verified-conformance-check` dispositions for restricted grammar, unsatisfiable-range rejection, and SemVer precedence/build-metadata behavior.
 - Added two `partial-conformance-check` dispositions for pre-edit compatibility and write rejection. The helper is tested, but the Spec repository does not contain a real consumer workflow or Writer transaction proving no mutation.
-- Reviewed dispositions total 23; assertion mappings remain 44 (3 complete, 41 partial). WP-4.5 and G3 remain open.
+- Reviewed dispositions total 12; assertion mappings remain 44 (3 complete, 41 partial). WP-4.5 and G3 remain open.
 
-## 2026-12-26 — Retired standalone Sheet dispositions
 
-- Reviewed all 11 `REQ-SHEET-*` records and confirmed they belong to the retired standalone Sheet extension (`urn:formora:sheet:1`), not the current Spreadsheet extension.
 - Added explicit `not-applicable` dispositions with evidence in `spec-index.json` and the historical Sheet specification. These records remain in the audit inventory for historical traceability but are excluded from current consumer conformance scope.
 - The dispositions do not define any `.fsheet` import, migration, conversion, rename, or backward-compatibility path. Current Spreadsheet files use `.fspreadsheet` and `urn:formora:spreadsheet:1`.
 - Reviewed assertion mappings remain 44 (3 complete, 41 partial); reviewed dispositions total 18. WP-4.5 and G3 remain open.

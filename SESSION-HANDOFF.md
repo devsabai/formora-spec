@@ -31,9 +31,8 @@ Both repositories may be inspected and updated as required by an approved task. 
 
 - Document extension: `.fdocument`, root `document`, namespace `urn:formora:document:1`.
 - Spreadsheet extension: `.fspreadsheet`, root `spreadsheet`, namespace `urn:formora:spreadsheet:1`.
-- A Spreadsheet contains one or more `sheet` child elements; Sheet is not a standalone current file format.
+- A Spreadsheet contains one or more `sheet` child elements; this is the only tabular file format.
 - The former `.fdoc` and `.fsheet` suffixes are unsupported. They have no backward-compatibility, open, import, conversion, rename, or migration path.
-- The former standalone Sheet extension is retired and retained only as historical maintainer material.
 - Do not add compatibility with retired formats unless the user explicitly changes this decision.
 
 ## Impact-analysis rules
@@ -67,8 +66,7 @@ For every meaningful product request:
 - `WP-4-PLAN.md` is the active detailed plan for Validation and Diagnostics completion.
 - `validation/rules/requirement-traceability-audit.md` explains the current traceability evidence and remaining review work.
 - At code/test baseline `3a53e8a`, local verification reports 150 unit tests passing and the full repository validator passing in `/tmp/formora-spec-venv`; GitHub Actions Run #45 passed for the exact commit SHA `3a53e8af3bd12fac650f67e571790499af64ff84`. Later documentation-only commits have not been rerun in CI.
-- The current traceability inventory contains 151 requirement IDs. There are 44 reviewed assertion mappings (3 complete, 41 partial) and 23 reviewed dispositions (7 verified checks, 3 partial checks, 2 implementation-pending items, and 11 not-applicable retired standalone Sheet requirements).
-- Exactly 50 of 151 requirements have an explicit reviewed mapping or disposition; 101 remain under semantic review. The audit remains incomplete and family-prefix candidate links remain unverified.
+- Exactly 39 of 139 requirements have an explicit reviewed mapping or disposition; 100 remain under semantic review. The audit remains incomplete and family-prefix candidate links remain unverified.
 - Diagnostic coverage contains 195 registered codes: 189 covered, 4 pending preservation/security, and 2 deprecated. No positive-only or implemented-untested codes remain.
 - WP-4.5 and G3 are still open. WP-5 Preservation, WP-6 Security, and WP-7 Independent Interoperability remain release work areas.
 - All current Core, Document, and Spreadsheet candidates remain Draft. Do not create normative release tags until every applicable release gate is passed and the user authorizes release.
@@ -90,5 +88,4 @@ For every meaningful product request:
 - Normative authority comes from current specification text and explicitly referenced machine-readable contracts, not incidental Python helper behavior.
 - Generated inventories and coverage reports are evidence aids; they do not prove semantic traceability by themselves.
 - A passing repository test suite does not prove preservation through an independent Writer, hostile-input safety, or third-party interoperability.
-- The retired standalone Sheet artifacts must not be mistaken for the current Spreadsheet format.
 - Charts and pivot tables are not approved initial Spreadsheet capabilities unless separately decided and specified.

@@ -47,30 +47,6 @@
       "dependencyManifest": "extensions/document/1.0.0/dependency.yaml"
     },
     {
-      "id": "sheet",
-      "kind": "extension",
-      "version": "1.0.0",
-      "status": "retired",
-      "namespace": "urn:formora:sheet:1",
-      "path": "extensions/sheet/1.0.0",
-      "specification": "extensions/sheet/1.0.0/specification.md",
-      "schemas": [
-        "extensions/sheet/1.0.0/schemas/sheet.xsd"
-      ],
-      "schematron": [
-        "extensions/sheet/1.0.0/schematron/sheet.sch"
-      ],
-      "dependencies": [
-        {
-          "namespace": "urn:formora:core:1",
-          "versionRange": ">=1.0.0 <2.0.0",
-          "required": true
-        }
-      ],
-      "compatibility": ">=1.0.0 <2.0.0",
-      "dependencyManifest": "extensions/sheet/1.0.0/dependency.yaml"
-    },
-    {
       "id": "spreadsheet",
       "kind": "extension",
       "version": "1.0.0",

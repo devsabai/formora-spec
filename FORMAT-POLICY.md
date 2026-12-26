@@ -13,26 +13,20 @@ Formora supports exactly two content-file extensions:
 | Document | `.fdocument` | `document` | `urn:formora:document:1` |
 | Spreadsheet | `.fspreadsheet` | `spreadsheet` | `urn:formora:spreadsheet:1` |
 
-A Spreadsheet contains one or more `sheet` child elements. There is no standalone Sheet file format in the current product model.
+A Spreadsheet contains one or more `sheet` child elements. A Sheet exists only within its containing Spreadsheet; it is not a separate file format.
 
 ## No backward compatibility
 
-The previous suffixes `.fdoc` and `.fsheet` were never used in a released product or published stable format. They are not supported aliases.
+The previous `.fdoc` suffix was never used in a released product or published stable format and is not a supported alias.
 
 Implementations and AI consumers MUST:
 
 - recognize only `.fdocument` and `.fspreadsheet` as Formora content-file extensions;
-- reject `.fdoc` and `.fsheet` as unsupported file types;
+- reject `.fdoc` as an unsupported file type;
 - provide no legacy open, import, conversion, rename, migration, or compatibility path;
 - never infer a current format from an old suffix or from a matching XML root alone.
 
 No backwards-compatibility or migration code is required. This is an intentional pre-release format decision, not a deprecation period.
-
-## Retired standalone Sheet vocabulary
-
-The former standalone Sheet extension (`urn:formora:sheet:1`, root `sheet`, suffix `.fsheet`) is retired. Its specification and test artifacts may remain in this repository as historical maintainer material, but the entry is marked `retired` in [spec-index.json](spec-index.json). AI consumers and current Formora implementations MUST NOT use that entry to recognize, open, create, or migrate files.
-
-In the current Spreadsheet format, a Sheet is an element within the Spreadsheet document and uses the Spreadsheet namespace.
 
 ## AI and maintainer tooling boundary
 

@@ -28,8 +28,6 @@ Program logic MUST use registered code, severity, stage, and status, never local
 - [Core Schematron](../core/1.0.0/schematron/core.sch)
 - [Document XSD](../extensions/document/1.0.0/schemas/document.xsd)
 - [Document Schematron](../extensions/document/1.0.0/schematron/document.sch)
-- [Sheet XSD](../extensions/sheet/1.0.0/schemas/sheet.xsd)
-- [Sheet Schematron](../extensions/sheet/1.0.0/schematron/sheet.sch)
 - [Error Code Registry Guide](error-codes/README.md)
 - [Error Code Registry](error-codes/error-codes.json)
 - [Error Code Registry JSON Schema](error-codes/error-codes.schema.json)

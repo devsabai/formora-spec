@@ -10,7 +10,6 @@ NS = {"sch": "http://purl.oclc.org/dsdl/schematron"}
 SCHEMATRON_PATHS = (
     "core/1.0.0/schematron/core.sch",
     "extensions/document/1.0.0/schematron/document.sch",
-    "extensions/sheet/1.0.0/schematron/sheet.sch",
     "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
     "validation/reports/validation-report.sch",
 )

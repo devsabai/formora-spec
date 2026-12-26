@@ -3,7 +3,7 @@
   "status": "audit-incomplete",
   "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed assertion mappings require exact assertion fragments, rule paths, and test paths. Reviewed dispositions record non-diagnostic conformance evidence, implementation-pending work, or justified non-applicability. Partial mappings do not imply whole-requirement coverage.",
   "reviewedMappingCount": 44,
-  "reviewedDispositionCount": 23,
+  "reviewedDispositionCount": 12,
   "requirements": [
     {
       "id": "REQ-CORE-XML-001",
@@ -4786,237 +4786,6 @@
       "mappingStatus": "no-family-diagnostic-match"
     },
     {
-      "id": "REQ-SHEET-001",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 52,
-      "statement": "A Table MAY declare formula-name, an immutable formula-language identifier matching the Formula Language identifier grammar. If omitted, the display name MUST itself match that grammar and is used as the formula-name. Formula-names are unique case-insensitively within the Sheet and do not change when the display name changes.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-001",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-002",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 63,
-      "statement": "- url and email store text values; validation MUST NOT fetch a URL or send email.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-002",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-003",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 68,
-      "statement": "Field properties include required, description, default, formula, unique, hidden, width, and applicable validation constraints. A default is validated against the Field type and applies only when a new Record is created; it MUST NOT silently backfill existing Records. Formula is permitted only for a calculated Field. A calculated Field MUST NOT contain authoritative stored values in data.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-003",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-004",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 72,
-      "statement": "The data container MUST contain exactly one table-data for every Table in schema, and no undeclared table-data. Each table-data has a table-ref to exactly one declared Table and contains zero or more Records. Each Record has a unique UUID v4 id. Each value identifies a Field by field-ref; the Field MUST belong to the owning Table. A Record MUST NOT contain duplicate values for the same Field.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-004",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-005",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 74,
-      "statement": "A value may be absent, explicit null (nil=\"true\"), empty Text, a non-empty typed value, or a Formula Error result. These states are distinct. A nil value MUST have no text content and MUST NOT carry type-specific value attributes. An absent value and an explicit null both evaluate as Blank in formulas, while their XML representations remain distinct. Empty Text is not Blank.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-005",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-006",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 88,
-      "statement": "A required Field MUST have a non-Blank value; required Text and rich-text values MUST also be non-empty. A unique Field MUST have no duplicate non-Blank typed values within its Table. Null/absent values are excluded from uniqueness comparison. Existing invalid values remain in source and are diagnosed; they MUST NOT be silently rewritten.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-006",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-007",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 90,
-      "statement": "Formula Fields do not store authoritative calculated values. An implementation MAY store a disposable formula cache only when it is explicitly marked as cache data and identifies the exact Formula Language version and calculation-context fingerprint. A cache MUST be ignored when either value does not match.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-007",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-008",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 98,
-      "statement": "A Formula Field's declared Field type MUST be compatible with every non-error result produced by its formula. Formula Errors remain explicit values and are reported by validation/calculation diagnostics. A formula dependency cycle produces #CYCLE! for every cycle member; dependent formulas receive the propagated error. Iterative calculation is not supported.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-008",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-009",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 100,
-      "statement": "Parsing XML, opening, displaying, indexing, or structurally validating a Sheet MUST NOT evaluate formulas. Evaluation occurs only after an explicit calculation operation with an immutable calculation instant and explicit fixed UTC offset. The evaluator MUST NOT perform I/O, network access, filesystem access, process execution, dynamic code loading, or mutation of canonical Sheet data.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-009",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-010",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 118,
-      "statement": "A named range is declared in the optional references container and has a UUID v4 id, display name, unique formula-name, and one or more ordered member elements. Each member identifies a Table by table-ref and a Field by field-ref; an optional record-ref narrows the member to one Record. Member order is canonical range order. All identifiers resolve by stable IDs, not current coordinates or labels. Renaming a display name MUST NOT change the formula-name or bound ID.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-010",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
-      "id": "REQ-SHEET-011",
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 140,
-      "statement": "This extension requires Core `>=1.0.0 <2.0.0`. It MUST NOT silently migrate or change format-version. Unsupported major/Core compatibility prevents editing. Older supported versions may be saved only without introducing unsupported constructs.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [
-        {
-          "requirementId": "REQ-SHEET-011",
-          "status": "not-applicable",
-          "evidencePaths": [
-            "spec-index.json",
-            "extensions/sheet/1.0.0/specification.md"
-          ],
-          "testPaths": [],
-          "reviewNote": "This requirement belongs to the retired standalone Sheet extension (urn:formora:sheet:1), which is retained only as historical maintainer material and is not an active consumer format. The current supported spreadsheet format is the Spreadsheet extension (urn:formora:spreadsheet:1) with .fspreadsheet. This historical requirement is therefore not applicable to current Formora conformance; no migration or backward-compatibility behavior is implied."
-        }
-      ],
-      "mappingStatus": "reviewed-disposition"
-    },
-    {
       "id": "REQ-SPREADSHEET-001",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
       "line": 118,
@@ -5228,19 +4997,9 @@
       "mappingStatus": "no-family-diagnostic-match"
     },
     {
-      "id": "REQ-SPREADSHEET-011",
-      "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 128,
-      "statement": ": Legacy `.fsheet` files MUST NOT be silently renamed or treated as `.fspreadsheet` files.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
-    },
-    {
       "id": "REQ-SPREADSHEET-013",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 130,
+      "line": 129,
       "statement": ": A Field or Value MUST contain no more than one `format` element.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5250,7 +5009,7 @@
     {
       "id": "REQ-SPREADSHEET-014",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 131,
+      "line": 130,
       "statement": ": Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5260,7 +5019,7 @@
     {
       "id": "REQ-SPREADSHEET-015",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 132,
+      "line": 131,
       "statement": ": Formatting metadata MUST NOT alter canonical stored values.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5270,7 +5029,7 @@
     {
       "id": "REQ-SPREADSHEET-016",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 133,
+      "line": 132,
       "statement": ": Type-specific formatting properties MUST be valid for the referenced Field type and MUST use the defined 1.0 value ranges/enumerations.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5280,7 +5039,7 @@
     {
       "id": "REQ-SPREADSHEET-017",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 134,
+      "line": 133,
       "statement": ": A writer MUST reject deletion atomically when any incoming reference uses `restrict`, leaving all references unchanged.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5290,7 +5049,7 @@
     {
       "id": "REQ-SPREADSHEET-018",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 135,
+      "line": 134,
       "statement": ": A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5300,7 +5059,7 @@
     {
       "id": "REQ-SPREADSHEET-019",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 136,
+      "line": 135,
       "statement": ": A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5310,8 +5069,8 @@
     {
       "id": "REQ-SPREADSHEET-020",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 137,
-      "statement": ": A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension. Files with the former `.fsheet` extension and the retired standalone Sheet vocabulary MUST NOT be opened, imported, converted, renamed, or migrated. No backward-compatibility path is defined.",
+      "line": 136,
+      "statement": ": A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
       "reviewedDispositions": [],
@@ -5541,14 +5300,9 @@
       "normativeKeywordOccurrences": 51
     },
     {
-      "source": "extensions/sheet/1.0.0/specification.md",
-      "requirementIdCount": 11,
-      "normativeKeywordOccurrences": 21
-    },
-    {
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "requirementIdCount": 19,
-      "normativeKeywordOccurrences": 26
+      "requirementIdCount": 18,
+      "normativeKeywordOccurrences": 23
     },
     {
       "source": "validation/reports/validation-report.md",

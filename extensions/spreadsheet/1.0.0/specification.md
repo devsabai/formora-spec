@@ -109,7 +109,7 @@ XML parsers must disable DTD and external entity processing, external network ac
 
 ## 8. File extension policy
 
-`.fspreadsheet` is the only supported filename extension for the Spreadsheet format. The former `.fsheet` extension and standalone Sheet vocabulary `urn:formora:sheet:1` are retired and unsupported. Files with the former `.fsheet` extension MUST NOT be opened, imported, converted, renamed, or migrated as Formora files. No backward-compatibility path is defined. A Sheet is represented only as a child of a `.fspreadsheet` Spreadsheet root.
+`.fspreadsheet` is the only supported filename extension for the Spreadsheet format. A Sheet is represented only as a child of a `.fspreadsheet` Spreadsheet root; there is no separate Sheet file format.
 
 The former legacy-import requirement REQ-SPREADSHEET-012 was withdrawn before any stable release. The current no-backward-compatibility rule is REQ-SPREADSHEET-020.
 
@@ -125,7 +125,6 @@ The former legacy-import requirement REQ-SPREADSHEET-012 was withdrawn before an
 - **REQ-SPREADSHEET-008**: Cross-Sheet references MUST resolve only within the containing Spreadsheet.
 - **REQ-SPREADSHEET-009**: Deletion of a referenced Record MUST follow the declared `restrict` or `clear` policy and MUST NOT silently retarget references.
 - **REQ-SPREADSHEET-010**: Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.
-- **REQ-SPREADSHEET-011**: Legacy `.fsheet` files MUST NOT be silently renamed or treated as `.fspreadsheet` files.
 
 - **REQ-SPREADSHEET-013**: A Field or Value MUST contain no more than one `format` element.
 - **REQ-SPREADSHEET-014**: Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.
@@ -134,4 +133,4 @@ The former legacy-import requirement REQ-SPREADSHEET-012 was withdrawn before an
 - **REQ-SPREADSHEET-017**: A writer MUST reject deletion atomically when any incoming reference uses `restrict`, leaving all references unchanged.
 - **REQ-SPREADSHEET-018**: A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.
 - **REQ-SPREADSHEET-019**: A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.
-- **REQ-SPREADSHEET-020**: A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension. Files with the former `.fsheet` extension and the retired standalone Sheet vocabulary MUST NOT be opened, imported, converted, renamed, or migrated. No backward-compatibility path is defined.
+- **REQ-SPREADSHEET-020**: A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension.

@@ -106,22 +106,6 @@ areas = [
         "notes": "Core Document semantics are tested; many individual Schematron assertions still need direct negative vectors."
     },
     {
-        "id": "sheet-formula-language",
-        "title": "Sheet Formula Language",
-        "status": "covered",
-        "artifacts": ["extensions/sheet/1.0.0/formula-language.md", "tools/formula_language.py", "conformance/sheet/formula-vectors.json"],
-        "testPaths": ["tools/test_formula_language.py"],
-        "notes": "Grammar, precedence, Decimal arithmetic, standard functions, date/time context, references, errors, and cycle detection are executable."
-    },
-    {
-        "id": "sheet-data-and-views",
-        "title": "Sheet typed data, references, and views",
-        "status": "partial",
-        "artifacts": ["extensions/sheet/1.0.0/specification.md", "extensions/sheet/1.0.0/schematron/sheet.sch", "tools/sheet_semantics.py"],
-        "testPaths": ["tools/test_sheet_semantics.py", "conformance/sheet/semantic-vectors.json"],
-        "notes": "Typed values, required/unique fields, formula binding/cycles, and default views are tested; style/rule/chart/pivot and several structural assertions remain."
-    },
-    {
         "id": "validation-report-contract",
         "title": "Validation report, status, stages, and severity",
         "status": "partial",

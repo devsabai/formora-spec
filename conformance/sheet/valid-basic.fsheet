@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<s:sheet xmlns:s="urn:formora:sheet:1" xmlns:core="urn:formora:core:1"
-         id="550e8400-e29b-41d4-a716-446655440000" format-version="1.0.0"
-         core-version-range="&gt;=1.0.0 &lt;2.0.0" default-view="grid">
-  <core:metadata><core:title>Valid Sheet</core:title></core:metadata>
-  <s:schema><s:table id="550e8400-e29b-41d4-a716-446655440001" name="Tasks"><s:field id="550e8400-e29b-41d4-a716-446655440002" name="Title" type="text"/></s:table></s:schema>
-  <s:data><s:table-data table-ref="550e8400-e29b-41d4-a716-446655440001"><s:record id="550e8400-e29b-41d4-a716-446655440003"><s:value field-ref="550e8400-e29b-41d4-a716-446655440002">Example</s:value></s:record></s:table-data></s:data>
-  <s:views><s:view id="550e8400-e29b-41d4-a716-446655440004" type="grid" table-ref="550e8400-e29b-41d4-a716-446655440001"/></s:views>
-</s:sheet>
