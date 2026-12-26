@@ -1415,7 +1415,7 @@
       "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
       "pattern": "sheet-contract",
       "context": "sp:sheet[@formula-view-ref]",
-      "test": "sp:views/sp:view[@id=current()/@formula-view-ref and @type='grid']",
+      "test": "@formula-view-ref = sp:views/sp:view[@type='grid']/@id",
       "requirement": "formula-view-ref MUST identify a Grid View declared by the same Sheet.",
       "coverageStatus": "covered",
       "testPaths": [
