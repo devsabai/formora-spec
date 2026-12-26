@@ -31,6 +31,9 @@ def build() -> dict:
     reviewed_by_id: dict[str, list[dict]] = {}
     for mapping in reviewed["mappings"]:
         reviewed_by_id.setdefault(mapping["requirementId"], []).append(mapping)
+    dispositions_by_id: dict[str, list[dict]] = {}
+    for disposition in reviewed.get("dispositions", []):
+        dispositions_by_id.setdefault(disposition["requirementId"], []).append(disposition)
     coverage_by_code = {item["code"]: item for item in coverage["diagnosticCodes"]}
     codes_by_family: dict[str, list[str]] = {}
     for item in registry["codes"]:
@@ -73,7 +76,8 @@ def build() -> dict:
                 "statement": statement.strip(),
                 "candidateDiagnosticLinks": linked,
                 "reviewedMappings": reviewed_mappings,
-                "mappingStatus": ("reviewed-complete" if any(item["scope"] == "complete" for item in reviewed_mappings) else "reviewed-partial") if reviewed_mappings else ("candidate-family-match-needs-review" if linked else "no-family-diagnostic-match"),
+                "reviewedDispositions": dispositions_by_id.get(requirement_id, []),
+                "mappingStatus": ("reviewed-complete" if any(item["scope"] == "complete" for item in reviewed_mappings) else "reviewed-partial") if reviewed_mappings else ("reviewed-disposition" if dispositions_by_id.get(requirement_id) else ("candidate-family-match-needs-review" if linked else "no-family-diagnostic-match")),
             })
         normative_inventory.append({
             "source": relative,
@@ -102,12 +106,27 @@ def build() -> dict:
             if not (ROOT / relative).is_file():
                 raise ValueError(f"Reviewed evidence path does not exist: {relative}")
 
+    disposition_ids = [item["requirementId"] for item in reviewed.get("dispositions", [])]
+    if len(disposition_ids) != len(set(disposition_ids)):
+        raise ValueError("A requirement may have only one reviewed disposition")
+    for disposition in reviewed.get("dispositions", []):
+        if disposition["requirementId"] not in requirement_by_id:
+            raise ValueError(f"Unknown reviewed disposition requirement: {disposition['requirementId']}")
+        if disposition["status"] not in {"verified-conformance-check", "partial-conformance-check", "implementation-pending", "not-applicable"}:
+            raise ValueError(f"Invalid reviewed disposition status: {disposition['status']}")
+        if not disposition.get("reviewNote", "").strip():
+            raise ValueError(f"Reviewed disposition requires a rationale: {disposition['requirementId']}")
+        for relative in [*disposition.get("evidencePaths", []), *disposition.get("testPaths", [])]:
+            if not (ROOT / relative).is_file():
+                raise ValueError(f"Reviewed disposition evidence path does not exist: {relative}")
+
     ids = [item["id"] for item in requirements]
     return {
         "schemaVersion": "1.0.0",
         "status": "audit-incomplete",
-        "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed mappings are separately recorded against exact assertion inventory fragments, rule paths, and test paths; partial mappings do not imply whole-requirement coverage.",
+        "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed assertion mappings require exact assertion fragments, rule paths, and test paths. Reviewed dispositions record non-diagnostic conformance evidence, implementation-pending work, or justified non-applicability. Partial mappings do not imply whole-requirement coverage.",
         "reviewedMappingCount": len(reviewed["mappings"]),
+        "reviewedDispositionCount": len(reviewed.get("dispositions", [])),
         "requirements": requirements,
         "normativeInventory": normative_inventory,
         "duplicateRequirementIds": sorted({item for item in ids if ids.count(item) > 1}),

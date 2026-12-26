@@ -84,5 +84,71 @@
       ],
       "reviewNote": "The requirement prohibits replacing an extension-owned root with a Core wrapper. The assertion directly rejects the Core namespace as the document root; the negative fixture exercises this exact violation."
     }
+  ],
+  "dispositions": [
+    {
+      "requirementId": "REQ-CORE-XML-001",
+      "status": "verified-conformance-check",
+      "evidencePaths": [
+        "tools/validate_repo.py"
+      ],
+      "testPaths": [
+        "tools/test_xml_profile.py"
+      ],
+      "reviewNote": "The repository XML parser accepts an XML 1.0 document and rejects a non-canonical XML 1.1 declaration. This is a repository conformance check, not a stable consumer diagnostic code."
+    },
+    {
+      "requirementId": "REQ-CORE-XML-002",
+      "status": "partial-conformance-check",
+      "evidencePaths": [
+        "tools/validate_repo.py"
+      ],
+      "testPaths": [
+        "tools/test_xml_profile.py"
+      ],
+      "reviewNote": "The Reader-side repository check decodes input as UTF-8 and rejects invalid byte sequences. The Writer requirement to emit UTF-8 without BOM and the optional BOM acceptance behavior are not proven by a real Writer/Reader interoperability harness; retain this requirement as partial until preservation/conformance work supplies that evidence."
+    },
+    {
+      "requirementId": "REQ-CORE-XML-003",
+      "status": "verified-conformance-check",
+      "evidencePaths": [
+        "tools/validate_repo.py"
+      ],
+      "testPaths": [
+        "tools/test_xml_profile.py"
+      ],
+      "reviewNote": "The repository parser requires the exact XML 1.0 UTF-8 declaration at byte zero; tests reject a missing declaration and non-canonical version/encoding declarations."
+    },
+    {
+      "requirementId": "REQ-CORE-XML-004",
+      "status": "verified-conformance-check",
+      "evidencePaths": [
+        "tools/validate_repo.py"
+      ],
+      "testPaths": [
+        "tools/test_xml_profile.py"
+      ],
+      "reviewNote": "The XML parser rejects multiple document elements, and the extension-root check compares the expanded root name with the registered root for the file extension. Tests cover both conditions."
+    },
+    {
+      "requirementId": "REQ-CORE-XML-005",
+      "status": "verified-conformance-check",
+      "evidencePaths": [
+        "tools/validate_repo.py"
+      ],
+      "testPaths": [
+        "tools/test_xml_profile.py"
+      ],
+      "reviewNote": "The root check uses the expanded QName (namespace URI plus local name), not the lexical prefix. A prefixed Document root is accepted for the .fdocument extension."
+    },
+    {
+      "requirementId": "REQ-CORE-XML-006",
+      "status": "implementation-pending",
+      "evidencePaths": [
+        "core/1.0.0/specification.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "This is Writer-side unknown-content preservation behavior. No preservation-capable Reader/Writer round-trip harness exists yet; implementation and deterministic evidence are assigned to WP-5. Do not claim conformance from parser acceptance alone."
+    }
   ]
 }

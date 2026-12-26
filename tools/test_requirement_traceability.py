@@ -25,7 +25,6 @@ class RequirementTraceabilityTests(unittest.TestCase):
                 for relative in link["ruleSourcePaths"] + link["implementationSourcePaths"] + link["testPaths"]:
                     self.assertTrue((ROOT / relative).is_file(), relative)
 
-
     def test_reviewed_mappings_match_exact_assertion_and_test_evidence(self):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
         reviewed = json.loads((ROOT / "validation/rules/requirement-traceability-reviewed.json").read_text(encoding="utf-8"))
@@ -43,6 +42,31 @@ class RequirementTraceabilityTests(unittest.TestCase):
             self.assertIn(mapping, requirement["reviewedMappings"])
             self.assertIn(mapping["scope"], {"partial", "complete"})
             self.assertTrue(mapping["reviewNote"].strip())
+
+    def test_reviewed_dispositions_have_existing_evidence_and_explicit_scope(self):
+        published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
+        reviewed = json.loads((ROOT / "validation/rules/requirement-traceability-reviewed.json").read_text(encoding="utf-8"))
+        requirements = {item["id"]: item for item in published["requirements"]}
+        dispositions = reviewed["dispositions"]
+        self.assertEqual(published["reviewedDispositionCount"], len(dispositions))
+        self.assertEqual(len(dispositions), 6)
+        for disposition in dispositions:
+            requirement = requirements[disposition["requirementId"]]
+            self.assertIn(disposition, requirement["reviewedDispositions"])
+            self.assertEqual(requirement["mappingStatus"], "reviewed-disposition")
+            self.assertIn(disposition["status"], {
+                "verified-conformance-check",
+                "partial-conformance-check",
+                "implementation-pending",
+                "not-applicable",
+            })
+            self.assertTrue(disposition["reviewNote"].strip())
+            for relative in disposition["evidencePaths"] + disposition["testPaths"]:
+                self.assertTrue((ROOT / relative).is_file(), relative)
+
+        by_id = {item["requirementId"]: item for item in dispositions}
+        self.assertEqual(by_id["REQ-CORE-XML-002"]["status"], "partial-conformance-check")
+        self.assertEqual(by_id["REQ-CORE-XML-006"]["status"], "implementation-pending")
 
     def test_core_root_envelope_mappings_distinguish_presence_from_semantic_validation(self):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))

@@ -81,7 +81,9 @@ Make every active normative validation requirement traceable to its specificatio
 - Confirmed the current requirement inventory has 151 unique IDs and the reviewed mapping register has 7 assertion mappings (2 complete, 5 partial). WP-4.5 remains open; family-prefix links are discovery candidates, not verified traceability.
 - Corrected the Core XML profile namespace statement: current Document and Spreadsheet namespaces are `urn:formora:document:1` and `urn:formora:spreadsheet:1`; Sheet is an element inside Spreadsheet, not a standalone namespace/file format.
 - This namespace correction is Specification-only: the Application repository already contains the current Spreadsheet namespace in its active format guidance and examples; no Application file-format behavior change is proposed.
-- Next WP-4.5 increment: extend semantic review beyond the seven existing mappings, including evidence/disposition handling for Core XML-profile requirements that are not Schematron diagnostics.
+- Began the next WP-4.5 review slice for `REQ-CORE-XML-001` through `REQ-CORE-XML-006`: added direct parser/profile tests for XML 1.0 declaration, UTF-8 decoding, single-root parsing, registered extension-root matching, and namespace-prefix independence.
+- Extended the reviewed traceability register and generator to support evidence-backed dispositions for non-diagnostic conformance checks and implementation-pending requirements. Added six Core XML-profile dispositions: four verified conformance checks, one partial check (UTF-8 Reader behavior; Writer/BOM evidence still outstanding), and one implementation-pending preservation requirement assigned to WP-5.
+- Added regression tests to validate disposition IDs, status values, rationale, and evidence paths. The overall audit remains incomplete; these six dispositions do not close WP-4.5 or G3.
 
 ### 2026-12-25
 
