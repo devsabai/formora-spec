@@ -107,3 +107,13 @@ For every meaningful product request:
 - Requirement inventory has 152 unique requirements. All have an exact complete assertion mapping or an explicit reviewed disposition; current reviewed evidence is 45 mappings (4 complete, 41 partial) and 148 dispositions. Dispositions do not claim Reader/Writer implementation conformance.
 - Local validation: `PYTHONPATH=tools /tmp/formora-spec-venv/bin/python tools/validate_repo.py` passed; full suite: `PYTHONPATH=tools /tmp/formora-spec-venv/bin/python -m unittest discover -s tools -p 'test_*.py'` passed (128 tests).
 - AI-authoring milestone complete: commit `55273e30bc1c2845364ae5e588c5cba99e9a25fa` was pushed and GitHub Actions Run #58 passed. Preservation round-trip still requires a real Reader/Writer harness and remains a normative-release/consumer-implementation gate.
+
+## Current authoritative status — 2026-12-26
+
+- The AI file-authoring readiness baseline is complete and pushed. The public entry point is `FORMORA.md`; the operational guide is `AI-AUTHORING-GUIDE.md`.
+- The current formats are `.fdocument` and `.fspreadsheet`. A Spreadsheet is a workbook containing one or more Sheets. No standalone Sheet format or legacy compatibility is supported.
+- The independent-AI interoperability protocol is at `conformance/ai-interoperability/README.md`, with four prompts and a result template. Current status is **prepared, not yet externally executed**; do not claim independent AI interoperability has passed.
+- `AI-AUTHORING-READINESS-PLAN.md` tracks AIR-09 for execution of the four cases. `AI-INTEROPERABILITY-STATUS.md` is the current evidence/status record.
+- AI-guided edit prompts are not evidence of a real Reader/Writer preservation round-trip. That gate remains pending until a concrete parser/writer implementation performs parse → modify → serialize → parse with semantic preservation evidence.
+- Normative release status remains Draft. Passing repository validation does not establish third-party interoperability or application conformance.
+- Next: execute AI-INT-01 through AI-INT-04 with an independent AI, save outputs separately from seed fixtures, validate and semantically review them, complete the report, then reassess whether Spec work is sufficiently complete to resume Application implementation.

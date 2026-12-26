@@ -17,5 +17,6 @@ Initial Draft fixtures cover the current Core 1.0.0, Document Extension 1.0.0, a
 - [Spreadsheet](spreadsheet/README.md): multi-Sheet table/record/value/view relationships.
 - [Preservation](preservation/README.md): unknown content, comments, processing instructions, CDATA, and safe refusal.
 - [Validation](validation/README.md): valid, invalid, and indeterminate Validation Report outcomes.
+- [AI Interoperability](ai-interoperability/README.md): independent-AI create/edit prompts, pass/fail criteria, preservation boundaries, and a reproducible result-report template.
 
 Each fixture declares expected validity and the diagnostic or conformance rule code it exercises. A conformance runner must record processor, version, schema set, Schematron set, and execution result.

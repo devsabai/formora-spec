@@ -1,7 +1,7 @@
 # AI File-Authoring Readiness Plan
 
 - Goal: make the public Formora Specification sufficient for an independent AI implementation to create, inspect, validate, edit, and preserve `.fdocument` and `.fspreadsheet` files without depending on the Formora Application.
-- Scope: Specification repository only. Do not resume Application implementation until this plan reaches its exit criteria.
+- Scope: Specification repository only. Complete the public AI-authoring handoff and its repeatable interoperability protocol before resuming coordinated Application implementation. Actual independent-AI execution and Reader/Writer round-trip evidence remain separate validation gates; they are not prerequisites for another AI to begin authoring Draft 1.0.0 files.
 - Compatibility target: current Draft 1.0.0 formats only. The former standalone Sheet format and legacy extensions are out of scope; no backwards-compatibility requirement is introduced.
 
 ## Work plan
@@ -16,6 +16,7 @@
 | AIR-06 | Verify XML security and format-level round-trip expectations | Complete at specification/tooling level — security/resource tests pass; real Reader/Writer round-trip remains a consumer implementation gate | Parser profile, adversarial vectors, preservation requirements, and independent testable round-trip expectations are explicit. |
 | AIR-07 | Complete conformance fixtures and validation entry points | Complete — 128 tests and repository validation pass locally | Positive/negative fixtures cover the normative surface; a clean checkout can run documented validation and obtain actionable diagnostics. |
 | AIR-08 | Final AI-readiness review and publish | Complete — committed, pushed, and GitHub Actions Run #58 passed | Readiness checklist passes; indexes/manifests/hashes/docs are synchronized; CI passes; changes committed and pushed. |
+| AIR-09 | Publish an executable independent-AI interoperability protocol | Complete — public suite, four prompts, seed references, pass/fail criteria, and report template are ready for handoff | Another AI can follow the published entry point and run each create/edit case independently; execution evidence is tracked separately and is not claimed by this completion. |
 
 ## Scope decisions
 
@@ -37,6 +38,15 @@
 
 ## Progress log
 
+### 2026-12-26 — Independent AI interoperability suite drafted
+
+- Added `conformance/ai-interoperability/` with four independent prompts: create Document, create multi-Sheet Spreadsheet with formulas, minimally edit a Document, and minimally edit a Spreadsheet.
+- Reused current positive conformance fixtures as immutable seeds; outputs must be saved separately.
+- Defined execution protocol, pass/fail/inconclusive rules, semantic comparison expectations, and a result-report template.
+- Explicitly separated AI-guided before/after edit behavior from a real parser/Writer preservation round-trip. The latter remains pending until an actual Reader/Writer implementation is exercised.
+- Linked the suite from `FORMORA.md` and the conformance index.
+- AIR-09 exit criteria are met: the public test protocol is complete and discoverable from the AI entry point. External execution of AI-INT-01 through AI-INT-04 is recorded in `AI-INTEROPERABILITY-STATUS.md` and remains pending; no pass is claimed.
+
 ### 2026-12-26 — Scope and authoring baseline
 
 - Completed the format-surface audit and recorded the remaining readiness gaps.
@@ -52,7 +62,7 @@
 
 - Confirmed Formula Language baseline and formula XML contract are present.
 - Confirmed open specification gaps: Spreadsheet styles/conditional formatting; chart/pivot scope; incomplete requirement-to-rule-code-test semantic review; preservation round-trip and XML security evidence; no independent implementation evidence.
-- Application work is intentionally paused until AIR-08 passes.
+- Application work was paused until the Specification authoring handoff was ready. AIR-01 through AIR-09 now provide that handoff; independent AI execution and real Reader/Writer preservation remain separate validation gates.
 
 ### 2026-12-26 — AI authoring baseline verified
 

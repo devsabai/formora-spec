@@ -28,7 +28,7 @@ Files named `.fdoc` are unsupported. Do not open them as Formora files, reinterp
    - [Document Extension 1.0.0](extensions/document/1.0.0/specification.md)
    - [Spreadsheet Extension 1.0.0](extensions/spreadsheet/1.0.0/specification.md)
 3. Matching XSD and Schematron artifacts, the [Validation Report contract](validation/reports/validation-report.md), the [Error Code Registry](validation/error-codes/error-codes.json), and the [Rule/Diagnostic Coverage Matrix](validation/rules/coverage.json).
-4. [Conformance suite](conformance/README.md) and [examples](examples/README.md).
+4. [Conformance suite](conformance/README.md), including the [AI Interoperability Test Suite](conformance/ai-interoperability/README.md), and [examples](examples/README.md).
 
 The machine-readable [spec-index.json](spec-index.json), described by [spec-index.schema.json](spec-index.schema.json), lists versions, namespaces, status and artifact locations. The index lists only current format families; use entries with status `draft` or `released` for current format handling.
 

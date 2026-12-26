@@ -127,3 +127,9 @@ A passing local maintainer suite proves only that the repository's current autom
 
 - GitHub Actions Run #58 passed for `55273e30bc1c2845364ae5e588c5cba99e9a25fa`. The unit/semantic conformance and repository validation steps completed successfully.
 - AI file-authoring readiness is achieved for the current Draft 1.0.0 file contracts. Normative release remains blocked on real Preservation Reader/Writer round-trip evidence, independent interoperability, and the outstanding release policy decisions.
+
+## AI interoperability protocol update — 2026-12-26
+
+A repeatable independent-AI protocol is now available at `conformance/ai-interoperability/README.md`. It defines four black-box cases for Document creation, multi-Sheet Spreadsheet/formula creation, Document editing, and Spreadsheet editing. Prompts, seed fixtures, pass/fail criteria, and a result-report template are included.
+
+**Evidence status: prepared, not executed.** No independent AI pass is claimed. AIR-09 remains open until all four cases have evidence-backed outcomes. AI edit behavior does not replace the real Reader/Writer preservation round-trip gate; that remains pending a concrete implementation and reproducible parse-modify-serialize-parse evidence. Current Core and extension artifacts remain Draft.
