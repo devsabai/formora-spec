@@ -47,8 +47,9 @@ Formula source begins with `=`. The expression grammar follows conventional Goog
 4. Exponentiation `^`.
 5. Multiplication and division `*`, `/`.
 6. Addition and subtraction `+`, `-`.
-7. Text concatenation `&`.
-8. Comparisons `=`, `<>`, `<`, `<=`, `>`, `>=`.
+7. Postfix percentage `%`.
+8. Text concatenation `&`.
+9. Comparisons `=`, `<>`, `<`, `<=`, `>`, `>=`.
 
 Function arguments are separated by commas. String literals use double quotes; an embedded quote is doubled. Numeric literals use a dot as decimal separator and no grouping separator. Formula syntax and evaluation MUST NOT depend on the host machine's locale.
 
@@ -62,7 +63,7 @@ concatenation = addition , { "&" , addition } ;
 addition      = multiplication , { ("+" | "-") , multiplication } ;
 multiplication= unary , { ("*" | "/") , unary } ;
 unary         = ["+" | "-"] , power ;
-power         = primary , ["^" , unary] ;
+power         = primary , {"%"} , ["^" , unary] ;
 primary       = number | string | reference | range | function-call | "(" , expression , ")" ;
 range         = reference , ":" , reference ;
 function-call = identifier , "(" , [expression , {"," , expression}] , ")" ;

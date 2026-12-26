@@ -33,6 +33,10 @@
     {
       "formula": "=IFERROR(1/0,\"missing\")",
       "feature": "nested function and error handling"
+    },
+    {
+      "formula": "=50%*200",
+      "feature": "postfix percentage operator"
     }
   ],
   "invalid": [
