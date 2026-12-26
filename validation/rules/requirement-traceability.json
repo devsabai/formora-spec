@@ -4788,7 +4788,7 @@
     {
       "id": "REQ-SPREADSHEET-001",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 118,
+      "line": 130,
       "statement": ": A `.fspreadsheet` file MUST contain exactly one `spreadsheet` root in `urn:formora:spreadsheet:1`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4811,7 +4811,7 @@
     {
       "id": "REQ-SPREADSHEET-002",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 119,
+      "line": 131,
       "statement": ": A Spreadsheet MUST contain one or more Sheets with unique stable IDs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4845,7 +4845,7 @@
     {
       "id": "REQ-SPREADSHEET-003",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 120,
+      "line": 132,
       "statement": ": Every Sheet MUST declare at least one Table and exactly one matching data container.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4878,7 +4878,7 @@
     {
       "id": "REQ-SPREADSHEET-004",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 121,
+      "line": 133,
       "statement": ": Every Sheet MUST declare at least one Grid View.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4901,7 +4901,7 @@
     {
       "id": "REQ-SPREADSHEET-005",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 122,
+      "line": 134,
       "statement": ": A reference Field MUST identify its target Sheet, Table, and display Field by stable IDs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4923,7 +4923,7 @@
     {
       "id": "REQ-SPREADSHEET-006",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 123,
+      "line": 135,
       "statement": ": A reference value MUST identify a Record in its declared target Table.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4933,7 +4933,7 @@
     {
       "id": "REQ-SPREADSHEET-007",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 124,
+      "line": 136,
       "statement": ": Reference dropdown choices MUST be derived from current target records and MUST NOT be stored as a copied option snapshot.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4943,7 +4943,7 @@
     {
       "id": "REQ-SPREADSHEET-008",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 125,
+      "line": 137,
       "statement": ": Cross-Sheet references MUST resolve only within the containing Spreadsheet.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4967,7 +4967,7 @@
     {
       "id": "REQ-SPREADSHEET-009",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 126,
+      "line": 138,
       "statement": ": Deletion of a referenced Record MUST follow the declared `restrict` or `clear` policy and MUST NOT silently retarget references.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4989,7 +4989,7 @@
     {
       "id": "REQ-SPREADSHEET-010",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 127,
+      "line": 139,
       "statement": ": Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4999,7 +4999,7 @@
     {
       "id": "REQ-SPREADSHEET-013",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 129,
+      "line": 141,
       "statement": ": A Field or Value MUST contain no more than one `format` element.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5009,7 +5009,7 @@
     {
       "id": "REQ-SPREADSHEET-014",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 130,
+      "line": 142,
       "statement": ": Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5019,7 +5019,7 @@
     {
       "id": "REQ-SPREADSHEET-015",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 131,
+      "line": 143,
       "statement": ": Formatting metadata MUST NOT alter canonical stored values.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5029,7 +5029,7 @@
     {
       "id": "REQ-SPREADSHEET-016",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 132,
+      "line": 144,
       "statement": ": Type-specific formatting properties MUST be valid for the referenced Field type and MUST use the defined 1.0 value ranges/enumerations.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5039,7 +5039,7 @@
     {
       "id": "REQ-SPREADSHEET-017",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 133,
+      "line": 145,
       "statement": ": A writer MUST reject deletion atomically when any incoming reference uses `restrict`, leaving all references unchanged.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5049,7 +5049,7 @@
     {
       "id": "REQ-SPREADSHEET-018",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 134,
+      "line": 146,
       "statement": ": A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5059,7 +5059,7 @@
     {
       "id": "REQ-SPREADSHEET-019",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 135,
+      "line": 147,
       "statement": ": A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5069,8 +5069,128 @@
     {
       "id": "REQ-SPREADSHEET-020",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 136,
+      "line": 148,
       "statement": ": A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-021",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 149,
+      "statement": ": A formula value MUST store its formula source separately from any cached calculated result.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-022",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 150,
+      "statement": ": A formula MUST be stored only in a Value whose owning Field is marked `computed=\"true\"`.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-023",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 151,
+      "statement": ": Formula source MUST use the leading `=` and Google Sheets-style A1 syntax defined by Formula Language 1.0.0.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-024",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 152,
+      "statement": ": Same-Sheet A1 references MUST resolve against the formula cell's containing Table using Field declaration order and Record order.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-025",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 153,
+      "statement": ": A Sheet targeted by a cross-Sheet A1 formula MUST identify its target Grid View using `formula-view-ref`.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-026",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 154,
+      "statement": ": Cross-Sheet formulas MUST resolve only within the containing Spreadsheet.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-027",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 155,
+      "statement": ": Formula structural edits MUST adjust affected references to preserve logical cell identity or reject the edit atomically.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-028",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 156,
+      "statement": ": Formula evaluation MUST be deterministic and MUST NOT execute formula source as host-language code.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-029",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 157,
+      "statement": ": Formula dependencies MUST be recalculated when an input changes, and circular dependencies MUST produce a defined formula error.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-030",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 158,
+      "statement": ": Formula functions MUST be limited to the explicitly supported catalog; unsupported functions MUST NOT be approximated.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-031",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 159,
+      "statement": ": Formula parsing and evaluation MUST be locale-independent.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-032",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 160,
+      "statement": ": A cached formula result MUST be treated as non-authoritative and recalculated when stale or invalid.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
       "reviewedDispositions": [],
@@ -5301,8 +5421,8 @@
     },
     {
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "requirementIdCount": 18,
-      "normativeKeywordOccurrences": 23
+      "requirementIdCount": 30,
+      "normativeKeywordOccurrences": 40
     },
     {
       "source": "validation/reports/validation-report.md",

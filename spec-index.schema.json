@@ -73,6 +73,9 @@
           "specification": {
             "type": "string"
           },
+          "formulaLanguage": {
+            "type": "string"
+          },
           "schemas": {
             "type": "array",
             "items": {

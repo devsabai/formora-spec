@@ -18,6 +18,21 @@
       <sch:assert id="SHEET-SPREADSHEET-008" test="count(sp:views/sp:view[@type='grid']) &gt;= 1">Every Sheet MUST declare at least one Grid View.</sch:assert>
       <sch:assert id="SHEET-SPREADSHEET-009" test="not(@default-view) or @default-view = sp:views/sp:view/@type">default-view MUST identify a declared View.</sch:assert>
     </sch:rule>
+    <sch:rule context="sp:sheet[@formula-view-ref]">
+      <sch:assert id="SHEET-FORMULA-001" test="sp:views/sp:view[@id=current()/@formula-view-ref and @type='grid']">formula-view-ref MUST identify a Grid View declared by the same Sheet.</sch:assert>
+    </sch:rule>
+    <sch:rule context="sp:field[@computed]">
+      <sch:assert id="SHEET-FORMULA-002" test="@computed='true' or @computed='false'">computed MUST be true or false.</sch:assert>
+    </sch:rule>
+    <sch:rule context="sp:value[sp:formula]">
+      <sch:assert id="SHEET-FORMULA-003" test="ancestor::sp:sheet/sp:schema/sp:table/sp:field[@id = current()/@field-ref and @computed='true']">A formula Value MUST belong to a computed Field.</sch:assert>
+      <sch:assert id="SHEET-FORMULA-004" test="count(sp:formula)=1 and starts-with(normalize-space(sp:formula),'=')">A formula Value MUST contain exactly one formula beginning with '='.</sch:assert>
+      <sch:assert id="SHEET-FORMULA-005" test="count(sp:cached-value) &lt;= 1">A formula Value MUST contain no more than one cached-value.</sch:assert>
+      <sch:assert id="SHEET-FORMULA-006" test="not(text()[normalize-space(.)!=''])">A formula Value MUST NOT also contain a literal text value.</sch:assert>
+    </sch:rule>
+    <sch:rule context="sp:value[sp:cached-value and not(sp:formula)]">
+      <sch:assert id="SHEET-FORMULA-007" test="false()">cached-value is valid only alongside a formula.</sch:assert>
+    </sch:rule>
     <sch:rule context="sp:field[@type='reference']">
       <sch:assert id="SHEET-SPREADSHEET-010" test="@target-sheet-ref and @target-table-ref and @display-field-ref">A reference Field MUST identify target Sheet, Table, and display Field.</sch:assert>
       <sch:assert id="SHEET-SPREADSHEET-011" test="@on-delete='restrict' or @on-delete='clear' or not(@on-delete)">Reference on-delete MUST be restrict or clear.</sch:assert>

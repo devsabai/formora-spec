@@ -1,0 +1,72 @@
+{
+  "languageVersion": "1.0.0",
+  "compatibilityTarget": "Google Sheets A1 syntax for the explicitly supported function catalog",
+  "valid": [
+    {
+      "formula": "=A1+B1",
+      "feature": "same-sheet arithmetic"
+    },
+    {
+      "formula": "=SUM(A1:A10)",
+      "feature": "range argument"
+    },
+    {
+      "formula": "=AVERAGE(B2:B20)",
+      "feature": "range aggregation"
+    },
+    {
+      "formula": "=IF(A1>0,\"Yes\",\"No\")",
+      "feature": "function call and string literals"
+    },
+    {
+      "formula": "='Sales Data'!B2",
+      "feature": "quoted cross-Sheet reference"
+    },
+    {
+      "formula": "=$A$1*B2",
+      "feature": "absolute and relative references"
+    },
+    {
+      "formula": "=SUM(A1+A10)",
+      "feature": "expression argument, not a range"
+    },
+    {
+      "formula": "=IFERROR(1/0,\"missing\")",
+      "feature": "nested function and error handling"
+    }
+  ],
+  "invalid": [
+    {
+      "formula": "SUM(A1:A10)",
+      "reason": "missing leading equals sign"
+    },
+    {
+      "formula": "=SUM(A1:A10",
+      "reason": "unclosed function call"
+    },
+    {
+      "formula": "=A1:",
+      "reason": "incomplete range"
+    },
+    {
+      "formula": "=UNKNOWNFUNC(A1)",
+      "reason": "unsupported function returns #NAME? at evaluation"
+    }
+  ],
+  "errors": [
+    "#REF!",
+    "#DIV/0!",
+    "#VALUE!",
+    "#NAME?",
+    "#N/A",
+    "#NUM!",
+    "#ERROR!"
+  ],
+  "unsupported": [
+    {
+      "formula": "=VLOOKUP(A2,Data!A:B,2,FALSE)",
+      "expectedError": "#NAME?",
+      "reason": "function is not in the initial supported catalog"
+    }
+  ]
+}

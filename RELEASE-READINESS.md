@@ -29,7 +29,7 @@ A Spreadsheet contains one or more Sheet elements. A Sheet exists only inside a 
 | Core contract | Root, metadata, SemVer compatibility, transitive dependency resolution, preservation and security requirements documented; Core compatibility tests exist | WP-1 complete; G1 passed. Independent implementation evidence remains WP-7 |
 | Document contract | Content model, cardinality, referenceability, nested structures and semantic rules specified and tested | WP-2 complete; G2 passed jointly with Spreadsheet |
 | Spreadsheet contract | Formula grammar, precedence, Decimal arithmetic, coercion, function signatures, date/time context, references, cycle rules, typed values and formula vectors specified | WP-3 complete; G2 passed. Styles and conditional rules still need normative detail; charts/pivots remain deferred pending product decision |
-| Validation and diagnostics | 195 registered codes: 189 covered, 4 pending preservation/security, 2 deprecated; 139 requirement IDs; 44 reviewed assertion mappings (3 complete, 41 partial) and 12 reviewed dispositions | WP-4.1–4.4 complete; WP-4.5 and G3 pending |
+| Validation and diagnostics | 204 registered codes: 164 covered, 38 pending, 2 deprecated; 151 requirement IDs; 44 reviewed assertion mappings (3 complete, 41 partial) and 12 reviewed dispositions | WP-4.1–4.4 complete; WP-4.5 and G3 pending |
 | Validation Report | Report XSD, Schematron, semantic contract, vectors and Builder outcomes checked by repository validation | WP-4.4 complete |
 | Preservation | Preservation requirements and fixtures exist | **Blocker:** no preservation-capable Reader/Writer round-trip harness |
 | Security | Secure XML processing requirements and parser profile documented | **Blocker:** adversarial DTD/entity, XInclude, external access and resource-limit evidence incomplete |
@@ -48,7 +48,7 @@ Executed against the code/test baseline `e312c8c`; documentation and reviewed-re
 
 ## Requirement and diagnostic evidence
 
-- Requirement inventory: **139 unique requirement IDs**:
+- Requirement inventory: **151 unique requirement IDs**:
   - Core: 75
   - Document: 32
   - Spreadsheet: 19
@@ -57,9 +57,9 @@ Executed against the code/test baseline `e312c8c`; documentation and reviewed-re
 - Normative source files missing requirement IDs: **0**.
 - Reviewed requirement-to-assertion relationships: **44** (3 complete, 41 partial).
 - Reviewed non-diagnostic requirement dispositions: **12** (7 verified conformance checks, 3 partial conformance checks, 2 implementation-pending items).
-- Requirements with an explicit reviewed mapping or disposition: **39 of 139**. Remaining 100 requirements are still under semantic review; candidate-family links remain unverified.
+- Requirements with an explicit reviewed mapping or disposition: **39 of 151**. Remaining 112 requirements are still under semantic review; candidate-family links remain unverified.
 - Family-prefix candidates are discovery hints only; they are not verified mappings. Requirements without exact evidence need an explicit reviewed disposition.
-- Diagnostic registry: **195 codes** — 189 covered, 4 pending (preservation/security), 2 deprecated. There are no positive-only or implemented-untested codes.
+- Diagnostic registry: **204 codes** — 164 covered, 38 pending, 2 deprecated. There are no positive-only or implemented-untested codes.
 - All 132 Schematron assertions are reported as having diagnostic test coverage; this does not substitute for semantic requirement-to-rule traceability.
 
 ## Gate assessment
@@ -94,7 +94,7 @@ A passing local maintainer suite proves only that the repository's current autom
 ### 2026-12-26 — WP-4.5 traceability progress update
 
 - Reviewed assertion mappings increased to 44 (3 complete, 41 partial). Reviewed dispositions increased to 12 (7 verified conformance checks, 3 partial checks, 2 implementation-pending items, and 11 not-applicable historical Sheet requirements).
-- 39 of 139 stable requirement IDs now have an explicit reviewed mapping or disposition; 100 remain under semantic review. Candidate-family matches are still unverified.
+- 39 of 151 stable requirement IDs now have an explicit reviewed mapping or disposition; 112 remain under semantic review. Candidate-family matches are still unverified.
 - Local verification remains 150 unit tests passing and repository validator passing. CI for exact pushed commit `3a53e8a` has not been confirmed.
 - G3 remains pending; no release status or normative version was changed.
 

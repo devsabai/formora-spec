@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sp:spreadsheet xmlns:sp="urn:formora:spreadsheet:1" xmlns:core="urn:formora:core:1"
+                id="550e8400-e29b-41d4-a716-446655440100"
+                format-version="1.0.0" core-version-range=">=1.0.0 &lt;2.0.0">
+  <core:metadata><core:title>Project Workspace</core:title></core:metadata>
+  <sp:sheets>
+    <sp:sheet id="550e8400-e29b-41d4-a716-446655440101" name="Tasks" default-view="grid">
+      <core:metadata><core:title>Tasks</core:title></core:metadata>
+      <sp:schema>
+        <sp:table id="550e8400-e29b-41d4-a716-446655440110" name="Tasks">
+          <sp:field id="550e8400-e29b-41d4-a716-446655440111" name="Title" type="text"/>
+          <sp:field id="550e8400-e29b-41d4-a716-446655440112" name="Status" type="enum">
+            <sp:format width="120" horizontal-align="center" wrap="true"/>
+            <sp:options><sp:option id="open" label="Open"/><sp:option id="closed" label="Closed"/><sp:option id="reopened" label="Reopened"/></sp:options>
+          </sp:field>
+          <sp:field id="550e8400-e29b-41d4-a716-446655440113" name="Assignee" type="reference" target-sheet-ref="550e8400-e29b-41d4-a716-446655440102" target-table-ref="550e8400-e29b-41d4-a716-446655440120" display-field-ref="550e8400-e29b-41d4-a716-446655440122" on-delete="restrict"/>
+          <sp:field id="550e8400-e29b-41d4-a716-446655440114" name="Total" type="decimal" computed="true"/>
+          <sp:field id="550e8400-e29b-41d4-a716-446655440115" name="Owner Name" type="text" computed="true"/>
+        </sp:table>
+      </sp:schema>
+      <sp:data>
+        <sp:table-data table-ref="550e8400-e29b-41d4-a716-446655440110">
+          <sp:record id="550e8400-e29b-41d4-a716-446655440130">
+            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440111">Prepare release notes</sp:value>
+            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440112">open<sp:format bold="true"/></sp:value>
+            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440113">550e8400-e29b-41d4-a716-446655440131</sp:value>
+            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440114"><sp:formula>=1+2</sp:formula><sp:cached-value type="decimal">3</sp:cached-value></sp:value>
+            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440115"><sp:formula>='People'!B1</sp:formula><sp:cached-value type="text">Alex</sp:cached-value></sp:value>
+          </sp:record>
+        </sp:table-data>
+      </sp:data>
+      <sp:views><sp:view id="550e8400-e29b-41d4-a716-446655440140" type="grid" name="Grid" table-ref="550e8400-e29b-41d4-a716-446655440110"/></sp:views>
+    </sp:sheet>
+    <sp:sheet id="550e8400-e29b-41d4-a716-446655440102" name="People" default-view="grid" formula-view-ref="550e8400-e29b-41d4-a716-446655440141">
+      <core:metadata><core:title>People</core:title></core:metadata>
+      <sp:schema>
+        <sp:table id="550e8400-e29b-41d4-a716-446655440120" name="People">
+          <sp:field id="550e8400-e29b-41d4-a716-446655440121" name="Email" type="text"/>
+          <sp:field id="550e8400-e29b-41d4-a716-446655440122" name="Name" type="text"/>
+        </sp:table>
+      </sp:schema>
+      <sp:data>
+        <sp:table-data table-ref="550e8400-e29b-41d4-a716-446655440120">
+          <sp:record id="550e8400-e29b-41d4-a716-446655440131">
+            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440121">alex@example.test</sp:value>
+            <sp:value field-ref="550e8400-e29b-41d4-a716-446655440122">Alex</sp:value>
+          </sp:record>
+        </sp:table-data>
+      </sp:data>
+      <sp:views><sp:view id="550e8400-e29b-41d4-a716-446655440141" type="grid" name="Grid" table-ref="550e8400-e29b-41d4-a716-446655440120"/></sp:views>
+    </sp:sheet>
+  </sp:sheets>
+</sp:spreadsheet>

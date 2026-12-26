@@ -101,6 +101,18 @@ For Value-level formatting, the referenced Field determines which type-specific 
 
 The initial scope focuses on ordinary tabular editing, basic field/cell formatting, dropdowns, and practical date display. Charts and pivot tables are explicitly deferred and are not part of Spreadsheet 1.0.0. Advanced spreadsheet analytics and automation are also excluded.
 
+## 6.2 Formulas
+
+Spreadsheet 1.0.0 supports Google Sheets-style A1 formulas in computed Fields. The normative formula syntax, XML representation, supported function catalog, reference rules, recalculation behavior, and error semantics are defined in [Formula Language 1.0.0](formula-language.md).
+
+A formula is stored as source text in a `formula` child of a `value`; an optional `cached-value` stores the last calculated result separately. Formula source is authoritative and cached values are never authoritative. A formula Field is marked `computed="true"`. Formula expressions begin with `=`, for example `=A1+B1` or `=SUM(A1:A10)`.
+
+The formula language uses familiar Google Sheets A1 references, including ranges, absolute/mixed references, and same-Spreadsheet cross-Sheet references. A range uses a colon (for example `SUM(A1:A10)`); `SUM(A1+A10)` is an expression adding two cells, not a range.
+
+A1 coordinates map to the containing Table's Field declaration order and Record order. Because a Sheet may contain multiple Tables, a Sheet targeted by a cross-Sheet formula MUST identify one Grid View through `formula-view-ref`; that View's Table supplies the target Sheet's cross-Sheet A1 address space. Formula structural edits MUST adjust references to preserve logical cell identity or fail atomically.
+
+Formula evaluation is deterministic, safe, locale-independent, and performed without executing formula text as host-language code. The initial supported function catalog is explicit; unknown functions produce a defined formula error rather than an approximation. External workbooks, network functions, macros, Apps Script, add-ons, and custom functions are outside this contract.
+
 ## 7. Validation and safety
 
 A conforming reader/writer must validate the XML envelope, UUIDs, unique Sheet/Table/Field names, Record identity, one-to-one Table/data bindings, value-to-Field references, field types, enum option IDs, reference targets, and view bindings. It must reject duplicate IDs, dangling required references, duplicate names within their owner, invalid values, and invalid extension/root/namespace combinations.
@@ -134,3 +146,15 @@ The former legacy-import requirement REQ-SPREADSHEET-012 was withdrawn before an
 - **REQ-SPREADSHEET-018**: A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.
 - **REQ-SPREADSHEET-019**: A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.
 - **REQ-SPREADSHEET-020**: A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension.
+- **REQ-SPREADSHEET-021**: A formula value MUST store its formula source separately from any cached calculated result.
+- **REQ-SPREADSHEET-022**: A formula MUST be stored only in a Value whose owning Field is marked `computed="true"`.
+- **REQ-SPREADSHEET-023**: Formula source MUST use the leading `=` and Google Sheets-style A1 syntax defined by Formula Language 1.0.0.
+- **REQ-SPREADSHEET-024**: Same-Sheet A1 references MUST resolve against the formula cell's containing Table using Field declaration order and Record order.
+- **REQ-SPREADSHEET-025**: A Sheet targeted by a cross-Sheet A1 formula MUST identify its target Grid View using `formula-view-ref`.
+- **REQ-SPREADSHEET-026**: Cross-Sheet formulas MUST resolve only within the containing Spreadsheet.
+- **REQ-SPREADSHEET-027**: Formula structural edits MUST adjust affected references to preserve logical cell identity or reject the edit atomically.
+- **REQ-SPREADSHEET-028**: Formula evaluation MUST be deterministic and MUST NOT execute formula source as host-language code.
+- **REQ-SPREADSHEET-029**: Formula dependencies MUST be recalculated when an input changes, and circular dependencies MUST produce a defined formula error.
+- **REQ-SPREADSHEET-030**: Formula functions MUST be limited to the explicitly supported catalog; unsupported functions MUST NOT be approximated.
+- **REQ-SPREADSHEET-031**: Formula parsing and evaluation MUST be locale-independent.
+- **REQ-SPREADSHEET-032**: A cached formula result MUST be treated as non-authoritative and recalculated when stale or invalid.

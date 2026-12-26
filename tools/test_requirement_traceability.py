@@ -11,7 +11,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         generated = build()
         self.assertEqual(published, generated)
         self.assertEqual(published["status"], "audit-incomplete")
-        self.assertEqual(len(published["requirements"]), 139)
+        self.assertEqual(len(published["requirements"]), 151)
         self.assertEqual(published["duplicateRequirementIds"], [])
 
     def test_candidate_links_are_explicitly_unverified_and_paths_exist(self):
@@ -113,7 +113,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
             {
                 "core/1.0.0/specification.md": 75,
                 "extensions/document/1.0.0/specification.md": 32,
-                "extensions/spreadsheet/1.0.0/specification.md": 18,
+                "extensions/spreadsheet/1.0.0/specification.md": 30,
                 "validation/reports/validation-report.md": 14,
             },
         )

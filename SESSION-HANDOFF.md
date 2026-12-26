@@ -66,8 +66,8 @@ For every meaningful product request:
 - `WP-4-PLAN.md` is the active detailed plan for Validation and Diagnostics completion.
 - `validation/rules/requirement-traceability-audit.md` explains the current traceability evidence and remaining review work.
 - At code/test baseline `3a53e8a`, local verification reports 150 unit tests passing and the full repository validator passing in `/tmp/formora-spec-venv`; GitHub Actions Run #45 passed for the exact commit SHA `3a53e8af3bd12fac650f67e571790499af64ff84`. Later documentation-only commits have not been rerun in CI.
-- Exactly 39 of 139 requirements have an explicit reviewed mapping or disposition; 100 remain under semantic review. The audit remains incomplete and family-prefix candidate links remain unverified.
-- Diagnostic coverage contains 195 registered codes: 189 covered, 4 pending preservation/security, and 2 deprecated. No positive-only or implemented-untested codes remain.
+- Exactly 39 of 151 requirements have an explicit reviewed mapping or disposition; 112 remain under semantic review. The audit remains incomplete and family-prefix candidate links remain unverified.
+- Diagnostic coverage contains 204 registered codes: 164 covered, 38 pending, and 2 deprecated. No positive-only or implemented-untested codes remain.
 - WP-4.5 and G3 are still open. WP-5 Preservation, WP-6 Security, and WP-7 Independent Interoperability remain release work areas.
 - All current Core, Document, and Spreadsheet candidates remain Draft. Do not create normative release tags until every applicable release gate is passed and the user authorizes release.
 
@@ -89,3 +89,11 @@ For every meaningful product request:
 - Generated inventories and coverage reports are evidence aids; they do not prove semantic traceability by themselves.
 - A passing repository test suite does not prove preservation through an independent Writer, hostile-input safety, or third-party interoperability.
 - Charts and pivot tables are not approved initial Spreadsheet capabilities unless separately decided and specified.
+
+
+## Spreadsheet formulas (2026-12-26)
+
+- User selected Google Sheets-style A1 formulas (for example `=A1+B1`, `=SUM(A1:A10)`, and cross-Sheet `='Sales Data'!B2`). A colon defines a range; `SUM(A1+A10)` is an expression, not a range.
+- Formula Language 1.0.0 and Spreadsheet XML semantics are being added. Formula source and cached result are separate; formula values belong to computed Fields. Cross-Sheet references use a designated Grid View via `formula-view-ref`.
+- The Spec includes formula examples, conformance vectors, semantic tests, and diagnostics. Application has a parser/evaluator foundation, but the XML reader/model, dependency graph, persistence, and actual Sheet Editor integration are still pending.
+- Local semantic/traceability/coverage tests pass (21 tests). Full Spec suite is blocked in the current remote environment by missing `lxml`; Application tests/typecheck are blocked because Node.js/pnpm are unavailable on PATH.

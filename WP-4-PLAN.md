@@ -1,3 +1,10 @@
+## Current status — 2026-12-26
+
+- Formula support is being added to Spreadsheet 1.0.0 using Google Sheets-style A1 syntax; see [FORMULA-IMPLEMENTATION-PLAN.md](FORMULA-IMPLEMENTATION-PLAN.md) and the normative [Formula Language](extensions/spreadsheet/1.0.0/formula-language.md).
+- Current requirement inventory: 151 records (Core 75, Document 32, Spreadsheet 30, Validation Report 14). 39 have reviewed mappings/dispositions; 112 remain under semantic review.
+- Current diagnostic registry: 204 codes (164 covered, 38 pending, 2 deprecated).
+- Formula semantic tests, requirement traceability, and validation coverage checks pass. Full Schematron validation remains pending because `lxml` is unavailable in this workspace.
+
 # WP-4 — Validation and Diagnostics Completion Plan
 
 - Status: **In progress — WP-4.5 semantic traceability review**

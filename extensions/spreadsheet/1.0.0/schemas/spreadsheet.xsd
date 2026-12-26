@@ -23,6 +23,7 @@
                 <xs:attribute name="id" type="core:uuid-v4" use="required"/>
                 <xs:attribute name="name" type="xs:token" use="required"/>
                 <xs:attribute name="default-view" type="xs:token" use="optional"/>
+                <xs:attribute name="formula-view-ref" type="core:uuid-v4" use="optional"/>
                 <xs:anyAttribute namespace="##other" processContents="lax"/>
               </xs:complexType>
             </xs:element>

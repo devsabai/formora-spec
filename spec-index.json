@@ -68,7 +68,8 @@
         }
       ],
       "compatibility": ">=1.0.0 <2.0.0",
-      "dependencyManifest": "extensions/spreadsheet/1.0.0/dependency.yaml"
+      "dependencyManifest": "extensions/spreadsheet/1.0.0/dependency.yaml",
+      "formulaLanguage": "extensions/spreadsheet/1.0.0/formula-language.md"
     }
   ]
 }

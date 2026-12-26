@@ -14,6 +14,9 @@ ASSERTION_CODES = [
     "SHEET-SPREADSHEET-007", "SHEET-SPREADSHEET-008", "SHEET-SPREADSHEET-009",
     "SHEET-SPREADSHEET-010", "SHEET-SPREADSHEET-011", "SHEET-SPREADSHEET-012",
     "SHEET-SPREADSHEET-013", "SHEET-SPREADSHEET-014",
+    "SHEET-FORMULA-001", "SHEET-FORMULA-002", "SHEET-FORMULA-003",
+    "SHEET-FORMULA-004", "SHEET-FORMULA-005", "SHEET-FORMULA-006",
+    "SHEET-FORMULA-007",
 ]
 SCHEMATRON = isoschematron.Schematron(
     etree.parse(str(ROOT / "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch")),
@@ -32,7 +35,7 @@ class SpreadsheetSchematronTests(unittest.TestCase):
         self.assertIn(code, failed)
 
     def test_all_spreadsheet_schematron_assertions_have_negative_coverage(self):
-        self.assertEqual(len(ASSERTION_CODES), 14)
+        self.assertEqual(len(ASSERTION_CODES), 21)
         cases = {}
         t = parse_valid(); t.getroot().set("format-version", "9.0.0"); cases["001"] = t
         t = parse_valid(); t.getroot().remove(t.getroot().find("{urn:formora:core:1}metadata")); cases["002"] = t
@@ -51,6 +54,17 @@ class SpreadsheetSchematronTests(unittest.TestCase):
         for suffix, tree in cases.items():
             with self.subTest(assertion=suffix):
                 self.assert_rule(tree, f"SHEET-SPREADSHEET-{suffix}")
+
+    def test_formula_assertions_have_negative_coverage(self):
+        formula_fixture = ROOT / "extensions/spreadsheet/1.0.0/examples/formulas-basic.fspreadsheet"
+        formula_value = "sp:sheets/sp:sheet[1]/sp:data/sp:table-data/sp:record/sp:value[@field-ref='550e8400-e29b-41d4-a716-446655440114']"
+        t = etree.parse(str(formula_fixture)); t.find("sp:sheets/sp:sheet", NS).set("formula-view-ref", "missing"); self.assert_rule(t, "SHEET-FORMULA-001")
+        t = etree.parse(str(formula_fixture)); t.find("sp:sheets/sp:sheet[1]/sp:schema/sp:table/sp:field[@name='Total']", NS).set("computed", "sometimes"); self.assert_rule(t, "SHEET-FORMULA-002")
+        t = etree.parse(str(formula_fixture)); t.find("sp:sheets/sp:sheet[1]/sp:schema/sp:table/sp:field[@name='Total']", NS).set("computed", "false"); self.assert_rule(t, "SHEET-FORMULA-003")
+        t = etree.parse(str(formula_fixture)); t.find(formula_value, NS).find("sp:formula", NS).text = "1+2"; self.assert_rule(t, "SHEET-FORMULA-004")
+        t = etree.parse(str(formula_fixture)); value=t.find(formula_value, NS); value.append(deepcopy(value.find("sp:cached-value", NS))); self.assert_rule(t, "SHEET-FORMULA-005")
+        t = etree.parse(str(formula_fixture)); t.find(formula_value, NS).text = "literal"; self.assert_rule(t, "SHEET-FORMULA-006")
+        t = etree.parse(str(formula_fixture)); value=t.find(formula_value, NS); value.remove(value.find("sp:formula", NS)); self.assert_rule(t, "SHEET-FORMULA-007")
 
 
 if __name__ == "__main__":

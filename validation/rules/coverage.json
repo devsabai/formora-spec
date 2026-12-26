@@ -2738,90 +2738,294 @@
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "pending",
-      "sourcePaths": [],
-      "testPaths": [],
-      "directTestPaths": [],
-      "positivePaths": [],
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet"
+      ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
+      "vectorPaths": []
     },
     {
       "code": "SHEET-FORMULA-002",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "pending",
-      "sourcePaths": [],
-      "testPaths": [],
-      "directTestPaths": [],
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
+      "vectorPaths": []
     },
     {
       "code": "SHEET-FORMULA-003",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "pending",
-      "sourcePaths": [],
-      "testPaths": [],
-      "directTestPaths": [],
-      "positivePaths": [],
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet"
+      ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
+      "vectorPaths": []
     },
     {
       "code": "SHEET-FORMULA-004",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "pending",
-      "sourcePaths": [],
-      "testPaths": [],
-      "directTestPaths": [],
-      "positivePaths": [],
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet"
+      ],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
+      "vectorPaths": []
     },
     {
       "code": "SHEET-FORMULA-005",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "pending",
-      "sourcePaths": [],
-      "testPaths": [],
-      "directTestPaths": [],
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
+      "vectorPaths": []
     },
     {
       "code": "SHEET-FORMULA-006",
       "owner": "sheet",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "pending",
-      "sourcePaths": [],
-      "testPaths": [],
-      "directTestPaths": [],
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "Implementation is assigned to the stated Work Package; this code is not yet emitted by a current validator."
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-007",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-008",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-009",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-010",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-011",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-012",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-013",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-014",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "SHEET-FORMULA-015",
+      "owner": "sheet",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "tools/spreadsheet_semantics.py"
+      ],
+      "testPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_spreadsheet_formula_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
     },
     {
       "code": "SHEET-ID-001",

@@ -6,9 +6,9 @@
     "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
     "validation/reports/validation-report.sch"
   ],
-  "assertionCount": 104,
+  "assertionCount": 111,
   "coverageSummary": {
-    "covered": 104,
+    "covered": 111,
     "positive-only": 0,
     "implemented-untested": 0,
     "pending": 0,
@@ -1240,6 +1240,21 @@
       "plannedWorkPackage": null
     },
     {
+      "code": "SHEET-FORMULA-002",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:field[@computed]",
+      "test": "@computed='true' or @computed='false'",
+      "requirement": "computed MUST be true or false.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
       "code": "SHEET-SPREADSHEET-013",
       "kind": "assert",
       "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
@@ -1387,6 +1402,99 @@
       "context": "sp:sheet",
       "test": "not(@default-view) or @default-view = sp:views/sp:view/@type",
       "requirement": "default-view MUST identify a declared View.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-FORMULA-001",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:sheet[@formula-view-ref]",
+      "test": "sp:views/sp:view[@id=current()/@formula-view-ref and @type='grid']",
+      "requirement": "formula-view-ref MUST identify a Grid View declared by the same Sheet.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-FORMULA-007",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:value[sp:cached-value and not(sp:formula)]",
+      "test": "false()",
+      "requirement": "cached-value is valid only alongside a formula.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-FORMULA-003",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:value[sp:formula]",
+      "test": "ancestor::sp:sheet/sp:schema/sp:table/sp:field[@id = current()/@field-ref and @computed='true']",
+      "requirement": "A formula Value MUST belong to a computed Field.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-FORMULA-004",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:value[sp:formula]",
+      "test": "count(sp:formula)=1 and starts-with(normalize-space(sp:formula),'=')",
+      "requirement": "A formula Value MUST contain exactly one formula beginning with '='.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/spreadsheet/formulas-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-FORMULA-005",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:value[sp:formula]",
+      "test": "count(sp:cached-value) <= 1",
+      "requirement": "A formula Value MUST contain no more than one cached-value.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "SHEET-FORMULA-006",
+      "kind": "assert",
+      "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "pattern": "sheet-contract",
+      "context": "sp:value[sp:formula]",
+      "test": "not(text()[normalize-space(.)!=''])",
+      "requirement": "A formula Value MUST NOT also contain a literal text value.",
       "coverageStatus": "covered",
       "testPaths": [
         "tools/test_spreadsheet_schematron.py"

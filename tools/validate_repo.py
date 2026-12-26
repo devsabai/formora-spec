@@ -241,7 +241,7 @@ def main() -> None:
         ROOT / "conformance/document/valid-advanced.fdocument",
         ROOT / "conformance/preservation/unknown-content-roundtrip.xml",
     ]
-    spreadsheet_positive = [ROOT / "extensions/spreadsheet/1.0.0/examples/basic.fspreadsheet", ROOT / "conformance/spreadsheet/valid-basic.fspreadsheet"]
+    spreadsheet_positive = [ROOT / "extensions/spreadsheet/1.0.0/examples/basic.fspreadsheet", ROOT / "extensions/spreadsheet/1.0.0/examples/formulas-basic.fspreadsheet", ROOT / "conformance/spreadsheet/valid-basic.fspreadsheet"]
     for path in spreadsheet_positive:
         validate_xsd(spreadsheet_schema, path, True)
         validate_schematron(core_sch, path, True)

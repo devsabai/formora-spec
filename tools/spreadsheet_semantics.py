@@ -119,6 +119,8 @@ def validate_spreadsheet_semantics(root):
             if len(field_names) != len(set(field_names)):
                 diagnostics.append(("SHEET-SPREADSHEET-021", f"Field names in Table {table.get('id')} are not unique."))
             for field in fields:
+                if field.get("computed") not in {None, "true", "false"}:
+                    diagnostics.append(("SHEET-FORMULA-008", f"Field {field.get('id')} computed must be true or false."))
                 field_formats = field.findall(f"{SP}format")
                 if len(field_formats) > 1:
                     diagnostics.append(("SHEET-SPREADSHEET-029", f"Field {field.get('id')} may contain at most one format element."))
@@ -157,7 +159,27 @@ def validate_spreadsheet_semantics(root):
                     field = fields[value.get("field-ref")]
                     option_node = field.find(f"{SP}options")
                     option_ids = {option.get("id") for option in option_node.findall(f"{SP}option")} if option_node is not None else set()
-                    if not _valid_value(field, value.text, option_ids):
+                    formula = value.find(f"{SP}formula")
+                    cached = value.find(f"{SP}cached-value")
+                    if formula is not None:
+                        formula_source = (formula.text or "").strip()
+                        if "!" in formula_source:
+                            for match in re.finditer(r"(?:'((?:[^']|'')+)'|([A-Za-z_][A-Za-z0-9_.]*))!", formula_source):
+                                target_name = (match.group(1) or match.group(2) or "").replace("''", "'")
+                                target_sheet = next((item for item in sheets if _key(item.get("name")) == _key(target_name)), None)
+                                if target_sheet is None or not target_sheet.get("formula-view-ref"):
+                                    diagnostics.append(("SHEET-FORMULA-015", f"Cross-Sheet formula target {target_name!r} is missing or has no formula-view-ref."))
+                        if field.get("computed") != "true":
+                            diagnostics.append(("SHEET-FORMULA-009", f"Formula in Field {field.get('id')} requires computed=true."))
+                        if not (formula.text or "").strip().startswith("="):
+                            diagnostics.append(("SHEET-FORMULA-010", "Formula source must begin with '='."))
+                        if value.text and value.text.strip():
+                            diagnostics.append(("SHEET-FORMULA-011", "Formula Value cannot also contain a literal value."))
+                        if len(value.findall(f"{SP}formula")) != 1 or len(value.findall(f"{SP}cached-value")) > 1:
+                            diagnostics.append(("SHEET-FORMULA-012", "Formula Value must contain one formula and at most one cached result."))
+                    elif cached is not None:
+                        diagnostics.append(("SHEET-FORMULA-013", "cached-value is valid only with a formula."))
+                    elif not _valid_value(field, value.text, option_ids):
                         diagnostics.append(("SHEET-SPREADSHEET-028", f"Value for Field {field.get('id')} does not match type {field.get('type')!r}."))
                     value_formats = value.findall(f"{SP}format")
                     if len(value_formats) > 1:
@@ -169,6 +191,11 @@ def validate_spreadsheet_semantics(root):
             for view in views.findall(f"{SP}view"):
                 if view.get("table-ref") not in table_by_id:
                     diagnostics.append(("SHEET-SPREADSHEET-025", f"View {view.get('id')} table-ref does not resolve in its Sheet."))
+        formula_view_ref = sheet.get("formula-view-ref")
+        if formula_view_ref:
+            formula_view = None if views is None else next((v for v in views.findall(f"{SP}view") if v.get("id") == formula_view_ref and v.get("type") == "grid"), None)
+            if formula_view is None:
+                diagnostics.append(("SHEET-FORMULA-014", f"Sheet {sheet.get('id')} formula-view-ref must identify a Grid View in that Sheet."))
 
         for table in tables:
             fields = {field.get("id"): field for field in table.findall(f"{SP}field") if field.get("id")}

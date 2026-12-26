@@ -115,6 +115,15 @@
       "rules": [
         "SHEET-SPREADSHEET-012"
       ]
+    },
+    {
+      "path": "spreadsheet/formulas-basic.fspreadsheet",
+      "expected": "valid",
+      "rules": [
+        "SHEET-FORMULA-001",
+        "SHEET-FORMULA-003",
+        "SHEET-FORMULA-004"
+      ]
     }
   ],
   "selectedDrafts": [

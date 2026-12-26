@@ -987,6 +987,69 @@
       "meaning": "A calculated Field contains stored values instead of a disposable calculation cache."
     },
     {
+      "code": "SHEET-FORMULA-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A cached formula result exists without a formula source."
+    },
+    {
+      "code": "SHEET-FORMULA-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A computed Field attribute is invalid."
+    },
+    {
+      "code": "SHEET-FORMULA-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A formula Value requires a computed Field."
+    },
+    {
+      "code": "SHEET-FORMULA-010",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "Formula source must begin with an equals sign."
+    },
+    {
+      "code": "SHEET-FORMULA-011",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A formula Value cannot also contain a literal value."
+    },
+    {
+      "code": "SHEET-FORMULA-012",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A formula Value must contain exactly one formula and at most one cached result."
+    },
+    {
+      "code": "SHEET-FORMULA-013",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A cached result is valid only when a formula source is present."
+    },
+    {
+      "code": "SHEET-FORMULA-014",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "The formula-view-ref does not identify a Grid View in the same Sheet."
+    },
+    {
+      "code": "SHEET-FORMULA-015",
+      "severity": "error",
+      "status": "active",
+      "owner": "sheet",
+      "meaning": "A cross-Sheet formula target is missing or does not identify a formula Grid View."
+    },
+    {
       "code": "SHEET-ID-001",
       "severity": "error",
       "status": "active",
