@@ -1324,7 +1324,7 @@
       "sourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
       "pattern": "sheet-contract",
       "context": "sp:sheet",
-      "test": "not(@formula-view-ref) or count(sp:views/sp:view[@type='grid'][@id = ../../@formula-view-ref]) = 1",
+      "test": "not(@formula-view-ref) or @formula-view-ref = sp:views/sp:view[@type='grid']/@id",
       "requirement": "formula-view-ref MUST identify a Grid View declared by the same Sheet.",
       "coverageStatus": "covered",
       "testPaths": [

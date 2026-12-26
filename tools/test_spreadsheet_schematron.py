@@ -58,7 +58,7 @@ class SpreadsheetSchematronTests(unittest.TestCase):
     def test_formula_assertions_have_negative_coverage(self):
         formula_fixture = ROOT / "extensions/spreadsheet/1.0.0/examples/formulas-basic.fspreadsheet"
         formula_value = "sp:sheets/sp:sheet[1]/sp:data/sp:table-data/sp:record/sp:value[@field-ref='550e8400-e29b-41d4-a716-446655440114']"
-        t = etree.parse(str(formula_fixture)); t.find("sp:sheets/sp:sheet", NS).set("formula-view-ref", "missing"); self.assert_rule(t, "SHEET-FORMULA-001")
+        t = etree.parse(str(formula_fixture)); t.find("sp:sheets/sp:sheet[@name='People']", NS).set("formula-view-ref", "missing"); self.assert_rule(t, "SHEET-FORMULA-001")
         t = etree.parse(str(formula_fixture)); t.find("sp:sheets/sp:sheet[1]/sp:schema/sp:table/sp:field[@name='Total']", NS).set("computed", "sometimes"); self.assert_rule(t, "SHEET-FORMULA-002")
         t = etree.parse(str(formula_fixture)); t.find("sp:sheets/sp:sheet[1]/sp:schema/sp:table/sp:field[@name='Total']", NS).set("computed", "false"); self.assert_rule(t, "SHEET-FORMULA-003")
         t = etree.parse(str(formula_fixture)); t.find(formula_value, NS).find("sp:formula", NS).text = "1+2"; self.assert_rule(t, "SHEET-FORMULA-004")
