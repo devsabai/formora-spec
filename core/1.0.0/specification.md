@@ -35,7 +35,7 @@ An implementation MUST declare its Core/extension versions and conformance level
 
 **REQ-CORE-XML-006** A writer MUST NOT change the namespace URI or local name of unknown content.
 
-The Core namespace is `urn:formora:core:1`. Document and Sheet namespaces are `urn:formora:document:1` and `urn:formora:sheet:1`.
+The Core namespace is `urn:formora:core:1`. Document and Spreadsheet namespaces are `urn:formora:document:1` and `urn:formora:spreadsheet:1`. A Sheet is an element within a Spreadsheet and does not have a standalone namespace or file format in the current product model.
 
 ## 3. Root envelope
 

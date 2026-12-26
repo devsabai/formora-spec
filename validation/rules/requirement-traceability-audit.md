@@ -20,7 +20,7 @@ The JSON artifact includes each requirement's source line and statement, plus ca
 3. Add a validator that rejects duplicate/missing requirement IDs, dangling rule/code/test references, and any requirement without an explicit reviewed disposition.
 4. Keep preservation and security implementation gaps assigned to their respective later work packages; traceability must not imply those capabilities are implemented.
 
-Three assertion relationships have now been reviewed (one complete and two partial). Partial mappings deliberately do not imply full parent-requirement coverage. Until the remaining requirements have reviewed mappings or explicit dispositions, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
+Seven assertion relationships have now been reviewed (two complete and five partial). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register is still only an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
 
 ## 2026-12-25 — Stable extension/report requirement IDs
 

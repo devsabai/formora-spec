@@ -1,6 +1,6 @@
 # WP-4 — Validation and Diagnostics Completion Plan
 
-- Status: **In progress — final WP-4.5 semantic traceability review**
+- Status: **In progress — WP-4.5 semantic traceability review**
 - Started: 2026-12-25
 - Release gate: G3
 - Scope: Core, Document, Sheet, validation-report contracts, diagnostic registry, Schematron assertions, semantic validators, conformance fixtures, and coverage metadata.
@@ -54,8 +54,9 @@ Make every active normative validation requirement traceable to its specificatio
 
 - [ ] Build exhaustive, semantically reviewed requirement-to-rule-to-code-to-test traceability (not only code-to-file coverage).
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
-- [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (latest coverage is 186 covered, 4 pending, 2 deprecated across 192 codes).
-- [x] Assign stable requirement IDs to normative Document, Sheet, and Validation Report statements (32 Document, 11 Sheet, 14 Report); semantic exact-link review for Core and extension requirements remains open.
+- [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (current inventory: 195 codes — 189 covered, 4 pending, 2 deprecated).
+- [x] Assign stable requirement IDs across Core (75), Document (32), retired standalone Sheet (11), Spreadsheet (19), and Validation Report (14): 151 unique IDs total.
+- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 7 assertion mappings (2 complete, 5 partial); family-prefix candidates remain unverified.
 - [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.
@@ -72,6 +73,15 @@ Make every active normative validation requirement traceable to its specificatio
 - Verification: **144 unit tests passed**; repository validator passed (31 XML-family files, five XSDs, five Schematron sets, index/JSON Schema/registry/coverage, report contracts, and positive/negative fixtures); git diff --check passed. Preservation round-trip still requires a real Reader/Writer harness. WP-4.5 and G3 remain open.
 
 ## Execution log
+
+### 2026-12-26 — Handoff/release baseline reconciliation and Core namespace correction
+
+- Reconciled `SESSION-HANDOFF.md` and `RELEASE-READINESS.md` against current repository artifacts and local verification at `9f72e91`; pushed documentation update `e213241`.
+- Revalidated the baseline: 144 unit tests passed and the repository validator passed using `/tmp/formora-spec-venv/bin/python`; CI for the exact baseline commit was not confirmed.
+- Confirmed the current requirement inventory has 151 unique IDs and the reviewed mapping register has 7 assertion mappings (2 complete, 5 partial). WP-4.5 remains open; family-prefix links are discovery candidates, not verified traceability.
+- Corrected the Core XML profile namespace statement: current Document and Spreadsheet namespaces are `urn:formora:document:1` and `urn:formora:spreadsheet:1`; Sheet is an element inside Spreadsheet, not a standalone namespace/file format.
+- This namespace correction is Specification-only: the Application repository already contains the current Spreadsheet namespace in its active format guidance and examples; no Application file-format behavior change is proposed.
+- Next WP-4.5 increment: extend semantic review beyond the seven existing mappings, including evidence/disposition handling for Core XML-profile requirements that are not Schematron diagnostics.
 
 ### 2026-12-25
 
