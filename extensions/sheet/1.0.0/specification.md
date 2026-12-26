@@ -1,8 +1,10 @@
-> **Deprecated legacy format:** This single-Sheet format is retained only for explicit `.fsheet` import and compatibility testing. New files MUST use [Spreadsheet 1.0.0](../../spreadsheet/1.0.0/specification.md) with the `.fspreadsheet` extension. Do not rename a legacy file to make it a Spreadsheet.
+> **RETIRED — HISTORICAL ARCHIVE ONLY:** This standalone Sheet format is not supported. No `.fsheet` file opening, import, conversion, migration, or backward compatibility is defined. Current Formora files use [Spreadsheet 1.0.0](../../spreadsheet/1.0.0/specification.md) with the `.fspreadsheet` extension; a Sheet exists only as a child of a Spreadsheet.
+
+This document and its associated schema/rules are retained solely to preserve design history and maintainer traceability. They are not current normative input for AI consumers or Formora implementations.
 
 # Formora Sheet Extension 1.0.0
 
-- Status: Draft — formula/data semantics baseline complete; broader validation and interoperability work remains
+- Status: Retired historical archive — not supported by current Formora implementations
 - Extension version: 1.0.0
 - Namespace: `urn:formora:sheet:1`
 - File extension: `.fsheet`

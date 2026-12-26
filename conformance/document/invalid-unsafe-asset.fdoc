@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<doc:document xmlns:doc="urn:formora:document:1" xmlns:core="urn:formora:core:1" id="00000000-0000-4000-8000-000000000102" format-version="1.0.0" core-version-range="&gt;=1.0.0 &lt;2.0.0">
-  <core:metadata><core:created-at>2026-12-24T10:00:00Z</core:created-at><core:title>Invalid Asset</core:title></core:metadata>
-  <doc:sections><doc:section><doc:body><doc:image asset="assets/../outside.png" alt="Outside file"/></doc:body></doc:section></doc:sections>
-</doc:document>

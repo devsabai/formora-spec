@@ -2619,20 +2619,14 @@
         "tools/sheet_semantics.py"
       ],
       "testPaths": [
-        "conformance/sheet/invalid-missing-table-data.fsheet",
         "conformance/sheet/semantic-vectors.json",
-        "conformance/sheet/valid-basic.fsheet",
         "tools/test_sheet_semantics.py"
       ],
       "directTestPaths": [
         "tools/test_sheet_semantics.py"
       ],
-      "positivePaths": [
-        "conformance/sheet/valid-basic.fsheet"
-      ],
-      "negativePaths": [
-        "conformance/sheet/invalid-missing-table-data.fsheet"
-      ],
+      "positivePaths": [],
+      "negativePaths": [],
       "vectorPaths": [
         "conformance/sheet/semantic-vectors.json"
       ]
@@ -2901,7 +2895,6 @@
         "tools/sheet_semantics.py"
       ],
       "testPaths": [
-        "conformance/sheet/invalid-formula-cycle.fsheet",
         "conformance/sheet/semantic-vectors.json",
         "tools/test_sheet_semantics.py"
       ],
@@ -2909,9 +2902,7 @@
         "tools/test_sheet_semantics.py"
       ],
       "positivePaths": [],
-      "negativePaths": [
-        "conformance/sheet/invalid-formula-cycle.fsheet"
-      ],
+      "negativePaths": [],
       "vectorPaths": [
         "conformance/sheet/semantic-vectors.json"
       ]
@@ -3195,15 +3186,12 @@
         "extensions/sheet/1.0.0/schematron/sheet.sch"
       ],
       "testPaths": [
-        "conformance/sheet/valid-basic.fsheet",
         "tools/test_sheet_schematron.py"
       ],
       "directTestPaths": [
         "tools/test_sheet_schematron.py"
       ],
-      "positivePaths": [
-        "conformance/sheet/valid-basic.fsheet"
-      ],
+      "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },
@@ -3918,15 +3906,12 @@
         "tools/sheet_semantics.py"
       ],
       "testPaths": [
-        "conformance/sheet/valid-basic.fsheet",
         "tools/test_sheet_schematron.py"
       ],
       "directTestPaths": [
         "tools/test_sheet_schematron.py"
       ],
-      "positivePaths": [
-        "conformance/sheet/valid-basic.fsheet"
-      ],
+      "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
     },

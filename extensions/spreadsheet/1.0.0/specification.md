@@ -107,21 +107,11 @@ A conforming reader/writer must validate the XML envelope, UUIDs, unique Sheet/T
 
 XML parsers must disable DTD and external entity processing, external network access, and XInclude unless a separately specified safe local mechanism is used. Unknown extension content must not be silently discarded. A file that cannot be safely preserved must be opened read-only or rejected.
 
-## 8. Legacy compatibility and migration
+## 8. File extension policy
 
-The former `.fsheet` format is a single-Sheet XML format using root `<sheet>` and namespace `urn:formora:sheet:1`. It is not a Spreadsheet and must not be accepted as `.fspreadsheet` by renaming its extension.
+`.fspreadsheet` is the only supported filename extension for the Spreadsheet format. The former `.fsheet` extension and standalone Sheet vocabulary `urn:formora:sheet:1` are retired and unsupported. Files with the former `.fsheet` extension MUST NOT be opened, imported, converted, renamed, or migrated as Formora files. No backward-compatibility path is defined. A Sheet is represented only as a child of a `.fspreadsheet` Spreadsheet root.
 
-A conforming legacy importer follows this explicit mapping:
-
-1. Validate the source as a legacy Sheet using its original `.fsheet` suffix, `<sheet>` root, and `urn:formora:sheet:1` namespace. Never edit the source.
-2. Create a new `.fspreadsheet` output with a newly generated Spreadsheet UUID. Preserve the legacy root Sheet UUID as the ID of the first child `<sheet>`; preserve Table, Field, Record, and View IDs when their ownership and uniqueness scopes remain valid.
-3. Rewrite the legacy Sheet vocabulary namespace to `urn:formora:spreadsheet:1`, wrap the payload in `<spreadsheet><sheets>`, and set the child Sheet name from its metadata title. Copy the legacy descriptive metadata to the Spreadsheet and Sheet metadata blocks; the importer must report this duplication.
-4. Preserve Table schemas, Records, values, inline enum option IDs, and supported Grid configuration. Map legacy `on-delete="set-null"` to `on-delete="clear"`; preserve `restrict` unchanged.
-5. For every legacy `reference` Field, set `target-sheet-ref` to the new child Sheet ID and preserve `target-table-ref`. Because the legacy format does not require `display-field-ref`, the importer MUST ask the user to select a display Field from the target Table before producing a writable Spreadsheet. It MUST NOT guess from field order or labels.
-6. If the source contains formulas, charts, pivots, named ranges, styles/rules whose semantics are not covered by this initial Spreadsheet contract, or unsupported field types, the importer MUST stop and present the unsupported items. It may proceed only after an explicit user-approved conversion/preservation choice with a complete report; it MUST NOT discard or flatten semantics silently.
-7. Write to a new destination, validate the complete Spreadsheet, present the transformation report, and leave the `.fsheet` source unchanged. A failed or cancelled import produces no partial output.
-
-The former `.fdoc` extension is a legacy filename for the unchanged Document XML format. The canonical Document extension is `.fdocument`. Explicit legacy opening may validate the existing Document root/namespace and copy the XML byte-for-byte to a new `.fdocument` path; the original `.fdoc` file remains unchanged.
+The former legacy-import requirement REQ-SPREADSHEET-012 was withdrawn before any stable release. The current no-backward-compatibility rule is REQ-SPREADSHEET-020.
 
 ## 9. Normative requirements
 
@@ -136,7 +126,7 @@ The former `.fdoc` extension is a legacy filename for the unchanged Document XML
 - **REQ-SPREADSHEET-009**: Deletion of a referenced Record MUST follow the declared `restrict` or `clear` policy and MUST NOT silently retarget references.
 - **REQ-SPREADSHEET-010**: Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.
 - **REQ-SPREADSHEET-011**: Legacy `.fsheet` files MUST NOT be silently renamed or treated as `.fspreadsheet` files.
-- **REQ-SPREADSHEET-012**: A legacy import MUST preserve supported data, report transformations, and leave the source unchanged.
+
 - **REQ-SPREADSHEET-013**: A Field or Value MUST contain no more than one `format` element.
 - **REQ-SPREADSHEET-014**: Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.
 - **REQ-SPREADSHEET-015**: Formatting metadata MUST NOT alter canonical stored values.
@@ -144,3 +134,4 @@ The former `.fdoc` extension is a legacy filename for the unchanged Document XML
 - **REQ-SPREADSHEET-017**: A writer MUST reject deletion atomically when any incoming reference uses `restrict`, leaving all references unchanged.
 - **REQ-SPREADSHEET-018**: A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.
 - **REQ-SPREADSHEET-019**: A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.
+- **REQ-SPREADSHEET-020**: A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension. Files with the former `.fsheet` extension and the retired standalone Sheet vocabulary MUST NOT be opened, imported, converted, renamed, or migrated. No backward-compatibility path is defined.

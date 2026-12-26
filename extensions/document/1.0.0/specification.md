@@ -196,23 +196,25 @@ XSD validates the explicit structural content model, required attributes, enumer
 
 **REQ-DOC-030** Stable Document diagnostics are registered in the public Error Code Registry. A validation report identifies the stable code, severity, message, and affected element/location. A missing asset or broken reference is retained in source and reported. Validation MUST NOT fetch external hyperlinks or assets.
 
-## 16. Compatibility and migration
+## 16. Version compatibility and file-name policy
 
-**REQ-DOC-031** Document versioning is independent of Core and Sheet. A reader MUST verify the root core-version-range and the Document format-version before editing. A newer unsupported major, invalid version, or unsatisfied Core range prevents editing. A compatible older Document may be saved without changing format-version or introducing unsupported constructs.
+**REQ-DOC-031** Document versioning is independent of Core and Spreadsheet. A reader MUST verify the root core-version-range and the Document format-version before editing. A newer unsupported major, invalid version, or unsatisfied Core range prevents editing. A compatible older Document may be saved without changing format-version or introducing unsupported constructs.
 
-**REQ-DOC-032** Migration is explicit, previewed, validated, and recoverable. Opening a file MUST NOT silently migrate it. Forward or backward migration MUST preserve Document ID, existing addressable IDs, references, unknown content, and semantic data; if complete preservation cannot be guaranteed, migration is rejected.
+**REQ-DOC-033** A conforming Formora Document file MUST use the `.fdocument` extension. Files with the former `.fdoc` extension are unsupported and MUST NOT be opened, imported, converted, renamed, or migrated as Formora Documents. No backward-compatibility path is defined.
+
+The former migration requirement REQ-DOC-032 was withdrawn before any stable release; no migration or compatibility contract exists for the retired `.fdoc` suffix.
 
 ## 17. Conformance artifacts
 
 - Document XSD: schemas/document.xsd
 - Document Schematron: schematron/document.sch
-- Example: examples/basic.fdocumentument
+- Example: examples/basic.fdocument
 - Conformance fixtures: ../../../conformance/document/README.md
 - Changelog: changelog.md
 
 The schemas and tests are executable artifacts for this Draft. A passing structural/schema suite does not replace the preservation-capable Writer round-trip requirement in WP-5 or the independent implementation review in WP-7.
 
 
-## Legacy filename compatibility
+## File extension policy
 
-The former `.fdoc` suffix is a legacy filename for this unchanged Document XML vocabulary. The canonical extension is `.fdocument`. A reader may offer explicit legacy opening/import after validating the Document root and namespace, but default discovery MUST prefer `.fdocument`. A legacy file MUST NOT be silently renamed or rewritten; migration is an explicit operation that preserves the source.
+`.fdocument` is the only supported filename extension for the Document format. The former `.fdoc` extension is unsupported; no legacy opening, import, conversion, or migration behavior is defined.

@@ -1,6 +1,8 @@
-# Document and Spreadsheet Format Transition Plan
+# Historical Document and Spreadsheet Format Transition Plan
 
-- Status: **WP-1 complete; WP-2 in progress — initial Spreadsheet 1.0 draft and conformance checks implemented**
+> **SUPERSEDED:** This plan records the original transition proposal, including legacy import/migration work that was later rejected before stable release. The current authority is [FORMAT-POLICY.md](FORMAT-POLICY.md): only `.fdocument` and `.fspreadsheet` are supported, with no backward compatibility or migration path.
+
+- Historical status at the time of this plan: WP-1 complete; WP-2 in progress — initial Spreadsheet 1.0 draft and conformance checks implemented
 - Date: 2026-12-25
 - Governing decision: Formora Application ADR-024 — Document and Multi-Sheet Spreadsheet File Formats
 

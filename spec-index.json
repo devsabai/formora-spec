@@ -50,7 +50,7 @@
       "id": "sheet",
       "kind": "extension",
       "version": "1.0.0",
-      "status": "deprecated",
+      "status": "retired",
       "namespace": "urn:formora:sheet:1",
       "path": "extensions/sheet/1.0.0",
       "specification": "extensions/sheet/1.0.0/specification.md",

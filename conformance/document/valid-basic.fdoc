@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<d:document xmlns:d="urn:formora:document:1" xmlns:core="urn:formora:core:1"
-            id="550e8400-e29b-41d4-a716-446655440100" format-version="1.0.0"
-            core-version-range="&gt;=1.0.0 &lt;2.0.0">
-  <core:metadata><core:title>Valid Document</core:title></core:metadata>
-  <d:sections><d:section id="550e8400-e29b-41d4-a716-446655440101"><d:body><d:paragraph>Hello</d:paragraph></d:body></d:section></d:sections>
-</d:document>

@@ -18,4 +18,4 @@
 ## Transition note — 2026-12-25
 
 - Canonical filename extension is `.fdocument`; XML root and namespace remain unchanged.
-- `.fdoc` is retained only as a legacy filename for explicit compatibility/import.
+- `.fdoc` is unsupported; no backward-compatibility, import, or migration path is defined.

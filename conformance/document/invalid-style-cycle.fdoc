@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<doc:document xmlns:doc="urn:formora:document:1" xmlns:core="urn:formora:core:1" id="00000000-0000-4000-8000-000000000103" format-version="1.0.0" core-version-range="&gt;=1.0.0 &lt;2.0.0">
-  <core:metadata><core:created-at>2026-12-24T10:00:00Z</core:created-at><core:title>Invalid Style Cycle</core:title></core:metadata>
-  <doc:styles>
-    <doc:style id="00000000-0000-4000-8000-000000000110" name="A" kind="paragraph" based-on="00000000-0000-4000-8000-000000000111"><doc:format alignment="left"/></doc:style>
-    <doc:style id="00000000-0000-4000-8000-000000000111" name="B" kind="paragraph" based-on="00000000-0000-4000-8000-000000000110"><doc:format alignment="right"/></doc:style>
-  </doc:styles>
-  <doc:sections><doc:section><doc:body><doc:paragraph style-ref="00000000-0000-4000-8000-000000000110">Cycle</doc:paragraph></doc:body></doc:section></doc:sections>
-</doc:document>

@@ -1430,14 +1430,10 @@
       "requirement": "There MUST be exactly one table-data for every declared table.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/sheet/invalid-missing-table-data.fsheet",
         "conformance/sheet/semantic-vectors.json",
-        "conformance/sheet/valid-basic.fsheet",
         "tools/test_sheet_semantics.py"
       ],
-      "negativePaths": [
-        "conformance/sheet/invalid-missing-table-data.fsheet"
-      ],
+      "negativePaths": [],
       "plannedWorkPackage": null
     },
     {
@@ -1495,7 +1491,6 @@
       "requirement": "Sheet schema MUST declare at least one table.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/sheet/valid-basic.fsheet",
         "tools/test_sheet_schematron.py"
       ],
       "negativePaths": [],
@@ -1646,7 +1641,6 @@
       "requirement": "Exactly one Grid view is required.",
       "coverageStatus": "covered",
       "testPaths": [
-        "conformance/sheet/valid-basic.fsheet",
         "tools/test_sheet_schematron.py"
       ],
       "negativePaths": [],

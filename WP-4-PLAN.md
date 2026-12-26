@@ -60,6 +60,17 @@ Make every active normative validation requirement traceable to its specificatio
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.
 
+### 2026-12-26 — File extension policy and AI/maintainer boundary
+
+- Recorded the current supported-format policy: `.fdocument` and `.fspreadsheet` only. `.fdoc` and `.fsheet` have no open, import, conversion, rename, migration, or backward-compatibility path.
+- Marked the former standalone Sheet extension `urn:formora:sheet:1` as retired in spec-index.json. Its specification and test artifacts remain historical maintainer material and are not current AI-consumer inputs.
+- Removed legacy migration fixtures/vectors and their migration tests. Renamed all active Document conformance fixtures to .fdocument; the active conformance manifest now contains only current Core, Document, and Spreadsheet cases.
+- Updated Document/Spreadsheet normative extension policies, current AI entry point, examples/conformance guides, handoff, and the historical transition-plan supersession notice. Added FORMAT-POLICY.md.
+- Added MAINTAINER-TOOLS.md to define Python scripts as maintainer/CI utilities, not AI-consumer dependencies or normative format sources. Updated FORMORA.md to direct AI consumers to the normative specifications and published machine-readable contracts.
+- Updated the repository validator's supported extension registry to contain only .fdocument and .fspreadsheet; added regression tests that reject .fdoc and .fsheet as unsupported.
+- Regenerated requirement traceability, assertion inventory, and diagnostic coverage. Inventory remains 151 requirement records with zero duplicate IDs and zero normative sources missing IDs; 132 Schematron assertions are covered; 195 diagnostic codes remain 189 covered, 4 pending, and 2 deprecated.
+- Verification: **144 unit tests passed**; repository validator passed (31 XML-family files, five XSDs, five Schematron sets, index/JSON Schema/registry/coverage, report contracts, and positive/negative fixtures); git diff --check passed. Preservation round-trip still requires a real Reader/Writer harness. WP-4.5 and G3 remain open.
+
 ## Execution log
 
 ### 2026-12-25

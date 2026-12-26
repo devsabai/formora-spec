@@ -5,7 +5,7 @@
 - Companion application repository: `formora` (private)
 - Product: Formora, an editor for AI-readable and AI-editable XML files (`.fdocument` and `.fspreadsheet`).
 - Status: Specification is a **Draft 1.0.0 candidate**, not a Stable or released normative format.
-- Last handoff update: 2026-12-25
+- Last handoff update: 2026-12-26
 
 ## Mission and ownership
 
@@ -30,7 +30,7 @@ This session does **not** implement the Formora desktop application, UI, Electro
 
 ## Starting procedure for a new Specification session
 
-1. Read this file first, then `FORMORA.md`, `README.md`, `CONTRIBUTING.md`, `FORMAT-TRANSITION-PLAN.md`, `WP-4-PLAN.md`, and `RELEASE-READINESS.md`.
+1. Read this file first, then `FORMORA.md`, `FORMAT-POLICY.md`, `MAINTAINER-TOOLS.md`, `README.md`, `CONTRIBUTING.md`, `WP-4-PLAN.md`, and `RELEASE-READINESS.md`. Read `FORMAT-TRANSITION-PLAN.md` only as a superseded historical record.
 2. Inspect `git status`, current branch, and recent commits. Preserve all pre-existing changes.
 3. Review the current Spec index and relevant Core/Document/Sheet specifications before making normative changes.
 4. Continue the active work package from its recorded status; do not assume an old execution log is the current baseline. Re-run the documented tests/validator when needed and record exact evidence.
@@ -40,9 +40,12 @@ This session does **not** implement the Formora desktop application, UI, Electro
 ## Current work and known boundaries
 
 - `WP-4-PLAN.md` is the active validation/diagnostics completion plan. Read its latest status and execution log before selecting the next task.
-- `FORMAT-TRANSITION-PLAN.md` records the `.fdoc`/`.fsheet` legacy transition to `.fdocument`/`.fspreadsheet`.
+- FORMAT-POLICY.md is authoritative for file extensions: only .fdocument and .fspreadsheet are supported; .fdoc and .fsheet have no backward-compatibility, import, conversion, or migration path.
+- MAINTAINER-TOOLS.md separates Python repository tooling from the normative AI-consumer contract. AI consumers do not need Python or any script under tools/.
+- `FORMAT-POLICY.md` is authoritative: only `.fdocument` and `.fspreadsheet` are supported; `.fdoc` and `.fsheet` have no backward-compatibility, import, or migration path. `FORMAT-TRANSITION-PLAN.md` is historical and superseded.
 - `RELEASE-READINESS.md` is the current source for release blockers and evidence.
 - Preservation-capable Reader/Writer round-trip testing, hostile XML/resource-limit testing, independent interoperability review, and license/IP/release policy are separate release work areas; consult the current plans rather than assuming they are complete.
+- The standalone Sheet extension is marked retired and retained only as historical maintainer material; it is not a current AI-consumer format or an import target.
 - Charts and pivot tables are not part of the initial Spreadsheet application scope unless separately approved and specified.
 
 ## Companion Application plan

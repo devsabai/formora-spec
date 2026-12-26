@@ -11,7 +11,7 @@ ROOT = Path(__file__).parents[1]
 D = "urn:formora:document:1"
 C = "urn:formora:core:1"
 NS = {"doc": D, "core": C, "svrl": "http://purl.oclc.org/dsdl/svrl"}
-FIXTURE = ROOT / "conformance/document/valid-advanced.fdoc"
+FIXTURE = ROOT / "conformance/document/valid-advanced.fdocument"
 SCHEMATRON = isoschematron.Schematron(
     etree.parse(str(ROOT / "extensions/document/1.0.0/schematron/document.sch")),
     store_report=True,

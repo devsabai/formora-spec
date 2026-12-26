@@ -4256,16 +4256,16 @@
       "id": "REQ-DOC-031",
       "source": "extensions/document/1.0.0/specification.md",
       "line": 201,
-      "statement": "Document versioning is independent of Core and Sheet. A reader MUST verify the root core-version-range and the Document format-version before editing. A newer unsupported major, invalid version, or unsatisfied Core range prevents editing. A compatible older Document may be saved without changing format-version or introducing unsupported constructs.",
+      "statement": "Document versioning is independent of Core and Spreadsheet. A reader MUST verify the root core-version-range and the Document format-version before editing. A newer unsupported major, invalid version, or unsatisfied Core range prevents editing. A compatible older Document may be saved without changing format-version or introducing unsupported constructs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
       "mappingStatus": "no-family-diagnostic-match"
     },
     {
-      "id": "REQ-DOC-032",
+      "id": "REQ-DOC-033",
       "source": "extensions/document/1.0.0/specification.md",
       "line": 203,
-      "statement": "Migration is explicit, previewed, validated, and recoverable. Opening a file MUST NOT silently migrate it. Forward or backward migration MUST preserve Document ID, existing addressable IDs, references, unknown content, and semantic data; if complete preservation cannot be guaranteed, migration is rejected.",
+      "statement": "A conforming Formora Document file MUST use the `.fdocument` extension. Files with the former `.fdoc` extension are unsupported and MUST NOT be opened, imported, converted, renamed, or migrated as Formora Documents. No backward-compatibility path is defined.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4273,7 +4273,7 @@
     {
       "id": "REQ-SHEET-001",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 50,
+      "line": 52,
       "statement": "A Table MAY declare formula-name, an immutable formula-language identifier matching the Formula Language identifier grammar. If omitted, the display name MUST itself match that grammar and is used as the formula-name. Formula-names are unique case-insensitively within the Sheet and do not change when the display name changes.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4282,7 +4282,7 @@
     {
       "id": "REQ-SHEET-002",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 61,
+      "line": 63,
       "statement": "- url and email store text values; validation MUST NOT fetch a URL or send email.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4291,7 +4291,7 @@
     {
       "id": "REQ-SHEET-003",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 66,
+      "line": 68,
       "statement": "Field properties include required, description, default, formula, unique, hidden, width, and applicable validation constraints. A default is validated against the Field type and applies only when a new Record is created; it MUST NOT silently backfill existing Records. Formula is permitted only for a calculated Field. A calculated Field MUST NOT contain authoritative stored values in data.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4300,7 +4300,7 @@
     {
       "id": "REQ-SHEET-004",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 70,
+      "line": 72,
       "statement": "The data container MUST contain exactly one table-data for every Table in schema, and no undeclared table-data. Each table-data has a table-ref to exactly one declared Table and contains zero or more Records. Each Record has a unique UUID v4 id. Each value identifies a Field by field-ref; the Field MUST belong to the owning Table. A Record MUST NOT contain duplicate values for the same Field.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4309,7 +4309,7 @@
     {
       "id": "REQ-SHEET-005",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 72,
+      "line": 74,
       "statement": "A value may be absent, explicit null (nil=\"true\"), empty Text, a non-empty typed value, or a Formula Error result. These states are distinct. A nil value MUST have no text content and MUST NOT carry type-specific value attributes. An absent value and an explicit null both evaluate as Blank in formulas, while their XML representations remain distinct. Empty Text is not Blank.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4318,7 +4318,7 @@
     {
       "id": "REQ-SHEET-006",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 86,
+      "line": 88,
       "statement": "A required Field MUST have a non-Blank value; required Text and rich-text values MUST also be non-empty. A unique Field MUST have no duplicate non-Blank typed values within its Table. Null/absent values are excluded from uniqueness comparison. Existing invalid values remain in source and are diagnosed; they MUST NOT be silently rewritten.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4327,7 +4327,7 @@
     {
       "id": "REQ-SHEET-007",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 88,
+      "line": 90,
       "statement": "Formula Fields do not store authoritative calculated values. An implementation MAY store a disposable formula cache only when it is explicitly marked as cache data and identifies the exact Formula Language version and calculation-context fingerprint. A cache MUST be ignored when either value does not match.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4336,7 +4336,7 @@
     {
       "id": "REQ-SHEET-008",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 96,
+      "line": 98,
       "statement": "A Formula Field's declared Field type MUST be compatible with every non-error result produced by its formula. Formula Errors remain explicit values and are reported by validation/calculation diagnostics. A formula dependency cycle produces #CYCLE! for every cycle member; dependent formulas receive the propagated error. Iterative calculation is not supported.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4345,7 +4345,7 @@
     {
       "id": "REQ-SHEET-009",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 98,
+      "line": 100,
       "statement": "Parsing XML, opening, displaying, indexing, or structurally validating a Sheet MUST NOT evaluate formulas. Evaluation occurs only after an explicit calculation operation with an immutable calculation instant and explicit fixed UTC offset. The evaluator MUST NOT perform I/O, network access, filesystem access, process execution, dynamic code loading, or mutation of canonical Sheet data.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4354,7 +4354,7 @@
     {
       "id": "REQ-SHEET-010",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 116,
+      "line": 118,
       "statement": "A named range is declared in the optional references container and has a UUID v4 id, display name, unique formula-name, and one or more ordered member elements. Each member identifies a Table by table-ref and a Field by field-ref; an optional record-ref narrows the member to one Record. Member order is canonical range order. All identifiers resolve by stable IDs, not current coordinates or labels. Renaming a display name MUST NOT change the formula-name or bound ID.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4363,7 +4363,7 @@
     {
       "id": "REQ-SHEET-011",
       "source": "extensions/sheet/1.0.0/specification.md",
-      "line": 138,
+      "line": 140,
       "statement": "This extension requires Core `>=1.0.0 <2.0.0`. It MUST NOT silently migrate or change format-version. Unsupported major/Core compatibility prevents editing. Older supported versions may be saved only without introducing unsupported constructs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4372,7 +4372,7 @@
     {
       "id": "REQ-SPREADSHEET-001",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 128,
+      "line": 118,
       "statement": ": A `.fspreadsheet` file MUST contain exactly one `spreadsheet` root in `urn:formora:spreadsheet:1`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4381,7 +4381,7 @@
     {
       "id": "REQ-SPREADSHEET-002",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 129,
+      "line": 119,
       "statement": ": A Spreadsheet MUST contain one or more Sheets with unique stable IDs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4390,7 +4390,7 @@
     {
       "id": "REQ-SPREADSHEET-003",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 130,
+      "line": 120,
       "statement": ": Every Sheet MUST declare at least one Table and exactly one matching data container.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4399,7 +4399,7 @@
     {
       "id": "REQ-SPREADSHEET-004",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 131,
+      "line": 121,
       "statement": ": Every Sheet MUST declare at least one Grid View.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -4421,7 +4421,7 @@
     {
       "id": "REQ-SPREADSHEET-005",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 132,
+      "line": 122,
       "statement": ": A reference Field MUST identify its target Sheet, Table, and display Field by stable IDs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4430,7 +4430,7 @@
     {
       "id": "REQ-SPREADSHEET-006",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 133,
+      "line": 123,
       "statement": ": A reference value MUST identify a Record in its declared target Table.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4439,7 +4439,7 @@
     {
       "id": "REQ-SPREADSHEET-007",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 134,
+      "line": 124,
       "statement": ": Reference dropdown choices MUST be derived from current target records and MUST NOT be stored as a copied option snapshot.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4448,7 +4448,7 @@
     {
       "id": "REQ-SPREADSHEET-008",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 135,
+      "line": 125,
       "statement": ": Cross-Sheet references MUST resolve only within the containing Spreadsheet.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4457,7 +4457,7 @@
     {
       "id": "REQ-SPREADSHEET-009",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 136,
+      "line": 126,
       "statement": ": Deletion of a referenced Record MUST follow the declared `restrict` or `clear` policy and MUST NOT silently retarget references.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4466,7 +4466,7 @@
     {
       "id": "REQ-SPREADSHEET-010",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 137,
+      "line": 127,
       "statement": ": Charts and pivot tables MUST NOT be required or implied by Spreadsheet 1.0.0 conformance.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4475,17 +4475,8 @@
     {
       "id": "REQ-SPREADSHEET-011",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 138,
+      "line": 128,
       "statement": ": Legacy `.fsheet` files MUST NOT be silently renamed or treated as `.fspreadsheet` files.",
-      "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
-      "mappingStatus": "no-family-diagnostic-match"
-    },
-    {
-      "id": "REQ-SPREADSHEET-012",
-      "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 139,
-      "statement": ": A legacy import MUST preserve supported data, report transformations, and leave the source unchanged.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4493,7 +4484,7 @@
     {
       "id": "REQ-SPREADSHEET-013",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 140,
+      "line": 130,
       "statement": ": A Field or Value MUST contain no more than one `format` element.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4502,7 +4493,7 @@
     {
       "id": "REQ-SPREADSHEET-014",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 141,
+      "line": 131,
       "statement": ": Value-level formatting MUST override only explicitly specified properties and MUST inherit unspecified properties from the Field format.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4511,7 +4502,7 @@
     {
       "id": "REQ-SPREADSHEET-015",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 142,
+      "line": 132,
       "statement": ": Formatting metadata MUST NOT alter canonical stored values.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4520,7 +4511,7 @@
     {
       "id": "REQ-SPREADSHEET-016",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 143,
+      "line": 133,
       "statement": ": Type-specific formatting properties MUST be valid for the referenced Field type and MUST use the defined 1.0 value ranges/enumerations.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4529,7 +4520,7 @@
     {
       "id": "REQ-SPREADSHEET-017",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 144,
+      "line": 134,
       "statement": ": A writer MUST reject deletion atomically when any incoming reference uses `restrict`, leaving all references unchanged.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4538,7 +4529,7 @@
     {
       "id": "REQ-SPREADSHEET-018",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 145,
+      "line": 135,
       "statement": ": A writer MUST clear all affected values atomically before completing a deletion when all incoming references use `clear`.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -4547,8 +4538,17 @@
     {
       "id": "REQ-SPREADSHEET-019",
       "source": "extensions/spreadsheet/1.0.0/specification.md",
-      "line": 146,
+      "line": 136,
       "statement": ": A writer MUST reject deletion of a display Field while any reference Field uses its stable ID as `display-field-ref`.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "mappingStatus": "no-family-diagnostic-match"
+    },
+    {
+      "id": "REQ-SPREADSHEET-020",
+      "source": "extensions/spreadsheet/1.0.0/specification.md",
+      "line": 137,
+      "statement": ": A conforming Formora Spreadsheet file MUST use the `.fspreadsheet` extension. Files with the former `.fsheet` extension and the retired standalone Sheet vocabulary MUST NOT be opened, imported, converted, renamed, or migrated. No backward-compatibility path is defined.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
       "mappingStatus": "no-family-diagnostic-match"
@@ -4689,17 +4689,17 @@
     {
       "source": "extensions/document/1.0.0/specification.md",
       "requirementIdCount": 32,
-      "normativeKeywordOccurrences": 53
+      "normativeKeywordOccurrences": 51
     },
     {
       "source": "extensions/sheet/1.0.0/specification.md",
       "requirementIdCount": 11,
-      "normativeKeywordOccurrences": 22
+      "normativeKeywordOccurrences": 21
     },
     {
       "source": "extensions/spreadsheet/1.0.0/specification.md",
       "requirementIdCount": 19,
-      "normativeKeywordOccurrences": 28
+      "normativeKeywordOccurrences": 26
     },
     {
       "source": "validation/reports/validation-report.md",

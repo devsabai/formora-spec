@@ -52,11 +52,13 @@ def check_range(value: str) -> bool:
 
 
 EXTENSION_ROOTS = {
-    ".fdoc": "{urn:formora:document:1}document",
     ".fdocument": "{urn:formora:document:1}document",
-    ".fsheet": "{urn:formora:sheet:1}sheet",
     ".fspreadsheet": "{urn:formora:spreadsheet:1}spreadsheet",
 }
+
+
+def is_supported_format_extension(path: Path) -> bool:
+    return path.suffix in EXTENSION_ROOTS
 
 
 def extension_root_matches(path: Path, root: etree._Element) -> bool:
@@ -192,7 +194,7 @@ def main() -> None:
                 fail(f"Unregistered Schematron assertion code {code!r} in {sch_path.relative_to(ROOT)}")
 
     xml_paths = []
-    for suffix in (".xml", ".xsd", ".sch", ".fdoc", ".fsheet", ".fdocument", ".fspreadsheet"):
+    for suffix in (".xml", ".xsd", ".sch", ".fdocument", ".fspreadsheet"):
         xml_paths.extend(ROOT.rglob(f"*{suffix}"))
     parsed_count = 0
     for path in xml_paths:
@@ -257,8 +259,6 @@ def main() -> None:
     sheet_positive = [
         ROOT / "extensions/sheet/1.0.0/examples/basic.fsheet",
         ROOT / "conformance/sheet/valid-basic.fsheet",
-        ROOT / "conformance/legacy/basic.fsheet",
-        ROOT / "conformance/legacy/reference-missing-display.fsheet",
     ]
     spreadsheet_positive = [ROOT / "extensions/spreadsheet/1.0.0/examples/basic.fspreadsheet", ROOT / "conformance/spreadsheet/valid-basic.fspreadsheet"]
     for path in spreadsheet_positive:
@@ -272,6 +272,8 @@ def main() -> None:
         validate_schematron(core_sch, path, True)
         validate_schematron(doc_sch, path, True)
         validate_document_semantics_fixture(path, True)
+    # Retired standalone Sheet fixtures are checked only as archived schema artifacts;
+    # they are not recognized by the current supported-extension registry.
     for path in sheet_positive:
         validate_xsd(sheet_schema, path, True)
         validate_schematron(core_sch, path, True)
@@ -280,15 +282,15 @@ def main() -> None:
 
     validate_xsd(doc_schema, ROOT / "conformance/core/invalid-missing-core-range.xml", False)
     validate_schematron(core_sch, ROOT / "conformance/core/invalid-root-core-namespace.xml", False)
-    no_sections = ROOT / "conformance/document/invalid-no-sections.fdoc"
+    no_sections = ROOT / "conformance/document/invalid-no-sections.fdocument"
     validate_xsd(doc_schema, no_sections, False)
     validate_schematron(doc_sch, no_sections, False)
     validate_document_semantics_fixture(no_sections, False)
     document_semantic_negatives = [
-        ROOT / "conformance/document/invalid-broken-reference.fdoc",
-        ROOT / "conformance/document/invalid-unsafe-asset.fdoc",
-        ROOT / "conformance/document/invalid-style-cycle.fdoc",
-        ROOT / "conformance/document/invalid-table-grid.fdoc",
+        ROOT / "conformance/document/invalid-broken-reference.fdocument",
+        ROOT / "conformance/document/invalid-unsafe-asset.fdocument",
+        ROOT / "conformance/document/invalid-style-cycle.fdocument",
+        ROOT / "conformance/document/invalid-table-grid.fdocument",
     ]
     for path in document_semantic_negatives:
         validate_xsd(doc_schema, path, True)
