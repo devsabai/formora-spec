@@ -501,6 +501,41 @@
   ],
   "dispositions": [
     {
+      "requirementId": "REQ-CORE-VERSION-001",
+      "status": "verified-conformance-check",
+      "evidencePaths": ["tools/core_compatibility.py"],
+      "testPaths": ["tools/test_core_compatibility.py", "conformance/core/version-range-vectors.json"],
+      "reviewNote": "The restricted Core Version Range grammar is implemented by parse_range and covered by positive/negative grammar tests and published vectors. This is a maintainer-side semantic conformance check, not an assertion in Core Schematron."
+    },
+    {
+      "requirementId": "REQ-CORE-VERSION-002",
+      "status": "partial-conformance-check",
+      "evidencePaths": ["tools/core_compatibility.py"],
+      "testPaths": ["tools/test_core_compatibility.py"],
+      "reviewNote": "validate_root_compatibility checks the supported Core version against the declared range and has positive/negative tests. Integration into a real consumer's pre-edit workflow is not present in this Spec repository and is not claimed."
+    },
+    {
+      "requirementId": "REQ-CORE-VERSION-003",
+      "status": "partial-conformance-check",
+      "evidencePaths": ["tools/core_compatibility.py"],
+      "testPaths": ["tools/test_core_compatibility.py"],
+      "reviewNote": "The compatibility helper returns operation-specific write errors for invalid or unsatisfied ranges. A real Writer transaction proving that no file mutation occurs is not implemented in this repository."
+    },
+    {
+      "requirementId": "REQ-CORE-VERSION-004",
+      "status": "verified-conformance-check",
+      "evidencePaths": ["tools/core_compatibility.py"],
+      "testPaths": ["tools/test_core_compatibility.py", "conformance/core/version-range-vectors.json"],
+      "reviewNote": "parse_range rejects syntactically valid but unsatisfiable comparator sets; direct tests cover representative contradictory bounds and the published invalid-range vectors."
+    },
+    {
+      "requirementId": "REQ-CORE-VERSION-005",
+      "status": "verified-conformance-check",
+      "evidencePaths": ["tools/core_compatibility.py"],
+      "testPaths": ["tools/test_core_compatibility.py"],
+      "reviewNote": "SemVer comparison implements numeric and non-numeric prerelease precedence and ignores build metadata; deterministic tests cover the published precedence sequence and build metadata equality."
+    },
+    {
       "requirementId": "REQ-CORE-ROOT-005",
       "status": "implementation-pending",
       "evidencePaths": [

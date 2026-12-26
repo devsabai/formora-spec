@@ -56,7 +56,7 @@ Make every active normative validation requirement traceable to its specificatio
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
 - [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (current inventory: 195 codes — 189 covered, 4 pending, 2 deprecated).
 - [x] Assign stable requirement IDs across Core (75), Document (32), retired standalone Sheet (11), Spreadsheet (19), and Validation Report (14): 151 unique IDs total.
-- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 44 assertion mappings (3 complete, 41 partial) plus 18 reviewed dispositions; family-prefix candidates remain unverified.
+- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 44 assertion mappings (3 complete, 41 partial) plus 23 reviewed dispositions; family-prefix candidates remain unverified.
 - [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.
@@ -115,8 +115,15 @@ Make every active normative validation requirement traceable to its specificatio
 
 - Added two exact partial mappings: `REQ-CORE-META-003` → `CORE-META-003` (explicit timezone syntax only; local-time inference behavior remains outside the assertion) and `REQ-CORE-EXT-005` → `CORE-EXT-005-DUP` (duplicate namespace rejection only; invalid-range handling remains separate).
 - Added an explicit `implementation-pending` disposition for `REQ-CORE-ROOT-005`: root-ID stability across edits requires Writer identity-preservation evidence and is assigned to WP-5. This is not a conformance claim.
-- Reviewed assertion mappings now total 44 (3 complete, 41 partial); reviewed dispositions total 18, including 11 `not-applicable` dispositions for the retired standalone Sheet extension.
+- Reviewed assertion mappings now total 44 (3 complete, 41 partial); reviewed dispositions total 23, including 11 `not-applicable` dispositions for the retired standalone Sheet extension and five Core Version Range checks.
 - Verification: **150 unit tests passed**; repository validator passed; `git diff --check` passed.
+
+### 2026-12-26 — Core Version Range semantic checks
+
+- Reviewed `REQ-CORE-VERSION-001` through `REQ-CORE-VERSION-005` against `tools/core_compatibility.py`, direct tests, and published range vectors.
+- Added three `verified-conformance-check` dispositions for restricted grammar, unsatisfiable-range rejection, and SemVer precedence/build-metadata behavior.
+- Added two `partial-conformance-check` dispositions for pre-edit compatibility and write rejection. The helper is tested, but this Spec repository does not contain a real consumer workflow or Writer transaction proving no mutation.
+- Reviewed dispositions now total 23; assertion mappings remain 44 (3 complete, 41 partial).
 
 ### 2026-12-26 — Retired standalone Sheet dispositions
 

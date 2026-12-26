@@ -20,7 +20,7 @@ The JSON artifact includes each requirement's source line and statement, plus ca
 3. Add a validator that rejects duplicate/missing requirement IDs, dangling rule/code/test references, and any requirement without an explicit reviewed disposition.
 4. Keep preservation and security implementation gaps assigned to their respective later work packages; traceability must not imply those capabilities are implemented.
 
-Forty-four assertion relationships have now been reviewed (three complete and forty-one partial), and eighteen requirements have reviewed dispositions (four verified conformance checks, one partial check, two implementation-pending items, and eleven not-applicable dispositions for the retired standalone Sheet format). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register remains an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
+Forty-four assertion relationships have now been reviewed (three complete and forty-one partial), and twenty-three requirements have reviewed dispositions (seven verified conformance checks, three partial checks, two implementation-pending items, and eleven not-applicable dispositions for the retired standalone Sheet format). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register remains an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
 
 ## 2026-12-25 — Stable extension/report requirement IDs
 
@@ -65,6 +65,13 @@ Forty-four assertion relationships have now been reviewed (three complete and fo
 - These mappings do not claim full root/extension pairing, data-container matching, target resolution, or atomic Writer deletion behavior. Those obligations require additional evidence, including Application runtime tests where applicable.
 - Reviewed assertion mappings now total 42 (3 complete, 39 partial); six Core XML-profile dispositions remain. WP-4.5 and G3 remain open.
 
+
+## 2026-12-26 — Core Version Range semantic checks
+
+- Reviewed `REQ-CORE-VERSION-001` through `REQ-CORE-VERSION-005` against `tools/core_compatibility.py`, direct tests, and published range vectors.
+- Added three `verified-conformance-check` dispositions for restricted grammar, unsatisfiable-range rejection, and SemVer precedence/build-metadata behavior.
+- Added two `partial-conformance-check` dispositions for pre-edit compatibility and write rejection. The helper is tested, but the Spec repository does not contain a real consumer workflow or Writer transaction proving no mutation.
+- Reviewed dispositions total 23; assertion mappings remain 44 (3 complete, 41 partial). WP-4.5 and G3 remain open.
 
 ## 2026-12-26 — Retired standalone Sheet dispositions
 
