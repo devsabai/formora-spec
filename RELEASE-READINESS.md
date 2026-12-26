@@ -4,7 +4,7 @@
 - Reviewed: 2026-12-26
 - Current candidates: Core 1.0.0, Document Extension 1.0.0, Spreadsheet Extension 1.0.0.
 - Retired artifact: standalone Sheet Extension 1.0.0 (`urn:formora:sheet:1`); historical only, not a current release candidate.
-- Repository baseline: `9f72e91` on `main`.
+- Repository baseline: `07b6b0d` on `main`.
 - Local verification on this baseline: **144 unit tests passed** and the full repository validator passed using `/tmp/formora-spec-venv/bin/python`.
 - CI evidence for the exact baseline commit: **not yet recorded/verified**. Earlier CI runs do not establish CI success for this commit.
 
@@ -98,3 +98,4 @@ A passing local maintainer suite proves only that the repository's current autom
 - Reconciled requirement counts, diagnostic coverage, local test count, and validator scope with artifacts and commands at baseline `9f72e91`.
 - Distinguished local verification from CI evidence: CI for the exact baseline commit was not confirmed.
 - Clarified that Specification and Application are coordinated product workstreams, with impact analysis across both repositories.
+- Corrected the Core XML profile's current extension namespace statement to Document and Spreadsheet; the standalone Sheet namespace is explicitly historical/retired.
