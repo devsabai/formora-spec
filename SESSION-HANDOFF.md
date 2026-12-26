@@ -3,7 +3,7 @@
 - Product: **Formora** — an editor and file format designed for AI-readable and AI-editable XML documents.
 - Supported content files: `.fdocument` and `.fspreadsheet`.
 - Current specification status: **Draft 1.0.0 candidate**; not a Stable or released normative format.
-- Last verified repository baseline: `9f72e91` (2026-12-26).
+- Last verified repository baseline: `e312c8c` (2026-12-26).
 - Last handoff update: 2026-12-26.
 
 ## Product ownership and coordinated development
@@ -66,8 +66,8 @@ For every meaningful product request:
 - `RELEASE-READINESS.md` is the current release-gate and evidence summary.
 - `WP-4-PLAN.md` is the active detailed plan for Validation and Diagnostics completion.
 - `validation/rules/requirement-traceability-audit.md` explains the current traceability evidence and remaining review work.
-- At baseline `9f72e91`, local verification reports 144 unit tests passing and the full repository validator passing in `/tmp/formora-spec-venv`.
-- The current traceability inventory contains 151 requirement IDs and 7 reviewed assertion mappings (2 complete, 5 partial); the audit remains incomplete.
+- At baseline `e312c8c`, local verification reports 150 unit tests passing and the full repository validator passing in `/tmp/formora-spec-venv`.
+- The current traceability inventory contains 151 requirement IDs, 7 reviewed assertion mappings (2 complete, 5 partial), and 6 reviewed Core XML-profile dispositions; the audit remains incomplete.
 - Diagnostic coverage contains 195 registered codes: 189 covered, 4 pending preservation/security, and 2 deprecated. No positive-only or implemented-untested codes remain.
 - WP-4.5 and G3 are still open. WP-5 Preservation, WP-6 Security, and WP-7 Independent Interoperability remain release work areas.
 - All current Core, Document, and Spreadsheet candidates remain Draft. Do not create normative release tags until every applicable release gate is passed and the user authorizes release.

@@ -4,8 +4,8 @@
 - Reviewed: 2026-12-26
 - Current candidates: Core 1.0.0, Document Extension 1.0.0, Spreadsheet Extension 1.0.0.
 - Retired artifact: standalone Sheet Extension 1.0.0 (`urn:formora:sheet:1`); historical only, not a current release candidate.
-- Repository baseline: `07b6b0d` on `main`.
-- Local verification on this baseline: **144 unit tests passed** and the full repository validator passed using `/tmp/formora-spec-venv/bin/python`.
+- Repository baseline: `e312c8c` on `main`.
+- Local verification on this baseline: **150 unit tests passed** and the full repository validator passed using `/tmp/formora-spec-venv/bin/python`.
 - CI evidence for the exact baseline commit: **not yet recorded/verified**. Earlier CI runs do not establish CI success for this commit.
 
 ## Product and format policy
@@ -41,7 +41,7 @@ A Spreadsheet contains one or more Sheet elements. Standalone Sheet is retired. 
 
 Executed against the clean local baseline `9f72e91`:
 
-- Unit/semantic tests: **144 passed** using `/tmp/formora-spec-venv/bin/python -m unittest discover -s tools -p 'test_*.py'`.
+- Unit/semantic tests: **150 passed** using `/tmp/formora-spec-venv/bin/python -m unittest discover -s tools -p 'test_*.py'`.
 - Repository validator: **passed** using `/tmp/formora-spec-venv/bin/python tools/validate_repo.py`.
 - Validator result: index, JSON Schema/registry/coverage, 31 XML-family files, five XSDs, five Schematron sets, Validation Reports, and positive/negative fixtures passed.
 - The validator explicitly notes that Preservation round-trip behavior still requires a real Reader/Writer implementation harness.
@@ -58,6 +58,7 @@ Executed against the clean local baseline `9f72e91`:
 - Duplicate requirement IDs: **0**.
 - Normative source files missing requirement IDs: **0**.
 - Reviewed requirement-to-assertion relationships: **7** (2 complete, 5 partial).
+- Reviewed non-diagnostic requirement dispositions: **6** (4 verified conformance checks, 1 partial conformance check, 1 implementation-pending preservation item).
 - Family-prefix candidates are discovery hints only; they are not verified mappings. Requirements without exact evidence need an explicit reviewed disposition.
 - Diagnostic registry: **195 codes** — 189 covered, 4 pending (preservation/security), 2 deprecated. There are no positive-only or implemented-untested codes.
 - All 132 Schematron assertions are reported as having diagnostic test coverage; this does not substitute for semantic requirement-to-rule traceability.
