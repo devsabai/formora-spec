@@ -383,6 +383,98 @@
         "tools/test_document_schematron.py"
       ],
       "reviewNote": "The assertion reserves marker-text for custom numbering levels only; it does not prove the complete marker-format vocabulary or custom marker-text requirements."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-001",
+      "code": "SHEET-SPREADSHEET-001",
+      "requirementFragment": "Spreadsheet 1.0.0 requires format-version 1.0.0.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "reviewNote": "The assertion checks the declared format-version only. It does not establish the root expanded name or file-extension/namespace pairing."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-002",
+      "code": "SHEET-SPREADSHEET-003",
+      "requirementFragment": "Spreadsheet MUST contain at least one Sheet.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "conformance/spreadsheet/valid-basic.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "reviewNote": "The assertion checks the minimum Sheet count only; it does not establish stable identity or uniqueness."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-002",
+      "code": "SHEET-SPREADSHEET-014",
+      "requirementFragment": "Addressable IDs MUST be unique within their Spreadsheet scope.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "reviewNote": "The assertion checks addressable-ID uniqueness within Spreadsheet scope only; it does not establish the minimum Sheet count or all stable-ID semantics."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-003",
+      "code": "SHEET-SPREADSHEET-005",
+      "requirementFragment": "Every Sheet MUST contain one metadata, schema, data, and views container.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "reviewNote": "The assertion checks required Sheet containers only; it does not establish the minimum Table count or that the data container matches the schema."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-003",
+      "code": "SHEET-SPREADSHEET-007",
+      "requirementFragment": "Every Sheet MUST declare at least one Table.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "reviewNote": "The assertion checks that a Sheet declares at least one Table only; it does not establish the container pairing/order clauses."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-005",
+      "code": "SHEET-SPREADSHEET-010",
+      "requirementFragment": "A reference Field MUST identify target Sheet, Table, and display Field.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "reviewNote": "The assertion checks the reference Field target Sheet/Table/display Field declarations only; it does not prove stable-ID semantics or that those targets resolve."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-008",
+      "code": "SHEET-SPREADSHEET-012",
+      "requirementFragment": "Reference target Sheet MUST resolve within this Spreadsheet.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "conformance/spreadsheet/invalid-dangling-sheet-reference.fspreadsheet",
+        "tools/test_spreadsheet_schematron.py",
+        "tools/test_spreadsheet_semantics.py"
+      ],
+      "reviewNote": "The assertion checks that the target Sheet is scoped to the containing Spreadsheet only; it does not prove the full target Table/display Field resolution contract."
+    },
+    {
+      "requirementId": "REQ-SPREADSHEET-009",
+      "code": "SHEET-SPREADSHEET-011",
+      "requirementFragment": "Reference on-delete MUST be restrict or clear.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
+      "testPaths": [
+        "tools/test_spreadsheet_schematron.py"
+      ],
+      "reviewNote": "The assertion restricts on-delete values to restrict or clear only; it does not prove atomic deletion, no partial mutation, or no silent retargeting at runtime."
     }
   ],
   "dispositions": [

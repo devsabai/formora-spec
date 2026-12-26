@@ -56,7 +56,7 @@ Make every active normative validation requirement traceable to its specificatio
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
 - [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (current inventory: 195 codes — 189 covered, 4 pending, 2 deprecated).
 - [x] Assign stable requirement IDs across Core (75), Document (32), retired standalone Sheet (11), Spreadsheet (19), and Validation Report (14): 151 unique IDs total.
-- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 34 assertion mappings (3 complete, 31 partial) plus 6 reviewed dispositions; family-prefix candidates remain unverified.
+- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 42 assertion mappings (3 complete, 39 partial) plus 6 reviewed dispositions; family-prefix candidates remain unverified.
 - [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.
@@ -102,6 +102,14 @@ Make every active normative validation requirement traceable to its specificatio
 - Reviewed assertion mappings now total 34 (3 complete, 31 partial); six Core XML-profile dispositions remain. Document coverage is a first increment only; the remaining Document requirements and all Spreadsheet/retired-Sheet/other Core obligations remain under review.
 - Regenerated the requirement traceability artifact and extended the regression test to lock the mapping count and representative partial scopes.
 - Verification: **150 unit tests passed**; repository validator passed (31 XML-family files, five XSDs, five Schematron sets, report contracts, and positive/negative fixtures); `git diff --check` passed. Preservation round-trip remains outside this work package and requires the WP-5 Reader/Writer harness.
+
+### 2026-12-26 — Spreadsheet requirement traceability review
+
+- Reviewed the Spreadsheet root, Sheet collection, table/container, stable-ID, reference declaration/scope, and deletion-policy requirements against exact `SHEET-SPREADSHEET-*` assertions and test evidence.
+- Added eight partial mappings: root format-version; minimum Sheet count; addressable-ID uniqueness; required Sheet containers; minimum Table count; reference target declaration; same-Spreadsheet reference scope; and allowed on-delete policy values.
+- All eight are partial. In particular, the deletion-policy assertion does not prove atomic Writer behavior, and reference declarations do not prove full target resolution.
+- Reviewed assertion mappings now total 42 (3 complete, 39 partial); six Core XML-profile dispositions remain. The Spreadsheet review is only a first slice; operation semantics, formatting, extension policy, and other requirements still need separate evidence/dispositions.
+- Verification pending for this increment.
 
 ### 2026-12-25
 
