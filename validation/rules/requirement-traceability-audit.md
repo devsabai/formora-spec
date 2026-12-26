@@ -20,7 +20,7 @@ The JSON artifact includes each requirement's source line and statement, plus ca
 3. Add a validator that rejects duplicate/missing requirement IDs, dangling rule/code/test references, and any requirement without an explicit reviewed disposition.
 4. Keep preservation and security implementation gaps assigned to their respective later work packages; traceability must not imply those capabilities are implemented.
 
-Seven assertion relationships have now been reviewed (two complete and five partial), and six Core XML-profile requirements have reviewed dispositions (four verified conformance checks, one partial check, and one implementation-pending preservation item). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register is still only an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
+Thirteen assertion relationships have now been reviewed (three complete and ten partial), and six Core XML-profile requirements have reviewed dispositions (four verified conformance checks, one partial check, and one implementation-pending preservation item). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register remains an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
 
 ## 2026-12-25 — Stable extension/report requirement IDs
 
@@ -43,3 +43,10 @@ Seven assertion relationships have now been reviewed (two complete and five part
 - Added three **partial** mappings for root `id`, `format-version`, and `core-version-range` presence checks. These assertions do not prove UUID v4 syntax, full SemVer validity, or complete Core Version Range semantics.
 - Added one **complete** mapping for the prohibition on a Core wrapper root, backed by `CORE-ROOT-004` and its negative fixture.
 - Total reviewed assertion relationships: 7 (2 complete, 5 partial). The audit remains incomplete; identity preservation (`REQ-CORE-ROOT-005`) and the broader XML profile requirements still need evidence or explicit dispositions.
+
+
+## 2026-12-26 — Validation Report contract review
+
+- Added six exact mappings from Validation Report requirements to `CORE-REPORT-*` Schematron assertions and `tools/test_validation_report.py`.
+- `REQ-REPORT-005` → `CORE-REPORT-003` is complete because the assertion fragment exactly expresses the summary-count requirement. Five other links are partial: stage uniqueness, issue-to-stage reference, UTC offset, skipped-optional-stage issue, and required-stage profile declaration each prove only one clause of a broader requirement.
+- Reviewed assertion mappings now total 13 (3 complete, 10 partial). Six reviewed Core XML-profile dispositions remain unchanged. This increment does not close WP-4.5 or G3.

@@ -56,7 +56,7 @@ Make every active normative validation requirement traceable to its specificatio
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
 - [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (current inventory: 195 codes — 189 covered, 4 pending, 2 deprecated).
 - [x] Assign stable requirement IDs across Core (75), Document (32), retired standalone Sheet (11), Spreadsheet (19), and Validation Report (14): 151 unique IDs total.
-- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 7 assertion mappings (2 complete, 5 partial); family-prefix candidates remain unverified.
+- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 13 assertion mappings (3 complete, 10 partial) plus 6 reviewed dispositions; family-prefix candidates remain unverified.
 - [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.
@@ -84,6 +84,15 @@ Make every active normative validation requirement traceable to its specificatio
 - Began the next WP-4.5 review slice for `REQ-CORE-XML-001` through `REQ-CORE-XML-006`: added direct parser/profile tests for XML 1.0 declaration, UTF-8 decoding, single-root parsing, registered extension-root matching, and namespace-prefix independence.
 - Extended the reviewed traceability register and generator to support evidence-backed dispositions for non-diagnostic conformance checks and implementation-pending requirements. Added six Core XML-profile dispositions: four verified conformance checks, one partial check (UTF-8 Reader behavior; Writer/BOM evidence still outstanding), and one implementation-pending preservation requirement assigned to WP-5.
 - Added regression tests to validate disposition IDs, status values, rationale, and evidence paths. The overall audit remains incomplete; these six dispositions do not close WP-4.5 or G3.
+
+### 2026-12-26 — Validation Report requirement traceability review
+
+- Reviewed Validation Report Schematron assertions against the stable `REQ-REPORT-*` statements and their exact test evidence.
+- Added six exact assertion mappings: stage uniqueness, issue-to-stage referential integrity, summary-count consistency, UTC-offset presence, skipped-optional-stage informational issue, and required-stage profile declaration.
+- Marked only the summary-count mapping complete; the other five mappings are partial because each parent requirement contains additional clauses not established by the linked assertion.
+- Reviewed assertion mappings now total 13 (3 complete, 10 partial); six Core XML-profile dispositions remain. The 151-requirement audit is still incomplete; no extension-wide or global traceability pass is claimed.
+- Regenerated `validation/rules/requirement-traceability.json`. The focused test initially exposed a hard-coded prior mapping count; updated the regression to assert the new count and key Report mapping scopes.
+- Verification is being rerun for the complete unit suite and repository validator before commit.
 
 ### 2026-12-25
 

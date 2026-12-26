@@ -83,6 +83,72 @@
         "conformance/core/invalid-root-core-namespace.xml"
       ],
       "reviewNote": "The requirement prohibits replacing an extension-owned root with a Core wrapper. The assertion directly rejects the Core namespace as the document root; the negative fixture exercises this exact violation."
+    },
+    {
+      "requirementId": "REQ-REPORT-003",
+      "code": "CORE-REPORT-001",
+      "requirementFragment": "Stage identifiers MUST be unique within a report.",
+      "scope": "partial",
+      "ruleSourcePath": "validation/reports/validation-report.sch",
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "reviewNote": "The assertion enforces uniqueness of stage identifiers, one clause of the broader stage contract. The declared stage vocabulary and stage-order/profile semantics are separate obligations and are not claimed here."
+    },
+    {
+      "requirementId": "REQ-REPORT-005",
+      "code": "CORE-REPORT-003",
+      "requirementFragment": "Summary counts MUST equal the number of issues at each severity.",
+      "scope": "complete",
+      "ruleSourcePath": "validation/reports/validation-report.sch",
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "reviewNote": "The assertion's normative fragment exactly matches the complete summary-count requirement. Validation Report Schematron tests exercise the report summary consistency rule."
+    },
+    {
+      "requirementId": "REQ-REPORT-002",
+      "code": "CORE-REPORT-010",
+      "requirementFragment": "generated-at MUST include an explicit UTC offset.",
+      "scope": "partial",
+      "ruleSourcePath": "validation/reports/validation-report.sch",
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "reviewNote": "The assertion verifies the UTC-offset clause for generated-at. It does not cover the other report identity and processor metadata clauses in the parent requirement."
+    },
+    {
+      "requirementId": "REQ-REPORT-007",
+      "code": "CORE-REPORT-011",
+      "requirementFragment": "Every skipped optional stage MUST have a matching CORE-VAL-002 informational issue.",
+      "scope": "partial",
+      "ruleSourcePath": "validation/reports/validation-report.sch",
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "reviewNote": "The assertion verifies the matching informational issue for skipped optional stages. Required-stage omission, skipped required stages, and resulting indeterminate status are additional clauses not covered by this assertion."
+    },
+    {
+      "requirementId": "REQ-REPORT-008",
+      "code": "CORE-REPORT-007",
+      "requirementFragment": "The declared profile MUST include all of its required validation stages.",
+      "scope": "partial",
+      "ruleSourcePath": "validation/reports/validation-report.sch",
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "reviewNote": "The assertion verifies that the profile declares its required stages. It does not establish that a particular read, write, or calculation report actually ran every required stage."
+    },
+    {
+      "requirementId": "REQ-REPORT-003",
+      "code": "CORE-REPORT-002",
+      "requirementFragment": "Every issue MUST reference a declared validation stage.",
+      "scope": "partial",
+      "ruleSourcePath": "validation/reports/validation-report.sch",
+      "testPaths": [
+        "tools/test_validation_report.py"
+      ],
+      "reviewNote": "The assertion verifies issue-to-stage referential integrity, one part of the stage contract; it does not cover stage vocabulary or uniqueness."
     }
   ],
   "dispositions": [

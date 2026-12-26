@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "status": "audit-incomplete",
   "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed assertion mappings require exact assertion fragments, rule paths, and test paths. Reviewed dispositions record non-diagnostic conformance evidence, implementation-pending work, or justified non-applicability. Partial mappings do not imply whole-requirement coverage.",
-  "reviewedMappingCount": 7,
+  "reviewedMappingCount": 13,
   "reviewedDispositionCount": 6,
   "requirements": [
     {
@@ -4777,9 +4777,21 @@
       "line": 13,
       "statement": "A report MUST identify its schema version and validation profile. It SHOULD identify the source root object by document-ref and the processor by name/version. generated-at is the report creation instant and MUST include an explicit UTC offset.",
       "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
+      "reviewedMappings": [
+        {
+          "requirementId": "REQ-REPORT-002",
+          "code": "CORE-REPORT-010",
+          "requirementFragment": "generated-at MUST include an explicit UTC offset.",
+          "scope": "partial",
+          "ruleSourcePath": "validation/reports/validation-report.sch",
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ],
+          "reviewNote": "The assertion verifies the UTC-offset clause for generated-at. It does not cover the other report identity and processor metadata clauses in the parent requirement."
+        }
+      ],
       "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-REPORT-003",
@@ -4787,9 +4799,32 @@
       "line": 29,
       "statement": "Stage identifiers are secure-parse, core-envelope, core-compatibility, extension-dependencies, xsd, schematron, semantic, preservation, and formula-calculation. A stage identifier MUST occur at most once in a report.",
       "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
+      "reviewedMappings": [
+        {
+          "requirementId": "REQ-REPORT-003",
+          "code": "CORE-REPORT-001",
+          "requirementFragment": "Stage identifiers MUST be unique within a report.",
+          "scope": "partial",
+          "ruleSourcePath": "validation/reports/validation-report.sch",
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ],
+          "reviewNote": "The assertion enforces uniqueness of stage identifiers, one clause of the broader stage contract. The declared stage vocabulary and stage-order/profile semantics are separate obligations and are not claimed here."
+        },
+        {
+          "requirementId": "REQ-REPORT-003",
+          "code": "CORE-REPORT-002",
+          "requirementFragment": "Every issue MUST reference a declared validation stage.",
+          "scope": "partial",
+          "ruleSourcePath": "validation/reports/validation-report.sch",
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ],
+          "reviewNote": "The assertion verifies issue-to-stage referential integrity, one part of the stage contract; it does not cover stage vocabulary or uniqueness."
+        }
+      ],
       "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-REPORT-004",
@@ -4807,9 +4842,21 @@
       "line": 39,
       "statement": "Summary error-count, warning-count, and info-count MUST exactly match the issue list.",
       "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
+      "reviewedMappings": [
+        {
+          "requirementId": "REQ-REPORT-005",
+          "code": "CORE-REPORT-003",
+          "requirementFragment": "Summary counts MUST equal the number of issues at each severity.",
+          "scope": "complete",
+          "ruleSourcePath": "validation/reports/validation-report.sch",
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ],
+          "reviewNote": "The assertion's normative fragment exactly matches the complete summary-count requirement. Validation Report Schematron tests exercise the report summary consistency rule."
+        }
+      ],
       "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "mappingStatus": "reviewed-complete"
     },
     {
       "id": "REQ-REPORT-006",
@@ -4827,9 +4874,21 @@
       "line": 61,
       "statement": "A required stage MUST NOT be omitted. A stage that is not applicable MAY be present as skipped with required=false; each skipped optional stage MUST have a matching CORE-VAL-002 informational issue. A required stage that cannot run MUST be marked skipped or indeterminate and causes an indeterminate report unless an error issue already establishes invalidity.",
       "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
+      "reviewedMappings": [
+        {
+          "requirementId": "REQ-REPORT-007",
+          "code": "CORE-REPORT-011",
+          "requirementFragment": "Every skipped optional stage MUST have a matching CORE-VAL-002 informational issue.",
+          "scope": "partial",
+          "ruleSourcePath": "validation/reports/validation-report.sch",
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ],
+          "reviewNote": "The assertion verifies the matching informational issue for skipped optional stages. Required-stage omission, skipped required stages, and resulting indeterminate status are additional clauses not covered by this assertion."
+        }
+      ],
       "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-REPORT-008",
@@ -4837,9 +4896,21 @@
       "line": 70,
       "statement": "A report MUST NOT claim valid when it ran only XSD. A read report MUST include the complete read profile stages. A write report MUST include preservation capability assessment. A calculation report MUST include formula-calculation.",
       "candidateDiagnosticLinks": [],
-      "reviewedMappings": [],
+      "reviewedMappings": [
+        {
+          "requirementId": "REQ-REPORT-008",
+          "code": "CORE-REPORT-007",
+          "requirementFragment": "The declared profile MUST include all of its required validation stages.",
+          "scope": "partial",
+          "ruleSourcePath": "validation/reports/validation-report.sch",
+          "testPaths": [
+            "tools/test_validation_report.py"
+          ],
+          "reviewNote": "The assertion verifies that the profile declares its required stages. It does not establish that a particular read, write, or calculation report actually ran every required stage."
+        }
+      ],
       "reviewedDispositions": [],
-      "mappingStatus": "no-family-diagnostic-match"
+      "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-REPORT-009",
