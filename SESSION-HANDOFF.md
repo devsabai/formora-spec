@@ -1,53 +1,93 @@
-# Formora Specification Session — Handoff
+# Formora Specification — Project Handoff
 
-- Session: **1 — Specification design and maintenance**
-- Repository: `formora-spec` (public)
-- Companion application repository: `formora` (private)
-- Product: Formora, an editor for AI-readable and AI-editable XML files (`.fdocument` and `.fspreadsheet`).
-- Status: Specification is a **Draft 1.0.0 candidate**, not a Stable or released normative format.
-- Last handoff update: 2026-12-26
+- Product: **Formora** — an editor and file format designed for AI-readable and AI-editable XML documents.
+- Supported content files: `.fdocument` and `.fspreadsheet`.
+- Current specification status: **Draft 1.0.0 candidate**; not a Stable or released normative format.
+- Last verified repository baseline: `9f72e91` (2026-12-26).
+- Last handoff update: 2026-12-26.
 
-## Mission and ownership
+## Product ownership and coordinated development
 
-This session owns the XML format contract and this repository. Its responsibilities include:
+Formora is one product with two coupled deliverables. Development is coordinated through one ongoing project conversation; do not treat Specification and Application as isolated sessions or assume changes in one repository are automatically reflected in the other.
 
-- Core, Document, and Spreadsheet XML structures, semantics, identifiers, references, and extension rules.
-- XSD, Schematron, semantic validation, diagnostic registry, conformance fixtures, and requirement traceability.
-- Unknown-content preservation requirements, secure XML processing requirements, migration, compatibility, and versioning.
-- Specification documentation, AI/developer guidance, release gates, and public Spec releases.
+1. **Formora Specification** — public contracts defining file structure, semantics, validation, conformance, and AI-consumer behavior.
+2. **Formora Application** — private user-facing editor, file/project workflows, rendering, and implementation of the specified formats.
+3. **Integration and consistency** — continuous verification that documented capabilities match Application behavior and that Application behavior follows the published contract.
 
-This session does **not** implement the Formora desktop application, UI, Electron integration, workspace/file-management features, or application packaging. Those belong to Session 2 in the private `formora` repository.
+The user owns product direction and product decisions. The assistant owns technical impact analysis, planning, implementation coordination, cross-repository consistency, validation, status reporting, and Git workflow.
 
-## Cross-session contract
+## Repositories and workspace
 
-1. This repository is authoritative for persisted XML format decisions.
-2. The Application session consumes the contracts defined here and must not invent or unilaterally change XML structures.
-3. When Application implementation uncovers a missing, ambiguous, or impractical format requirement, it must submit a proposal here. This session evaluates and records the contract decision before the Application implements the format change.
-4. Every material Spec change must identify compatibility/versioning impact and provide conformance or validation evidence appropriate to the change.
-5. The Application session tracks the exact Spec versions/capabilities it supports and adds compatibility tests when adopting a changed contract.
-6. Keep plans and working changes repository-local. Do not modify the private Application repository from this session.
-7. The two sessions may work in parallel only when the Application work is supported by an already defined contract.
+- Public Specification: https://github.com/devsabai/formora-spec.git
+- Private Application: https://github.com/devsabai/formora.git
+- Workspace root: `/home/sarankon/serena/project/home-formora`
+- Specification repository: `formora-spec/`
+- Application repository: `formora/`
+- Use the authorized Serena Remote Formora project tools for this workspace.
 
-## Starting procedure for a new Specification session
+Both repositories may be inspected and updated as required by an approved task. Do not preserve the former artificial boundary that prohibited the Specification workstream from inspecting or coordinating Application changes.
 
-1. Read this file first, then `FORMORA.md`, `FORMAT-POLICY.md`, `MAINTAINER-TOOLS.md`, `README.md`, `CONTRIBUTING.md`, `WP-4-PLAN.md`, and `RELEASE-READINESS.md`. Read `FORMAT-TRANSITION-PLAN.md` only as a superseded historical record.
-2. Inspect `git status`, current branch, and recent commits. Preserve all pre-existing changes.
-3. Review the current Spec index and relevant Core/Document/Sheet specifications before making normative changes.
-4. Continue the active work package from its recorded status; do not assume an old execution log is the current baseline. Re-run the documented tests/validator when needed and record exact evidence.
-5. Update the relevant plan and status as work progresses. Commit and push coherent, verified increments when appropriate.
-6. Keep the Draft status explicit until all release gates pass and an authorized release is prepared.
+## Current file-format decisions
 
-## Current work and known boundaries
+- Document extension: `.fdocument`, root `document`, namespace `urn:formora:document:1`.
+- Spreadsheet extension: `.fspreadsheet`, root `spreadsheet`, namespace `urn:formora:spreadsheet:1`.
+- A Spreadsheet contains one or more `sheet` child elements; Sheet is not a standalone current file format.
+- The former `.fdoc` and `.fsheet` suffixes are unsupported. They have no backward-compatibility, open, import, conversion, rename, or migration path.
+- The former standalone Sheet extension is retired and retained only as historical maintainer material.
+- Do not add compatibility with retired formats unless the user explicitly changes this decision.
 
-- `WP-4-PLAN.md` is the active validation/diagnostics completion plan. Read its latest status and execution log before selecting the next task.
-- FORMAT-POLICY.md is authoritative for file extensions: only .fdocument and .fspreadsheet are supported; .fdoc and .fsheet have no backward-compatibility, import, conversion, or migration path.
-- MAINTAINER-TOOLS.md separates Python repository tooling from the normative AI-consumer contract. AI consumers do not need Python or any script under tools/.
-- `FORMAT-POLICY.md` is authoritative: only `.fdocument` and `.fspreadsheet` are supported; `.fdoc` and `.fsheet` have no backward-compatibility, import, or migration path. `FORMAT-TRANSITION-PLAN.md` is historical and superseded.
-- `RELEASE-READINESS.md` is the current source for release blockers and evidence.
-- Preservation-capable Reader/Writer round-trip testing, hostile XML/resource-limit testing, independent interoperability review, and license/IP/release policy are separate release work areas; consult the current plans rather than assuming they are complete.
-- The standalone Sheet extension is marked retired and retained only as historical maintainer material; it is not a current AI-consumer format or an import target.
-- Charts and pivot tables are not part of the initial Spreadsheet application scope unless separately approved and specified.
+## Impact-analysis rules
 
-## Companion Application plan
+For every meaningful product request:
 
-The Application session's implementation plan is maintained in the private repository at `documents/roadmaps/application-implementation-plan.md`. Do not edit that plan from this session; communicate contract changes and implementation-impact notes to the Application session instead.
+1. Determine intended user-visible and file-level behavior; ask one focused question only when a product decision is genuinely ambiguous.
+2. Inspect both repositories and relevant plans before deciding scope.
+3. Classify work as Specification-only, Application-only, or both:
+   - XML structure, file semantics, serialization/parsing contract, validation rules, identifiers/references, compatibility, or AI read/write behavior normally require **Specification + Application**.
+   - UI/UX, editor interactions, navigation, rendering implementation, project/file management, and packaging normally require **Application**; update Specification if persisted or AI-consumer semantics change.
+   - Normative wording, AI guidance, examples, or conformance clarification with no implementation behavior change may be **Specification-only**.
+4. Never document a capability as implemented unless the Application supports it; distinguish planned behavior from current behavior.
+5. Identify compatibility/versioning impact and required conformance evidence for every material format change.
+6. Keep both repositories and the integration contract consistent.
+
+## Development workflow
+
+- Maintain a concrete plan for substantial work, including scope, dependencies, acceptance criteria, and status.
+- Update the plan as work progresses; record completed, pending, blocked, and deferred items.
+- Work in coherent increments and validate each increment at the appropriate level.
+- For Specification changes, run the repository unit tests and full validator using the documented isolated environment; add deterministic tests/evidence for normative changes.
+- For Application changes, run the relevant tests/builds and verify behavior against the Specification.
+- Perform cross-repository consistency checks whenever a change affects both sides.
+- Commit and push coherent, verified increments regularly. Do not commit unrelated user changes or claim a push succeeded unless the remote operation confirms it.
+- The user has authorized commit/push for work that is within the approved scope and has passed validation; do not ask for repetitive per-commit approval. Ask before making unresolved product decisions or materially expanding scope.
+
+## Specification status and active work
+
+- `RELEASE-READINESS.md` is the current release-gate and evidence summary.
+- `WP-4-PLAN.md` is the active detailed plan for Validation and Diagnostics completion.
+- `validation/rules/requirement-traceability-audit.md` explains the current traceability evidence and remaining review work.
+- At baseline `9f72e91`, local verification reports 144 unit tests passing and the full repository validator passing in `/tmp/formora-spec-venv`.
+- The current traceability inventory contains 151 requirement IDs and 7 reviewed assertion mappings (2 complete, 5 partial); the audit remains incomplete.
+- Diagnostic coverage contains 195 registered codes: 189 covered, 4 pending preservation/security, and 2 deprecated. No positive-only or implemented-untested codes remain.
+- WP-4.5 and G3 are still open. WP-5 Preservation, WP-6 Security, and WP-7 Independent Interoperability remain release work areas.
+- All current Core, Document, and Spreadsheet candidates remain Draft. Do not create normative release tags until every applicable release gate is passed and the user authorizes release.
+
+## Next execution sequence
+
+1. Reconcile this handoff and `RELEASE-READINESS.md` with the current repository evidence.
+2. Complete WP-4.5 semantic requirement traceability: review exact requirement-to-rule/code/test relationships and give every requirement an evidence-backed mapping or explicit reviewed disposition. Do not infer semantic coverage from family-prefix candidates.
+3. Resolve the deferred Spreadsheet style inheritance/reference and conditional-rule contracts. Treat chart and pivot behavior as deferred/out of initial scope unless the user approves those capabilities; do not invent structures or diagnostics.
+4. Close WP-5 with a real preservation-capable Reader/Writer round-trip harness and deterministic fixtures.
+5. Close WP-6 with adversarial XML security tests and resource limits.
+6. Close WP-7 with an independent implementation/reviewer that does not rely on the Formora runtime.
+7. Resolve public license and IP/trademark policy, then repeat the full release assessment.
+8. Keep release status Draft until all gates pass; then prepare a separate release proposal.
+
+## Scope and evidence cautions
+
+- Python scripts under `tools/` are maintainer/CI utilities, not requirements for external AI consumers. See `MAINTAINER-TOOLS.md`.
+- Normative authority comes from current specification text and explicitly referenced machine-readable contracts, not incidental Python helper behavior.
+- Generated inventories and coverage reports are evidence aids; they do not prove semantic traceability by themselves.
+- A passing repository test suite does not prove preservation through an independent Writer, hostile-input safety, or third-party interoperability.
+- The retired standalone Sheet artifacts must not be mistaken for the current Spreadsheet format.
+- Charts and pivot tables are not approved initial Spreadsheet capabilities unless separately decided and specified.
