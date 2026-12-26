@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "status": "audit-incomplete",
   "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed assertion mappings require exact assertion fragments, rule paths, and test paths. Reviewed dispositions record non-diagnostic conformance evidence, implementation-pending work, or justified non-applicability. Partial mappings do not imply whole-requirement coverage.",
-  "reviewedMappingCount": 42,
-  "reviewedDispositionCount": 6,
+  "reviewedMappingCount": 44,
+  "reviewedDispositionCount": 7,
   "requirements": [
     {
       "id": "REQ-CORE-XML-001",
@@ -493,8 +493,18 @@
         }
       ],
       "reviewedMappings": [],
-      "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-CORE-ROOT-005",
+          "status": "implementation-pending",
+          "evidencePaths": [
+            "conformance/preservation/README.md"
+          ],
+          "testPaths": [],
+          "reviewNote": "Root-ID stability is a Writer identity-preservation obligation. The current Spec repository has no Reader/Writer implementation harness proving that edits to the same logical file retain its root ID. Track implementation and round-trip evidence in WP-5; this disposition does not claim conformance."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
     },
     {
       "id": "REQ-CORE-VERSION-001",
@@ -896,9 +906,21 @@
           ]
         }
       ],
-      "reviewedMappings": [],
+      "reviewedMappings": [
+        {
+          "requirementId": "REQ-CORE-META-003",
+          "code": "CORE-META-003",
+          "requirementFragment": "Metadata date-time MUST include an explicit timezone offset or Z.",
+          "scope": "partial",
+          "ruleSourcePath": "core/1.0.0/schematron/core.sch",
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ],
+          "reviewNote": "The assertion verifies an explicit timezone offset or Z. The prohibition on inferring a local timezone is a separate consumer behavior and is not established by this XML assertion."
+        }
+      ],
       "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-CORE-META-004",
@@ -1219,9 +1241,21 @@
           ]
         }
       ],
-      "reviewedMappings": [],
+      "reviewedMappings": [
+        {
+          "requirementId": "REQ-CORE-EXT-005",
+          "code": "CORE-EXT-005-DUP",
+          "requirementFragment": "Extension namespaces MUST be unique within a manifest.",
+          "scope": "partial",
+          "ruleSourcePath": "core/1.0.0/schematron/core.sch",
+          "testPaths": [
+            "tools/test_core_schematron.py"
+          ],
+          "reviewNote": "The assertion verifies uniqueness of extension namespace declarations. The parent requirement also treats invalid extension ranges as validation errors, which this assertion does not establish."
+        }
+      ],
       "reviewedDispositions": [],
-      "mappingStatus": "candidate-family-match-needs-review"
+      "mappingStatus": "reviewed-partial"
     },
     {
       "id": "REQ-CORE-DEP-001",

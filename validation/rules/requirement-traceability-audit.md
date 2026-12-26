@@ -7,7 +7,7 @@
 
 ## Current inventory
 
-The Core specification contains 75 stable `REQ-CORE-*` identifiers. Stable identifiers have now also been assigned to each normative statement line in Document (32 `REQ-DOC-*`), Sheet (11 `REQ-SHEET-*`), and Validation Report (14 `REQ-REPORT-*`). The combined inventory contains 132 unique requirement IDs with no duplicates. The generated inventory still records 51 normative keyword occurrences in Document, 21 in Sheet, and 29 in Validation Report; these are keyword occurrences, not a count of distinct requirements.
+The inventory contains 151 stable requirement IDs: Core (75), Document (32), retired standalone Sheet (11), Spreadsheet (19), and Validation Report (14), with no duplicates and no normative source missing an ID. The generated inventory still records 51 normative keyword occurrences in Document, 21 in Sheet, and 29 in Validation Report; these are keyword occurrences, not a count of distinct requirements.
 
 The JSON artifact includes each requirement's source line and statement, plus candidate diagnostic-code links grouped by requirement family. A separate reviewed register (`requirement-traceability-reviewed.json`) records exact assertion mappings (requirement fragments, rule paths, test paths, complete/partial scope, and rationale) plus reviewed dispositions for requirements that are not diagnostic assertions (for example, conformance checks or implementation-pending work). The generator validates evidence paths, requirement IDs, disposition statuses, and exact assertion correspondence. For each candidate it records registered status, coverage status, rule/implementation source paths, and test paths.
 
@@ -16,11 +16,11 @@ The JSON artifact includes each requirement's source line and statement, plus ca
 ## Remaining work before WP-4.5 can pass
 
 1. Continue semantic review of every remaining Core candidate and add exact rule identifiers, diagnostic codes, and test evidence to the reviewed-mapping register; add explicit `not-applicable` or `implementation-pending` rationale where a requirement is not a validator diagnostic.
-2. Map Document, Sheet, and Validation Report requirements to their exact Schematron/semantic rules, registry codes, and positive/negative tests.
+2. Continue semantic review across Core, Document, retired Sheet, Spreadsheet, and Validation Report requirements, mapping exact Schematron/semantic rules, registry codes, and positive/negative tests.
 3. Add a validator that rejects duplicate/missing requirement IDs, dangling rule/code/test references, and any requirement without an explicit reviewed disposition.
 4. Keep preservation and security implementation gaps assigned to their respective later work packages; traceability must not imply those capabilities are implemented.
 
-Forty-two assertion relationships have now been reviewed (three complete and thirty-nine partial), and six Core XML-profile requirements have reviewed dispositions (four verified conformance checks, one partial check, and one implementation-pending preservation item). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register remains an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
+Forty-four assertion relationships have now been reviewed (three complete and forty-one partial), and seven requirements have reviewed dispositions (four verified conformance checks, one partial check, and two implementation-pending items). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register remains an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
 
 ## 2026-12-25 — Stable extension/report requirement IDs
 
@@ -64,3 +64,10 @@ Forty-two assertion relationships have now been reviewed (three complete and thi
 - Added eight partial mappings from Spreadsheet requirements to exact `SHEET-SPREADSHEET-*` Schematron assertions and direct tests. Reviewed clauses cover root format-version, minimum Sheet count, addressable-ID uniqueness, required Sheet containers, minimum Table count, reference target declaration/scope, and permitted on-delete policy values.
 - These mappings do not claim full root/extension pairing, data-container matching, target resolution, or atomic Writer deletion behavior. Those obligations require additional evidence, including Application runtime tests where applicable.
 - Reviewed assertion mappings now total 42 (3 complete, 39 partial); six Core XML-profile dispositions remain. WP-4.5 and G3 remain open.
+
+
+## 2026-12-26 — Core metadata, extension declarations, and root identity
+
+- Added two exact partial assertion mappings: `REQ-CORE-META-003` → `CORE-META-003` for explicit timezone syntax, and `REQ-CORE-EXT-005` → `CORE-EXT-005-DUP` for duplicate extension namespace rejection. Neither mapping claims the broader parent requirement is fully covered.
+- Added an `implementation-pending` disposition for `REQ-CORE-ROOT-005` because preserving the root ID for the same logical file is a Writer identity/round-trip obligation. WP-5 must provide the implementation and test harness evidence.
+- Reviewed assertion mappings now total 44 (3 complete, 41 partial); reviewed dispositions total 7. WP-4.5 and G3 remain open.

@@ -475,9 +475,40 @@
         "tools/test_spreadsheet_schematron.py"
       ],
       "reviewNote": "The assertion restricts on-delete values to restrict or clear only; it does not prove atomic deletion, no partial mutation, or no silent retargeting at runtime."
+    },
+    {
+      "requirementId": "REQ-CORE-META-003",
+      "code": "CORE-META-003",
+      "requirementFragment": "Metadata date-time MUST include an explicit timezone offset or Z.",
+      "scope": "partial",
+      "ruleSourcePath": "core/1.0.0/schematron/core.sch",
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies an explicit timezone offset or Z. The prohibition on inferring a local timezone is a separate consumer behavior and is not established by this XML assertion."
+    },
+    {
+      "requirementId": "REQ-CORE-EXT-005",
+      "code": "CORE-EXT-005-DUP",
+      "requirementFragment": "Extension namespaces MUST be unique within a manifest.",
+      "scope": "partial",
+      "ruleSourcePath": "core/1.0.0/schematron/core.sch",
+      "testPaths": [
+        "tools/test_core_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies uniqueness of extension namespace declarations. The parent requirement also treats invalid extension ranges as validation errors, which this assertion does not establish."
     }
   ],
   "dispositions": [
+    {
+      "requirementId": "REQ-CORE-ROOT-005",
+      "status": "implementation-pending",
+      "evidencePaths": [
+        "conformance/preservation/README.md"
+      ],
+      "testPaths": [],
+      "reviewNote": "Root-ID stability is a Writer identity-preservation obligation. The current Spec repository has no Reader/Writer implementation harness proving that edits to the same logical file retain its root ID. Track implementation and round-trip evidence in WP-5; this disposition does not claim conformance."
+    },
     {
       "requirementId": "REQ-CORE-XML-001",
       "status": "verified-conformance-check",

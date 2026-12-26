@@ -21,7 +21,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         for requirement in published["requirements"]:
             for link in requirement["candidateDiagnosticLinks"]:
                 self.assertIn(link["code"], registered)
-                self.assertIn(requirement["mappingStatus"], {"candidate-family-match-needs-review", "reviewed-partial", "reviewed-complete"})
+                self.assertIn(requirement["mappingStatus"], {"candidate-family-match-needs-review", "reviewed-partial", "reviewed-complete", "reviewed-disposition"})
                 for relative in link["ruleSourcePaths"] + link["implementationSourcePaths"] + link["testPaths"]:
                     self.assertTrue((ROOT / relative).is_file(), relative)
 
@@ -32,8 +32,10 @@ class RequirementTraceabilityTests(unittest.TestCase):
         assertions_by_code = {item["code"]: item for item in assertions}
         requirements_by_id = {item["id"]: item for item in published["requirements"]}
         self.assertEqual(published["reviewedMappingCount"], len(reviewed["mappings"]))
-        self.assertEqual(len(reviewed["mappings"]), 42)
+        self.assertEqual(len(reviewed["mappings"]), 44)
         mapping_keys = {(item["requirementId"], item["code"]): item for item in reviewed["mappings"]}
+        self.assertEqual(mapping_keys[("REQ-CORE-META-003", "CORE-META-003")]["scope"], "partial")
+        self.assertEqual(mapping_keys[("REQ-CORE-EXT-005", "CORE-EXT-005-DUP")]["scope"], "partial")
         self.assertEqual(mapping_keys[("REQ-SPREADSHEET-002", "SHEET-SPREADSHEET-003")]["scope"], "partial")
         self.assertEqual(mapping_keys[("REQ-SPREADSHEET-009", "SHEET-SPREADSHEET-011")]["scope"], "partial")
         self.assertEqual(mapping_keys[("REQ-DOC-002", "DOC-ID-001")]["scope"], "partial")
@@ -59,7 +61,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         requirements = {item["id"]: item for item in published["requirements"]}
         dispositions = reviewed["dispositions"]
         self.assertEqual(published["reviewedDispositionCount"], len(dispositions))
-        self.assertEqual(len(dispositions), 6)
+        self.assertEqual(len(dispositions), 7)
         for disposition in dispositions:
             requirement = requirements[disposition["requirementId"]]
             self.assertIn(disposition, requirement["reviewedDispositions"])
@@ -77,6 +79,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         by_id = {item["requirementId"]: item for item in dispositions}
         self.assertEqual(by_id["REQ-CORE-XML-002"]["status"], "partial-conformance-check")
         self.assertEqual(by_id["REQ-CORE-XML-006"]["status"], "implementation-pending")
+        self.assertEqual(by_id["REQ-CORE-ROOT-005"]["status"], "implementation-pending")
 
     def test_core_root_envelope_mappings_distinguish_presence_from_semantic_validation(self):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
