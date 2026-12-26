@@ -169,7 +169,11 @@ def validate_coverage_matrix(
 
     source_files = [path for path in (repository_root / "tools").glob("*.py") if not path.name.startswith("test_")]
     source_files += list(repository_root.rglob("*.sch"))
-    direct_test_files = list((repository_root / "tools").glob("test_*.py"))
+    # The traceability audit validates metadata links; it is not a diagnostic test.
+    direct_test_files = [
+        path for path in (repository_root / "tools").glob("test_*.py")
+        if path.name != "test_requirement_traceability.py"
+    ]
     vector_files = [
         path for path in (repository_root / "conformance").rglob("*.json")
         if path.name != "manifest.json"

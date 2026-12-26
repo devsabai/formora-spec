@@ -36,6 +36,53 @@
         "tools/test_spreadsheet_schematron.py"
       ],
       "reviewNote": "The assertion's normative statement exactly matches the complete requirement statement. The positive conformance fixture and Schematron tests provide evidence."
+    },
+    {
+      "requirementId": "REQ-CORE-ROOT-001",
+      "code": "CORE-ROOT-001",
+      "requirementFragment": "Root MUST declare an id.",
+      "scope": "partial",
+      "ruleSourcePath": "core/1.0.0/schematron/core.sch",
+      "testPaths": [
+        "conformance/core/valid-envelope.xml",
+        "tools/test_core_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies that the root id attribute exists. It does not validate UUID version 4 syntax or identity stability, so this is only partial evidence for the parent requirement."
+    },
+    {
+      "requirementId": "REQ-CORE-ROOT-002",
+      "code": "CORE-ROOT-002",
+      "requirementFragment": "Root MUST declare format-version.",
+      "scope": "partial",
+      "ruleSourcePath": "core/1.0.0/schematron/core.sch",
+      "testPaths": [
+        "conformance/core/valid-envelope.xml",
+        "tools/test_core_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies that format-version exists. It does not validate the complete SemVer 2.0.0 grammar, so this is only partial evidence for the parent requirement."
+    },
+    {
+      "requirementId": "REQ-CORE-ROOT-003",
+      "code": "CORE-ROOT-003",
+      "requirementFragment": "Root MUST declare core-version-range.",
+      "scope": "partial",
+      "ruleSourcePath": "core/1.0.0/schematron/core.sch",
+      "testPaths": [
+        "conformance/core/invalid-missing-core-range.xml",
+        "conformance/core/valid-envelope.xml"
+      ],
+      "reviewNote": "The assertion verifies that core-version-range exists. Grammar, comparator semantics, prerelease admission, and satisfiability are separate semantic obligations and are not claimed by this assertion mapping."
+    },
+    {
+      "requirementId": "REQ-CORE-ROOT-004",
+      "code": "CORE-ROOT-004",
+      "requirementFragment": "The document root MUST belong to its owning extension namespace, not Core.",
+      "scope": "complete",
+      "ruleSourcePath": "core/1.0.0/schematron/core.sch",
+      "testPaths": [
+        "conformance/core/invalid-root-core-namespace.xml"
+      ],
+      "reviewNote": "The requirement prohibits replacing an extension-owned root with a Core wrapper. The assertion directly rejects the Core namespace as the document root; the negative fixture exercises this exact violation."
     }
   ]
 }

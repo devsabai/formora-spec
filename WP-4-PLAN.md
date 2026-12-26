@@ -175,3 +175,13 @@ Make every active normative validation requirement traceable to its specificatio
 - Added regression tests for exact evidence correspondence and partial-vs-complete semantics.
 - Verification: **144 unit tests passed**; full repository validator passed; `git diff --check` passed.
 - WP-4.5 and G3 remain open. The 3 reviewed links are only the first increment; all remaining candidate links and requirements without family matches still need semantic review or explicit disposition.
+
+
+### 2026-12-26 — Core Root Envelope traceability review
+
+- Reviewed the four Core Root Envelope requirements against `core/1.0.0/schematron/core.sch` and the assertion inventory.
+- Added partial mappings for `CORE-ROOT-001` (id presence), `CORE-ROOT-002` (format-version presence), and `CORE-ROOT-003` (core-version-range presence). The review notes explicitly do not claim UUID v4, full SemVer, or range grammar/satisfiability validation from these presence assertions.
+- Added a complete mapping for `CORE-ROOT-004`, which rejects a Core namespace document root and is backed by the negative Core namespace fixture.
+- Reviewed mapping total is now 7 (2 complete, 5 partial). `REQ-CORE-ROOT-005` remains unmapped because preserving logical-file identity requires Writer behavior and a preservation-capable harness; do not mark it not-applicable.
+- Updated coverage discovery and validation to exclude `test_requirement_traceability.py` from direct diagnostic-test evidence: that file checks audit metadata and must not make diagnostic IDs appear tested merely because their identifiers are named in traceability assertions. Registry coverage remains 195 codes (189 covered, 4 pending, 2 deprecated), and all 132 Schematron assertions remain covered.
+- Verification: **145 unit tests passed**; full repository validator passed (46 XML-family files, five XSDs, five Schematron sets, registry/coverage, reports, and positive/negative fixtures); `git diff --check` passed. WP-4.5 and G3 remain open.

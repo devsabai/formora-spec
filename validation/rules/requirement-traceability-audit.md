@@ -35,3 +35,11 @@ Three assertion relationships have now been reviewed (one complete and two parti
 - The first two mappings are explicitly **partial** because each parent requirement contains additional clauses not proven by the linked assertion. The Spreadsheet mapping is **complete** because the assertion requirement exactly matches the full normative statement.
 - Generator validation now requires exact agreement with the assertion inventory's requirement fragment, Schematron source path, and test paths, and verifies that all evidence paths exist.
 - The overall audit remains incomplete; these three mappings are an initial reviewed slice, not a release-gate pass.
+
+
+## 2026-12-26 — Core Root Envelope review
+
+- Reviewed `REQ-CORE-ROOT-001` through `REQ-CORE-ROOT-004` against the Core root Schematron assertions and their conformance evidence.
+- Added three **partial** mappings for root `id`, `format-version`, and `core-version-range` presence checks. These assertions do not prove UUID v4 syntax, full SemVer validity, or complete Core Version Range semantics.
+- Added one **complete** mapping for the prohibition on a Core wrapper root, backed by `CORE-ROOT-004` and its negative fixture.
+- Total reviewed assertion relationships: 7 (2 complete, 5 partial). The audit remains incomplete; identity preservation (`REQ-CORE-ROOT-005`) and the broader XML profile requirements still need evidence or explicit dispositions.

@@ -7,7 +7,11 @@ ROOT = Path(__file__).parents[1]
 registry = json.loads((ROOT / "validation/error-codes/error-codes.json").read_text(encoding="utf-8"))
 source_files = [path for path in (ROOT / "tools").glob("*.py") if not path.name.startswith("test_")]
 source_files += list(ROOT.rglob("*.sch"))
-direct_test_files = list((ROOT / "tools").glob("test_*.py"))
+# The traceability audit validates metadata links; it is not a diagnostic test.
+direct_test_files = [
+    path for path in (ROOT / "tools").glob("test_*.py")
+    if path.name != "test_requirement_traceability.py"
+]
 vector_files = [
     path for path in (ROOT / "conformance").rglob("*.json")
     if path.name != "manifest.json"

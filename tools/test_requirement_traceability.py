@@ -33,7 +33,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         assertions_by_code = {item["code"]: item for item in assertions}
         requirements_by_id = {item["id"]: item for item in published["requirements"]}
         self.assertEqual(published["reviewedMappingCount"], len(reviewed["mappings"]))
-        self.assertEqual(len(reviewed["mappings"]), 3)
+        self.assertEqual(len(reviewed["mappings"]), 7)
         for mapping in reviewed["mappings"]:
             assertion = assertions_by_code[mapping["code"]]
             requirement = requirements_by_id[mapping["requirementId"]]
@@ -43,6 +43,18 @@ class RequirementTraceabilityTests(unittest.TestCase):
             self.assertIn(mapping, requirement["reviewedMappings"])
             self.assertIn(mapping["scope"], {"partial", "complete"})
             self.assertTrue(mapping["reviewNote"].strip())
+
+    def test_core_root_envelope_mappings_distinguish_presence_from_semantic_validation(self):
+        published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
+        requirements = {item["id"]: item for item in published["requirements"]}
+        self.assertEqual(requirements["REQ-CORE-ROOT-001"]["mappingStatus"], "reviewed-partial")
+        self.assertEqual(requirements["REQ-CORE-ROOT-002"]["mappingStatus"], "reviewed-partial")
+        self.assertEqual(requirements["REQ-CORE-ROOT-003"]["mappingStatus"], "reviewed-partial")
+        self.assertEqual(requirements["REQ-CORE-ROOT-004"]["mappingStatus"], "reviewed-complete")
+        mappings = {item["requirementId"]: item for item in json.loads((ROOT / "validation/rules/requirement-traceability-reviewed.json").read_text(encoding="utf-8"))["mappings"]}
+        self.assertIn("does not validate UUID version 4", mappings["REQ-CORE-ROOT-001"]["reviewNote"])
+        self.assertIn("does not validate the complete SemVer", mappings["REQ-CORE-ROOT-002"]["reviewNote"])
+        self.assertIn("satisfiability", mappings["REQ-CORE-ROOT-003"]["reviewNote"])
 
     def test_partial_review_does_not_claim_complete_requirement_coverage(self):
         published = json.loads((ROOT / "validation/rules/requirement-traceability.json").read_text(encoding="utf-8"))
