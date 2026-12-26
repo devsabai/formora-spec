@@ -56,7 +56,7 @@ Make every active normative validation requirement traceable to its specificatio
 - [x] Generate an initial requirement inventory and candidate-link audit; add regression tests and make the repository validator detect stale audit output.
 - [x] Regenerate and validate `validation/rules/coverage.json` from current sources and fixtures (current inventory: 195 codes — 189 covered, 4 pending, 2 deprecated).
 - [x] Assign stable requirement IDs across Core (75), Document (32), retired standalone Sheet (11), Spreadsheet (19), and Validation Report (14): 151 unique IDs total.
-- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 13 assertion mappings (3 complete, 10 partial) plus 6 reviewed dispositions; family-prefix candidates remain unverified.
+- [ ] Semantically review each requirement against exact rule/code/test evidence or an explicit reviewed disposition. Current reviewed register: 34 assertion mappings (3 complete, 31 partial) plus 6 reviewed dispositions; family-prefix candidates remain unverified.
 - [x] Update RELEASE-READINESS.md with measured counts and CI Run #21 / verified commit evidence.
 - [x] Re-run unit tests and full repository validation locally; CI evidence remains pending for the resulting commit.
 - Acceptance: G3 passes only when active-code gaps are closed, required traceability is complete, and CI passes on the exact commit.
@@ -93,6 +93,15 @@ Make every active normative validation requirement traceable to its specificatio
 - Reviewed assertion mappings now total 13 (3 complete, 10 partial); six Core XML-profile dispositions remain. The 151-requirement audit is still incomplete; no extension-wide or global traceability pass is claimed.
 - Regenerated `validation/rules/requirement-traceability.json`. The focused test initially exposed a hard-coded prior mapping count; updated the regression to assert the new count and key Report mapping scopes.
 - Verification is being rerun for the complete unit suite and repository validator before commit.
+
+### 2026-12-26 — Document requirement traceability review
+
+- Reviewed Document requirements against the exact Document Schematron assertion inventory and test paths.
+- Added 21 partial mappings covering Document identity uniqueness; generic/cross/footnote/citation references; Section child ordering and section-break placement; hyperlink target/scheme rules; custom numbering marker-text constraints; List numbering-definition and continuation references; and custom-style uniqueness, inheritance, reference resolution, and style-kind compatibility.
+- Every mapping is partial: the parent requirements contain additional identity, serialization, content-model, target-class, or semantic clauses not established by the linked assertion. Existing complete/partial claims were not broadened.
+- Reviewed assertion mappings now total 34 (3 complete, 31 partial); six Core XML-profile dispositions remain. Document coverage is a first increment only; the remaining Document requirements and all Spreadsheet/retired-Sheet/other Core obligations remain under review.
+- Regenerated the requirement traceability artifact and extended the regression test to lock the mapping count and representative partial scopes.
+- Verification: **150 unit tests passed**; repository validator passed (31 XML-family files, five XSDs, five Schematron sets, report contracts, and positive/negative fixtures); `git diff --check` passed. Preservation round-trip remains outside this work package and requires the WP-5 Reader/Writer harness.
 
 ### 2026-12-25
 

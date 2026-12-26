@@ -32,7 +32,11 @@ class RequirementTraceabilityTests(unittest.TestCase):
         assertions_by_code = {item["code"]: item for item in assertions}
         requirements_by_id = {item["id"]: item for item in published["requirements"]}
         self.assertEqual(published["reviewedMappingCount"], len(reviewed["mappings"]))
-        self.assertEqual(len(reviewed["mappings"]), 13)
+        self.assertEqual(len(reviewed["mappings"]), 34)
+        mapping_keys = {(item["requirementId"], item["code"]): item for item in reviewed["mappings"]}
+        self.assertEqual(mapping_keys[("REQ-DOC-002", "DOC-ID-001")]["scope"], "partial")
+        self.assertEqual(mapping_keys[("REQ-DOC-011", "DOC-STYLE-003")]["scope"], "partial")
+        self.assertEqual(mapping_keys[("REQ-DOC-007", "DOC-REF-003")]["scope"], "partial")
         report_mappings = {(item["requirementId"], item["code"]): item for item in reviewed["mappings"]}
         self.assertEqual(report_mappings[("REQ-REPORT-005", "CORE-REPORT-003")]["scope"], "complete")
         self.assertEqual(report_mappings[("REQ-REPORT-002", "CORE-REPORT-010")]["scope"], "partial")

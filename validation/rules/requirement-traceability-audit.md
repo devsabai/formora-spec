@@ -20,7 +20,7 @@ The JSON artifact includes each requirement's source line and statement, plus ca
 3. Add a validator that rejects duplicate/missing requirement IDs, dangling rule/code/test references, and any requirement without an explicit reviewed disposition.
 4. Keep preservation and security implementation gaps assigned to their respective later work packages; traceability must not imply those capabilities are implemented.
 
-Thirteen assertion relationships have now been reviewed (three complete and ten partial), and six Core XML-profile requirements have reviewed dispositions (four verified conformance checks, one partial check, and one implementation-pending preservation item). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register remains an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
+Thirty-four assertion relationships have now been reviewed (three complete and thirty-one partial), and six Core XML-profile requirements have reviewed dispositions (four verified conformance checks, one partial check, and one implementation-pending preservation item). Partial mappings deliberately do not imply full parent-requirement coverage. The inventory contains 151 stable requirement IDs across Core, Document, retired standalone Sheet, Spreadsheet, and Validation Report. The reviewed register remains an initial evidence slice: remaining requirements need exact semantic mappings or explicit reviewed dispositions. Until that work is complete, `requirement-traceability.json` intentionally remains `audit-incomplete`, and WP-4.5 remains open.
 
 ## 2026-12-25 — Stable extension/report requirement IDs
 
@@ -50,3 +50,10 @@ Thirteen assertion relationships have now been reviewed (three complete and ten 
 - Added six exact mappings from Validation Report requirements to `CORE-REPORT-*` Schematron assertions and `tools/test_validation_report.py`.
 - `REQ-REPORT-005` → `CORE-REPORT-003` is complete because the assertion fragment exactly expresses the summary-count requirement. Five other links are partial: stage uniqueness, issue-to-stage reference, UTC offset, skipped-optional-stage issue, and required-stage profile declaration each prove only one clause of a broader requirement.
 - Reviewed assertion mappings now total 13 (3 complete, 10 partial). Six reviewed Core XML-profile dispositions remain unchanged. This increment does not close WP-4.5 or G3.
+
+
+## 2026-12-26 — Document requirement review
+
+- Added 21 partial mappings from Document requirements to exact `DOC-*` Schematron assertions and their direct test evidence. Reviewed areas include Document ID uniqueness, reference target classes, Section ordering/section-break position, hyperlink constraints, custom numbering marker-text, List definition/continuation references, and style inheritance/reference/kind rules.
+- These mappings are intentionally partial: they do not establish the complete parent requirements, including Writer identity preservation, all reference kinds, full content models, and serializer formatting-boundary preservation.
+- Reviewed assertion mappings now total 34 (3 complete, 31 partial). Six reviewed Core XML-profile dispositions remain. WP-4.5 and G3 remain open.

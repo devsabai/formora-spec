@@ -149,6 +149,240 @@
         "tools/test_validation_report.py"
       ],
       "reviewNote": "The assertion verifies issue-to-stage referential integrity, one part of the stage contract; it does not cover stage vocabulary or uniqueness."
+    },
+    {
+      "requirementId": "REQ-DOC-002",
+      "code": "DOC-ID-001",
+      "requirementFragment": "IDs MUST be unique within the Document.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion checks uniqueness only. It does not prove mandatory root identity, on-demand assignment, UUID v4 syntax, ID preservation across edits/moves, or fresh IDs for copies."
+    },
+    {
+      "requirementId": "REQ-DOC-003",
+      "code": "DOC-REF-001",
+      "requirementFragment": "reference target-ref MUST resolve to exactly one addressable Document element.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "conformance/document/invalid-broken-reference.fdocument",
+        "conformance/document/semantic-vectors.json"
+      ],
+      "reviewNote": "The assertion proves resolution of a generic reference target only; it does not cover all target classes or the other reference kinds in the parent requirement."
+    },
+    {
+      "requirementId": "REQ-DOC-003",
+      "code": "DOC-REF-002",
+      "requirementFragment": "cross-reference target MUST be a supported cross-reference target.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion checks the permitted cross-reference target class only; it does not cover the other reference kinds or target-resolution behavior."
+    },
+    {
+      "requirementId": "REQ-DOC-003",
+      "code": "DOC-FOOTNOTE-001",
+      "requirementFragment": "footnote-ref MUST target a footnote in the same Section.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion checks same-Section footnote target resolution only; it does not cover the other reference kinds in the parent requirement."
+    },
+    {
+      "requirementId": "REQ-DOC-003",
+      "code": "DOC-CITATION-001",
+      "requirementFragment": "citation source-ref MUST resolve to exactly one citation source.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion checks citation-source resolution only; it does not cover the other reference kinds in the parent requirement."
+    },
+    {
+      "requirementId": "REQ-DOC-010",
+      "code": "DOC-NUM-001",
+      "requirementFragment": "list definition-ref MUST resolve to exactly one numbering definition.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies that a List definition-ref resolves to exactly one numbering definition. List content, nested-block restrictions, copy identity, and the other List attributes are outside this assertion."
+    },
+    {
+      "requirementId": "REQ-DOC-010",
+      "code": "DOC-NUM-002",
+      "requirementFragment": "continue-from MUST reference an earlier list instance.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies that continue-from targets an earlier List instance. Mutual exclusion, start-at semantics, nested content, and copy identity are separate clauses."
+    },
+    {
+      "requirementId": "REQ-DOC-011",
+      "code": "DOC-STYLE-001",
+      "requirementFragment": "Style names MUST be unique within a style kind.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies custom style-name uniqueness within a kind only; it does not establish the complete custom-style shape or style-kind usage rules."
+    },
+    {
+      "requirementId": "REQ-DOC-011",
+      "code": "DOC-STYLE-002",
+      "requirementFragment": "based-on MUST identify one custom or supported built-in style.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies based-on target resolution only; it does not prove acyclic inheritance or the complete style contract."
+    },
+    {
+      "requirementId": "REQ-DOC-011",
+      "code": "DOC-STYLE-003",
+      "requirementFragment": "A style MUST NOT inherit from itself.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion rejects direct self-inheritance only; it does not prove that longer inheritance cycles are rejected."
+    },
+    {
+      "requirementId": "REQ-DOC-011",
+      "code": "DOC-STYLE-004",
+      "requirementFragment": "style-ref MUST resolve to a declared custom style or supported built-in style.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies style-ref resolution only; it does not establish all element-to-style-kind constraints or the complete style definition contract."
+    },
+    {
+      "requirementId": "REQ-DOC-011",
+      "code": "DOC-STYLE-005",
+      "requirementFragment": "A custom style MUST inherit from a style of the same kind.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies that a custom style inherits from a style of the same kind only; it does not prove the other style constraints."
+    },
+    {
+      "requirementId": "REQ-DOC-011",
+      "code": "DOC-STYLE-006",
+      "requirementFragment": "style-ref MUST resolve to a style of the kind supported by its element.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "conformance/document/valid-advanced.fdocument",
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion verifies supported style-kind usage for style-ref only; it does not prove the full style definition, uniqueness, or inheritance contract."
+    },
+    {
+      "requirementId": "REQ-DOC-005",
+      "code": "DOC-SEC-003",
+      "requirementFragment": "Section properties MUST precede headers, footers, and body.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion enforces only the Section properties/headers/footers/body ordering clause; the parent requirement also defines Section children and section-break semantics."
+    },
+    {
+      "requirementId": "REQ-DOC-005",
+      "code": "DOC-SEC-004",
+      "requirementFragment": "headers MUST precede footers and body.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion enforces only header ordering; other Section child order and section-break clauses are not claimed."
+    },
+    {
+      "requirementId": "REQ-DOC-005",
+      "code": "DOC-SEC-005",
+      "requirementFragment": "footers MUST precede body.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion enforces only footer-before-body ordering; other Section child order and section-break clauses are not claimed."
+    },
+    {
+      "requirementId": "REQ-DOC-005",
+      "code": "DOC-SEC-006",
+      "requirementFragment": "A section-break MUST be the final block in its Section body.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "reviewNote": "The assertion enforces the final-block position of section-break only; it does not prove that another Section follows or that page/section block placement is otherwise valid."
+    },
+    {
+      "requirementId": "REQ-DOC-007",
+      "code": "DOC-REF-003",
+      "requirementFragment": "A hyperlink MUST declare exactly one of href or target-ref.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion enforces the exactly-one-of href/target-ref clause only; it does not prove external scheme restrictions or user-initiated navigation behavior."
+    },
+    {
+      "requirementId": "REQ-DOC-007",
+      "code": "DOC-REF-004",
+      "requirementFragment": "External hyperlink schemes are limited to HTTP, HTTPS, and mailto.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion enforces the external href scheme allowlist only; it does not prove explicit-user-action behavior or the href/target-ref exclusivity clause."
+    },
+    {
+      "requirementId": "REQ-DOC-009",
+      "code": "DOC-NUM-005",
+      "requirementFragment": "Custom numbering levels require non-empty marker-text.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion enforces non-empty marker-text for custom numbering levels only; the full marker-format vocabulary and non-custom restriction are not covered here."
+    },
+    {
+      "requirementId": "REQ-DOC-009",
+      "code": "DOC-NUM-006",
+      "requirementFragment": "marker-text is reserved for custom numbering levels.",
+      "scope": "partial",
+      "ruleSourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "testPaths": [
+        "tools/test_document_schematron.py"
+      ],
+      "reviewNote": "The assertion reserves marker-text for custom numbering levels only; it does not prove the complete marker-format vocabulary or custom marker-text requirements."
     }
   ],
   "dispositions": [
