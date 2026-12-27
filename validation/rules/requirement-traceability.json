@@ -6800,12 +6800,12 @@
     {
       "source": "extensions/document/1.0.0/specification.md",
       "requirementIdCount": 32,
-      "normativeKeywordOccurrences": 51
+      "normativeKeywordOccurrences": 53
     },
     {
       "source": "extensions/spreadsheet/1.0.0/specification.md",
       "requirementIdCount": 31,
-      "normativeKeywordOccurrences": 46
+      "normativeKeywordOccurrences": 48
     },
     {
       "source": "validation/reports/validation-report.md",

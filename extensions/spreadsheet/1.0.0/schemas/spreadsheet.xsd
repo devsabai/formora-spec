@@ -2,10 +2,11 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            targetNamespace="urn:formora:spreadsheet:1"
            xmlns:sp="urn:formora:spreadsheet:1"
-           xmlns:core="urn:formora:core:1"
+           xmlns:core="urn:formora:core:1" xmlns:collab="urn:formora:collaboration:1"
            elementFormDefault="qualified"
            attributeFormDefault="unqualified">
   <xs:import namespace="urn:formora:core:1" schemaLocation="../../../../core/1.0.0/schemas/core.xsd"/>
+           <xs:import namespace="urn:formora:collaboration:1" schemaLocation="../../../collaboration/1.0.0/schemas/collaboration.xsd"/>
   <xs:annotation><xs:documentation>Spreadsheet 1.0.0 envelope and multi-Sheet structure.</xs:documentation></xs:annotation>
   <xs:simpleType name="semver"><xs:restriction base="xs:string"><xs:pattern value="(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?"/></xs:restriction></xs:simpleType>
   <xs:element name="spreadsheet">
@@ -13,6 +14,7 @@
       <xs:sequence>
         <xs:element ref="core:metadata" minOccurs="1" maxOccurs="1"/>
         <xs:element ref="core:extensions" minOccurs="0" maxOccurs="1"/>
+        <xs:element ref="collab:collaboration" minOccurs="0" maxOccurs="1"/>
         <xs:element name="sheets" minOccurs="1" maxOccurs="1">
           <xs:complexType><xs:sequence>
             <xs:element name="sheet" minOccurs="1" maxOccurs="unbounded">

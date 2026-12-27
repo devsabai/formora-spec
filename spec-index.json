@@ -70,6 +70,30 @@
       "compatibility": ">=1.0.0 <2.0.0",
       "dependencyManifest": "extensions/spreadsheet/1.0.0/dependency.yaml",
       "formulaLanguage": "extensions/spreadsheet/1.0.0/formula-language.md"
+    },
+    {
+      "id": "collaboration",
+      "kind": "extension",
+      "version": "1.0.0",
+      "status": "draft",
+      "namespace": "urn:formora:collaboration:1",
+      "path": "extensions/collaboration/1.0.0",
+      "specification": "extensions/collaboration/1.0.0/specification.md",
+      "schemas": [
+        "extensions/collaboration/1.0.0/schemas/collaboration.xsd"
+      ],
+      "schematron": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "dependencies": [
+        {
+          "namespace": "urn:formora:core:1",
+          "versionRange": ">=1.0.0 <2.0.0",
+          "required": true
+        }
+      ],
+      "compatibility": ">=1.0.0 <2.0.0",
+      "dependencyManifest": "extensions/collaboration/1.0.0/dependency.yaml"
     }
   ]
 }

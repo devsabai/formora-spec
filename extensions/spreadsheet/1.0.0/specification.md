@@ -175,3 +175,7 @@ The former legacy-import requirement REQ-SPREADSHEET-012 was withdrawn before an
 - **REQ-SPREADSHEET-030**: Formula functions MUST be limited to the explicitly supported catalog; unsupported functions MUST NOT be approximated.
 - **REQ-SPREADSHEET-031**: Formula parsing and evaluation MUST be locale-independent.
 - **REQ-SPREADSHEET-032**: A cached formula result MUST be treated as non-authoritative and recalculated when stale or invalid.
+
+## Collaboration Extension attachment
+
+The optional `collab:collaboration` payload MAY be present immediately after `core:extensions` in the Spreadsheet root when the file uses Formora Collaboration Extension 1.0. Its namespace is `urn:formora:collaboration:1` and it MUST be declared in the Core extension manifest with a compatible version range. The owning schema imports the Collaboration schema. Collaboration proposals do not alter canonical Spreadsheet content until accepted. See `extensions/collaboration/1.0.0/specification.md` for lifecycle, conflict, preservation, and cleanup requirements.

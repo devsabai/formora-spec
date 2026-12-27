@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Illustrative Collaboration payload fragment. Embed immediately after core:extensions in a Document or Spreadsheet root. -->
+<collab:collaboration xmlns:collab="urn:formora:collaboration:1" format-version="1.0.0">
+  <collab:suggestion
+      id="7b8f3e2a-4c1d-4e5f-8a9b-0c1d2e3f4a5b"
+      status="pending"
+      created-at="2026-12-28T10:00:00Z"
+      author="agent:example"
+      target-kind="spreadsheet-cell"
+      sheet-id="7b8f3e2a-4c1d-4e5f-8a9b-0c1d2e3f4a5d"
+      record-id="7b8f3e2a-4c1d-4e5f-8a9b-0c1d2e3f4a5e"
+      field-id="7b8f3e2a-4c1d-4e5f-8a9b-0c1d2e3f4a5f"
+      snapshot-sha256="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa">
+    <collab:rationale>Propose a clearer value.</collab:rationale>
+    <collab:operation action="replace">
+      <collab:value>Updated value</collab:value>
+    </collab:operation>
+  </collab:suggestion>
+</collab:collaboration>

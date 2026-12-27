@@ -1474,6 +1474,76 @@
       "owner": "sheet",
       "meaning": "Retired diagnostic from the former standalone Sheet format; not applicable to Spreadsheet 1.0.0.",
       "retiredIn": "1.0.0"
+    },
+    {
+      "code": "COLLAB-ROOT-000",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "A Collaboration payload is not declared in the Core extension manifest."
+    },
+    {
+      "code": "COLLAB-ROOT-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Collaboration payload declares the supported extension format version."
+    },
+    {
+      "code": "COLLAB-ROOT-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Suggestion IDs are unique within the Collaboration payload."
+    },
+    {
+      "code": "COLLAB-SUG-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Suggestion author is non-empty."
+    },
+    {
+      "code": "COLLAB-SUG-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Suggestion creation timestamp includes a timezone."
+    },
+    {
+      "code": "COLLAB-SUG-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Suggestion update timestamp includes a timezone when present."
+    },
+    {
+      "code": "COLLAB-SUG-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Pending suggestions are not archived."
+    },
+    {
+      "code": "COLLAB-SUG-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Each suggestion contains exactly one operation."
+    },
+    {
+      "code": "COLLAB-SUG-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Spreadsheet cell target includes Sheet, Record, and Field identities."
+    },
+    {
+      "code": "COLLAB-SUG-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Document text-range target identifies its containing stable node."
     }
   ],
   "registrySchema": "error-codes.schema.json"

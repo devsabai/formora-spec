@@ -218,3 +218,7 @@ The schemas and tests are executable artifacts for this Draft. A passing structu
 ## File extension policy
 
 `.fdocument` is the only supported filename extension for the Document format. The former `.fdoc` extension is unsupported; no legacy opening, import, conversion, or migration behavior is defined.
+
+## Collaboration Extension attachment
+
+The optional `collab:collaboration` payload MAY be present immediately after `core:extensions` in the Document root when the file uses Formora Collaboration Extension 1.0. Its namespace is `urn:formora:collaboration:1` and it MUST be declared in the Core extension manifest with a compatible version range. The owning schema imports the Collaboration schema. Collaboration proposals do not alter canonical Document content until accepted. See `extensions/collaboration/1.0.0/specification.md` for lifecycle, conflict, preservation, and cleanup requirements.

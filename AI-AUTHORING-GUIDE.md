@@ -72,3 +72,11 @@ When reporting a generated file, include:
 ## 7. Non-goals
 
 This guide does not define a Formora runtime, editor UI, import/export conversion, a general-purpose Google Sheets/Excel clone, or compatibility with the former standalone Sheet format. It does not authorize an AI to fabricate undocumented XML structures.
+
+## Collaboration and suggestions
+
+When a file declares `urn:formora:collaboration:1`, read the Collaboration Extension specification before editing. View is strictly read-only. Edit changes canonical content; Suggest creates a Pending proposal without changing canonical content. Suggestions must target stable Document node/range identities or Spreadsheet Sheet/Record/Field identities and include the canonical target snapshot digest. Never anchor a spreadsheet cell by row/column position alone.
+
+Accept must revalidate the snapshot and apply the proposal atomically; stale or ambiguous targets are conflicts, not permission to overwrite. Reject and Archive do not alter canonical content. Resolved suggestions remain in the file until explicitly cleaned up. Routine Cleanup removes only Accepted/Rejected suggestions; Pending suggestions are protected unless their IDs are explicitly selected and a separate destructive confirmation is provided. Cleanup is irreversible, must be atomic, and must report removed/skipped/blocked IDs. Cleanup never undoes accepted canonical changes.
+
+See `extensions/collaboration/1.0.0/specification.md` and `COLLABORATION-PLAN.md` for the normative contract and implementation status.

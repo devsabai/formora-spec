@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:collab="urn:formora:collaboration:1"
+           targetNamespace="urn:formora:collaboration:1"
+           elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:simpleType name="uuid-v4">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="digest-sha256">
+    <xs:restriction base="xs:string"><xs:pattern value="[0-9a-f]{64}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="suggestion-status">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="pending"/><xs:enumeration value="accepted"/><xs:enumeration value="rejected"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="target-kind">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="document-node"/><xs:enumeration value="document-text-range"/>
+      <xs:enumeration value="spreadsheet-sheet"/><xs:enumeration value="spreadsheet-table"/>
+      <xs:enumeration value="spreadsheet-field"/><xs:enumeration value="spreadsheet-record"/>
+      <xs:enumeration value="spreadsheet-cell"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="operation-action">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="insert"/><xs:enumeration value="delete"/>
+      <xs:enumeration value="replace"/><xs:enumeration value="format"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="collaboration">
+    <xs:complexType>
+      <xs:sequence><xs:element ref="collab:suggestion" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+      <xs:attribute name="format-version" type="xs:string" use="required" fixed="1.0.0"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="suggestion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="rationale" type="xs:string" minOccurs="0"/>
+        <xs:element ref="collab:operation"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="collab:uuid-v4" use="required"/>
+      <xs:attribute name="status" type="collab:suggestion-status" use="required"/>
+      <xs:attribute name="created-at" type="xs:dateTime" use="required"/>
+      <xs:attribute name="updated-at" type="xs:dateTime" use="optional"/>
+      <xs:attribute name="author" type="xs:token" use="required"/>
+      <xs:attribute name="target-kind" type="collab:target-kind" use="required"/>
+      <xs:attribute name="target-id" type="collab:uuid-v4" use="optional"/>
+      <xs:attribute name="snapshot-sha256" type="collab:digest-sha256" use="required"/>
+      <xs:attribute name="parent-id" type="collab:uuid-v4" use="optional"/>
+      <xs:attribute name="sheet-id" type="collab:uuid-v4" use="optional"/>
+      <xs:attribute name="table-id" type="collab:uuid-v4" use="optional"/>
+      <xs:attribute name="record-id" type="collab:uuid-v4" use="optional"/>
+      <xs:attribute name="field-id" type="collab:uuid-v4" use="optional"/>
+      <xs:attribute name="archived" type="xs:boolean" use="optional" default="false"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="operation">
+    <xs:complexType mixed="true">
+      <xs:sequence><xs:any namespace="##any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+      <xs:attribute name="action" type="collab:operation-action" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

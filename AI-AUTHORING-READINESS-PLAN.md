@@ -69,3 +69,10 @@
 - Committed and pushed as `55273e30bc1c2845364ae5e588c5cba99e9a25fa` (`spec: prepare AI file authoring baseline`).
 - GitHub Actions Run #58 completed successfully. Unit/semantic conformance tests and JSON/XML/XSD/Schematron/conformance validation steps all passed.
 - AIR-01 through AIR-08 are complete for the Specification-only AI authoring milestone. This does not claim normative release readiness or real Reader/Writer preservation interoperability.
+
+### 2026-12-28 — Collaboration and suggestion contract drafted
+- Added a shared, in-file Collaboration Extension 1.0 for Document and Spreadsheet, with View/Edit/Suggest/Review/Cleanup contracts, stable targets, snapshot conflict checks, and Accept/Reject/Archive lifecycle.
+- Added safe Cleanup/Purge: resolved-only by default, Pending protected unless explicitly selected with destructive confirmation, atomic replacement, preservation guarantees, reporting, and idempotence.
+- Added schemas, semantic assertions, AI authoring guidance, an example payload, and reference cleanup semantics/tests.
+- Quality gates: repository validation passed; Python suite passed (134 tests; final cleanup blocked-report assertion also passed in focused tests).
+- Remaining work: broaden operation-specific conformance fixtures, review versioning/integration details, and rerun all gates before commit.

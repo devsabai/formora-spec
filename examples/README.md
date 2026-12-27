@@ -8,3 +8,7 @@ Examples are grouped with the relevant Core or extension version so consumers ca
 Examples are illustrative unless a specification explicitly marks a fixture as normative. They do not override schema or prose requirements.
 
 - [Spreadsheet 1.0.0 example](../extensions/spreadsheet/1.0.0/examples/basic.fspreadsheet)
+
+## Collaboration
+
+- `collaboration/pending-suggestion.xml` is an illustrative Collaboration Extension 1.0 payload fragment. It is intended to be embedded after `core:extensions` in a Document or Spreadsheet root and is not a complete standalone Formora file.

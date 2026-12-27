@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
- targetNamespace="urn:formora:document:1" xmlns:doc="urn:formora:document:1" xmlns:core="urn:formora:core:1"
+ targetNamespace="urn:formora:document:1" xmlns:doc="urn:formora:document:1" xmlns:core="urn:formora:core:1" xmlns:collab="urn:formora:collaboration:1"
  elementFormDefault="qualified" attributeFormDefault="unqualified">
  <xs:import namespace="urn:formora:core:1" schemaLocation="../../../../core/1.0.0/schemas/core.xsd"/>
+ <xs:import namespace="urn:formora:collaboration:1" schemaLocation="../../../collaboration/1.0.0/schemas/collaboration.xsd"/>
  <xs:annotation><xs:documentation>Document Extension 1.0.0 explicit content model; Schematron enforces cross-element semantics.</xs:documentation></xs:annotation>
  <xs:simpleType name="semver"><xs:restriction base="xs:string"><xs:pattern value="(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?"/></xs:restriction></xs:simpleType>
  <xs:simpleType name="positive-number"><xs:restriction base="xs:decimal"><xs:minExclusive value="0"/></xs:restriction></xs:simpleType>
@@ -171,7 +172,7 @@
  <xs:complexType name="citation-sources-type"><xs:sequence><xs:element name="source" type="doc:source-type" minOccurs="1" maxOccurs="unbounded"/></xs:sequence><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType>
  <xs:element name="citation-sources" type="doc:citation-sources-type"/>
  <xs:element name="document"><xs:complexType><xs:sequence>
-  <xs:element ref="core:metadata"/><xs:element ref="core:extensions" minOccurs="0"/><xs:element ref="doc:properties" minOccurs="0"/>
+  <xs:element ref="core:metadata"/><xs:element ref="core:extensions" minOccurs="0"/><xs:element ref="collab:collaboration" minOccurs="0"/><xs:element ref="doc:properties" minOccurs="0"/>
   <xs:element ref="doc:styles" minOccurs="0"/><xs:element ref="doc:numbering" minOccurs="0"/><xs:element ref="doc:citation-sources" minOccurs="0"/><xs:element ref="doc:sections"/>
  </xs:sequence><xs:attribute name="id" type="core:uuid-v4" use="required"/><xs:attribute name="format-version" type="doc:semver" use="required"/><xs:attribute name="core-version-range" type="core:version-range" use="required"/><xs:attributeGroup ref="doc:foreign-attributes"/></xs:complexType></xs:element>
 </xs:schema>

@@ -3976,6 +3976,176 @@
       "negativePaths": [],
       "vectorPaths": [],
       "notes": "Recognized for historical reports; current validators MUST NOT emit this code."
+    },
+    {
+      "code": "COLLAB-ROOT-000",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-ROOT-001",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-ROOT-002",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-SUG-001",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-SUG-002",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-SUG-003",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-SUG-004",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-SUG-005",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-SUG-006",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+    },
+    {
+      "code": "COLLAB-SUG-007",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "implemented-untested",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [],
+      "directTestPaths": [],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": [],
+      "plannedWorkPackage": "WP-4",
+      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
     }
   ]
 }
