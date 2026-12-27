@@ -24,7 +24,7 @@ Define a versioned, shared collaboration contract that lets independent AI agent
 | WP-5 | Add versioned schemas, semantic assertions and examples | Complete (draft) |
 | WP-6 | Add AI authoring/interoperability guidance and index metadata | Complete (draft) |
 | WP-7 | Add conformance vectors and executable tests | Complete (initial) |
-| WP-8 | Run quality gates, review, commit and push | Planned |
+| WP-8 | Run quality gates, review, commit and push | Complete (initial draft) |
 
 ## Acceptance criteria
 - Both file formats can declare and carry the shared Collaboration extension without changing canonical content semantics.
@@ -46,3 +46,8 @@ Define a versioned, shared collaboration contract that lets independent AI agent
 ### 2026-12-28 — Initial conformance and cleanup reference behavior
 - Added schema-valid Collaboration payload fixture and reference cleanup implementation. Blocked Pending purge now returns a structured blocked report and leaves the source unchanged.
 - Cleanup tests: 6 passed. Repository validator: PASS. Full suite: 134 passed (before the final blocked-report assertion; rerun pending).
+
+### 2026-12-28 — Initial draft published
+- Quality gates passed: 134 Python tests; `tools/validate_repo.py`; `git diff --check`.
+- Published to `formora-spec` `main`: `a2ad4a9 feat(spec): define collaboration and suggestion lifecycle`.
+- Scope is an initial draft. Before calling the extension release-ready, broaden operation-specific Document/Spreadsheet fixtures and run preservation round-trip tests against real Reader/Writer implementations.
