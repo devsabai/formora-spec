@@ -39,3 +39,31 @@ The repository CI workflow installs the Python dependencies and runs the test su
 3. Published examples and conformance fixtures as test vectors.
 4. Informative generated inventories, coverage reports, and maintainer notes.
 5. Python helper implementation details, which are non-normative unless separately incorporated into the specification.
+
+## Python reference tooling environment
+
+The Python scripts under `tools/` are maintainer-only reference validators and test
+utilities. They are not required by Formora users, AI consumers, or the desktop
+application runtime.
+
+Use Python 3.10 or newer and create an isolated virtual environment from the
+repository root:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r tools/requirements-dev.txt
+```
+
+Run the complete Python reference test suite and repository validator from the
+repository root:
+
+```bash
+python -m unittest discover -s tools -p 'test_*.py' -v
+python tools/validate_repo.py
+```
+
+On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`.
+The dependency pins in `tools/requirements-dev.txt` make the maintainer test
+environment reproducible without adding Python dependencies to the application.

@@ -1,0 +1,4 @@
+# Maintainer-only dependencies for the Python reference validators and tests.
+# These are not dependencies of the Formora desktop application or file format.
+lxml==6.2.1
+jsonschema==4.26.0
