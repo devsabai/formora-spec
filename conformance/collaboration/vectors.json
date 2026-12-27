@@ -1,0 +1,221 @@
+{
+  "extension": "collaboration",
+  "version": "1.0.0",
+  "status": "draft",
+  "fixtures": [
+    "valid-document.fdocument",
+    "valid-spreadsheet.fspreadsheet"
+  ],
+  "cases": [
+    {
+      "id": "document-insert",
+      "format": "document",
+      "operation": "insert",
+      "expected": "accepted-and-validated"
+    },
+    {
+      "id": "document-delete",
+      "format": "document",
+      "operation": "delete",
+      "expected": "accepted-and-validated"
+    },
+    {
+      "id": "document-replace",
+      "format": "document",
+      "operation": "replace",
+      "expected": "accepted-and-validated"
+    },
+    {
+      "id": "document-format",
+      "format": "document",
+      "operation": "format",
+      "expected": "accepted-and-validated"
+    },
+    {
+      "id": "document-suggest-readonly",
+      "format": "document",
+      "operation": "suggest",
+      "expected": "canonical-content-unchanged"
+    },
+    {
+      "id": "document-reject",
+      "format": "document",
+      "operation": "reject",
+      "expected": "canonical-content-unchanged"
+    },
+    {
+      "id": "document-archive",
+      "format": "document",
+      "operation": "archive",
+      "expected": "resolved-record-retained"
+    },
+    {
+      "id": "document-stale-conflict",
+      "format": "document",
+      "operation": "accept",
+      "expected": "conflict-no-mutation"
+    },
+    {
+      "id": "document-accept-atomicity",
+      "format": "document",
+      "operation": "accept",
+      "expected": "failure-no-partial-commit"
+    },
+    {
+      "id": "document-purge-atomicity",
+      "format": "document",
+      "operation": "purge",
+      "expected": "failure-no-partial-removal"
+    },
+    {
+      "id": "document-pending-protection",
+      "format": "document",
+      "operation": "purge",
+      "expected": "pending-blocked-unless-confirmed"
+    },
+    {
+      "id": "document-roundtrip-preservation",
+      "format": "document",
+      "operation": "parse-edit-serialize-reload",
+      "expected": "canonical-and-unknown-extension-preserved"
+    },
+    {
+      "id": "spreadsheet-insert",
+      "format": "spreadsheet",
+      "operation": "insert",
+      "expected": "accepted-and-validated"
+    },
+    {
+      "id": "spreadsheet-delete",
+      "format": "spreadsheet",
+      "operation": "delete",
+      "expected": "accepted-and-validated"
+    },
+    {
+      "id": "spreadsheet-replace",
+      "format": "spreadsheet",
+      "operation": "replace",
+      "expected": "accepted-and-validated"
+    },
+    {
+      "id": "spreadsheet-format",
+      "format": "spreadsheet",
+      "operation": "format",
+      "expected": "accepted-and-validated"
+    },
+    {
+      "id": "spreadsheet-suggest-readonly",
+      "format": "spreadsheet",
+      "operation": "suggest",
+      "expected": "canonical-content-unchanged"
+    },
+    {
+      "id": "spreadsheet-reject",
+      "format": "spreadsheet",
+      "operation": "reject",
+      "expected": "canonical-content-unchanged"
+    },
+    {
+      "id": "spreadsheet-archive",
+      "format": "spreadsheet",
+      "operation": "archive",
+      "expected": "resolved-record-retained"
+    },
+    {
+      "id": "spreadsheet-stale-conflict",
+      "format": "spreadsheet",
+      "operation": "accept",
+      "expected": "conflict-no-mutation"
+    },
+    {
+      "id": "spreadsheet-accept-atomicity",
+      "format": "spreadsheet",
+      "operation": "accept",
+      "expected": "failure-no-partial-commit"
+    },
+    {
+      "id": "spreadsheet-purge-atomicity",
+      "format": "spreadsheet",
+      "operation": "purge",
+      "expected": "failure-no-partial-removal"
+    },
+    {
+      "id": "spreadsheet-pending-protection",
+      "format": "spreadsheet",
+      "operation": "purge",
+      "expected": "pending-blocked-unless-confirmed"
+    },
+    {
+      "id": "spreadsheet-roundtrip-preservation",
+      "format": "spreadsheet",
+      "operation": "parse-edit-serialize-reload",
+      "expected": "canonical-and-unknown-extension-preserved"
+    },
+    {
+      "id": "document-text-range-unicode",
+      "format": "document",
+      "operation": "replace-range",
+      "expected": "unicode-codepoint-offsets-validated-against-snapshot"
+    },
+    {
+      "id": "spreadsheet-cell-composite-target",
+      "format": "spreadsheet",
+      "operation": "target-resolution",
+      "expected": "sheet-record-field-identity-required"
+    },
+    {
+      "id": "cleanup-resolved-only-idempotent",
+      "format": "both",
+      "operation": "purge",
+      "expected": "accepted-rejected-only-and-idempotent"
+    },
+    {
+      "id": "cleanup-unknown-id-report",
+      "format": "both",
+      "operation": "purge",
+      "expected": "unknown-id-reported-as-skipped"
+    },
+    {
+      "id": "cleanup-canonical-preservation",
+      "format": "both",
+      "operation": "purge",
+      "expected": "canonical-content-and-vendor-extension-unchanged"
+    },
+    {
+      "id": "document-text-range-mixed-content-rejected",
+      "format": "document",
+      "operation": "replace-range",
+      "expected": "mixed-inline-content-rejected"
+    },
+    {
+      "id": "snapshot-digest-c14n-1-0",
+      "format": "both",
+      "operation": "snapshot",
+      "expected": "inclusive-c14n-1-0-without-comments-sha256"
+    },
+    {
+      "id": "document-insert-proposed-id",
+      "format": "document",
+      "operation": "insert",
+      "expected": "new-uuid-assigned-only-on-accept"
+    },
+    {
+      "id": "spreadsheet-insert-existing-value",
+      "format": "spreadsheet",
+      "operation": "insert",
+      "expected": "existing-field-value-rejected"
+    },
+    {
+      "id": "document-insert-no-duplicate-proposal-id",
+      "format": "document",
+      "operation": "insert",
+      "expected": "proposed-id-only-until-accept"
+    },
+    {
+      "id": "spreadsheet-insert-requires-field-id",
+      "format": "spreadsheet",
+      "operation": "insert",
+      "expected": "record-and-field-identities-required"
+    }
+  ]
+}

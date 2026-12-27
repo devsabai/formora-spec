@@ -1544,6 +1544,76 @@
       "status": "active",
       "owner": "validation",
       "meaning": "Document text-range target identifies its containing stable node."
+    },
+    {
+      "code": "COLLAB-SUG-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Resolved suggestions must include an updated-at timestamp."
+    },
+    {
+      "code": "COLLAB-OP-001",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Delete operations have no payload; other supported operations have exactly one payload."
+    },
+    {
+      "code": "COLLAB-OP-002",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Document Insert operations use a Collaboration content wrapper."
+    },
+    {
+      "code": "COLLAB-OP-003",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Document Replace operations use a Collaboration text payload."
+    },
+    {
+      "code": "COLLAB-OP-004",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Spreadsheet Insert operations use a Collaboration value payload."
+    },
+    {
+      "code": "COLLAB-OP-005",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Spreadsheet cell Replace operations use a Collaboration value payload."
+    },
+    {
+      "code": "COLLAB-OP-006",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Format operations use a Collaboration format payload."
+    },
+    {
+      "code": "COLLAB-OP-007",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Document text-range replacement requires start and end offsets."
+    },
+    {
+      "code": "COLLAB-SUG-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Spreadsheet Record Insert targets must identify both Record and Field IDs."
+    },
+    {
+      "code": "COLLAB-OP-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "validation",
+      "meaning": "Document Insert proposal blocks must not duplicate the proposed canonical ID in an id attribute."
     }
   ],
   "registrySchema": "error-codes.schema.json"

@@ -58,10 +58,20 @@
       <xs:attribute name="archived" type="xs:boolean" use="optional" default="false"/>
     </xs:complexType>
   </xs:element>
+  <xs:element name="content">
+    <xs:complexType><xs:sequence><xs:any namespace="##other" processContents="skip" minOccurs="1" maxOccurs="1"/></xs:sequence>
+      <xs:attribute name="proposed-id" type="collab:uuid-v4" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="text" type="xs:string"/>
+  <xs:element name="value" type="xs:string"/>
+  <xs:element name="format"><xs:complexType><xs:anyAttribute namespace="##any" processContents="lax"/></xs:complexType></xs:element>
   <xs:element name="operation">
     <xs:complexType mixed="true">
       <xs:sequence><xs:any namespace="##any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
       <xs:attribute name="action" type="collab:operation-action" use="required"/>
+      <xs:attribute name="start" type="xs:nonNegativeInteger" use="optional"/>
+      <xs:attribute name="end" type="xs:nonNegativeInteger" use="optional"/>
     </xs:complexType>
   </xs:element>
 </xs:schema>

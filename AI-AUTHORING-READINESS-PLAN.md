@@ -76,3 +76,9 @@
 - Added schemas, semantic assertions, AI authoring guidance, an example payload, and reference cleanup semantics/tests.
 - Quality gates: repository validation passed; Python suite passed (134 tests; final cleanup blocked-report assertion also passed in focused tests).
 - Remaining work: broaden operation-specific conformance fixtures, review versioning/integration details, and rerun all gates before commit.
+
+### 2026-12-28 — Collaboration cross-format conformance suite expanded
+- Added normative operation payload mapping and 31 stable Collaboration requirements.
+- Added full Document and Spreadsheet fixtures, 26+ machine-readable conformance vectors, 20 Schematron assertion negative cases, and reference tests for Insert/Delete/Replace/Format, lifecycle, conflicts, cleanup, atomicity, and round-trip preservation.
+- Current gates: 159 Python tests pass; repository validator passes; 112/112 Schematron assertions have registered coverage.
+- This is repository-level reference evidence only. Independent Reader/Writer and Application round-trip interoperability remains an explicit release-readiness gate.

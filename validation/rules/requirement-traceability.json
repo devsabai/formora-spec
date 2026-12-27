@@ -3,7 +3,7 @@
   "status": "audit-reviewed",
   "mappingPolicy": "Candidate links are grouped by requirement family only and remain unverified. Reviewed assertion mappings require exact assertion fragments, rule paths, and test paths. Reviewed dispositions record non-diagnostic conformance evidence, implementation-pending work, or justified non-applicability. Partial mappings do not imply whole-requirement coverage.",
   "reviewedMappingCount": 45,
-  "reviewedDispositionCount": 148,
+  "reviewedDispositionCount": 179,
   "requirements": [
     {
       "id": "REQ-CORE-XML-001",
@@ -6450,6 +6450,828 @@
       "mappingStatus": "reviewed-disposition"
     },
     {
+      "id": "REQ-COLLAB-001",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 164,
+      "statement": "A file containing a Collaboration payload MUST declare `urn:formora:collaboration:1` in `core:extensions` with a compatible version range.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-001",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-002",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 166,
+      "statement": "The Collaboration payload MUST occur at most once and immediately after `core:extensions` in the owning Document or Spreadsheet root.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-002",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-003",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 168,
+      "statement": "A View participant MUST NOT mutate canonical content, collaboration data, metadata, or timestamps.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-003",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-004",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 170,
+      "statement": "A Suggest operation MUST create a Pending suggestion without changing canonical content.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-004",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-005",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 172,
+      "statement": "Every suggestion MUST have a unique immutable UUID v4, author, timezone-qualified creation timestamp, target identity, and canonical target snapshot SHA-256 digest.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-005",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-006",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 174,
+      "statement": "A Spreadsheet cell suggestion MUST identify its target using stable Sheet, Record, and Field IDs; row/column coordinates or display names alone MUST NOT be used as target identity.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-006",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-007",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 176,
+      "statement": "A Document text-range suggestion MUST identify a stable containing Document node and deterministic offsets within the exact target snapshot.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-007",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-008",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 178,
+      "statement": "A suggestion MUST contain exactly one operation whose action is Insert, Delete, Replace, or Format.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-008",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-009",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 180,
+      "statement": "Accept MUST re-resolve the target, verify the snapshot digest, validate the proposed change, and apply canonical content plus Accepted status atomically.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-009",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-010",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 182,
+      "statement": "A missing, ambiguous, or stale target MUST cause Accept to return a conflict without changing canonical content or suggestion state.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-010",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-011",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 184,
+      "statement": "Reject MUST change only suggestion state and update timestamp; it MUST NOT mutate canonical content.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-011",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-012",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 186,
+      "statement": "Archive MUST apply only to resolved suggestions, retain the suggestion record, and update its timestamp without changing canonical content.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-012",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-013",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 188,
+      "statement": "Unsupported Collaboration payload data MUST be preserved losslessly or the file MUST be opened read-only/refused for editing.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-013",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-014",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 190,
+      "statement": "Routine Cleanup MUST select only Accepted and Rejected suggestions by default; Pending suggestions MUST remain untouched.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-014",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-015",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 192,
+      "statement": "A cleanup request that explicitly selects a Pending suggestion MUST be rejected unless a distinct destructive override and explicit confirmation are supplied.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-015",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-016",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 194,
+      "statement": "Purge MUST remove only selected suggestion records and MUST NOT undo accepted canonical content or modify unrelated XML data.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-016",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-017",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 196,
+      "statement": "Cleanup MUST preflight and commit atomically; any failure MUST leave the original file intact with no partial removals.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-017",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-018",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 198,
+      "statement": "Cleanup MUST report requested, eligible, removed, skipped, and blocked counts, affected IDs, reasons, and whether the file changed.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-018",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-019",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 200,
+      "statement": "Repeating an identical resolved-only cleanup MUST be idempotent and MUST NOT change canonical content digests.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-019",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-020",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 202,
+      "statement": "Suggestion metadata MUST NOT be treated as authentication or authorization evidence.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-020",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_semantics.py",
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-021",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 204,
+      "statement": "Delete operations MUST contain no payload; Insert, Replace, and Format operations MUST contain exactly one payload.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-021",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-022",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 206,
+      "statement": "A Document Insert proposal MUST carry a new proposed UUID in `collab:content/@proposed-id`; the proposal block MUST NOT duplicate that value in its own `id` attribute before acceptance.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-022",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-023",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 208,
+      "statement": "Document text-range Replace MUST use zero-based Unicode code-point offsets against the exact target snapshot, with `0 <= start <= end <= snapshot text length`.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-023",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-024",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 210,
+      "statement": "A Spreadsheet Insert proposal MUST identify an existing Record and a Field in that Record's Table, and MUST be rejected if that Field already has a value in the Record.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-024",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-025",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 212,
+      "statement": "Document and Spreadsheet Insert, Replace, and Format payloads MUST use the namespace and payload shape defined in section 4.1.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-025",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-026",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 214,
+      "statement": "A Spreadsheet cell target MUST resolve the specified Record as a descendant of the specified Sheet; a matching Record ID in another Sheet MUST NOT satisfy the target.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-026",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-027",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 216,
+      "statement": "After every supported Collaboration operation, Parse-Edit-Serialize-Reload MUST preserve canonical content outside the intended operation, unrelated extension payloads, and unresolved suggestion data.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-027",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch",
+            "conformance/collaboration/vectors.json"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository conformance evidence covers the normative rule through the Collaboration reference harness and cross-format XSD/Schematron tests. This is a partial conformance check only; it does not prove independent external Reader/Writer interoperability or runtime behavior in the Formora Application."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-028",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 218,
+      "statement": "Snapshot digests MUST use inclusive Canonical XML 1.0 without comments, UTF-8 canonical octets, and SHA-256; implementations MUST NOT substitute implementation-specific XML serialization bytes.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-028",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository tests check the canonicalization/target restrictions in the Collaboration reference adapter. Independent Reader/Writer digest agreement and interoperability remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-029",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 220,
+      "statement": "Collaboration 1.0 text-range targets MUST be plain-text Paragraphs or Headings without nested inline elements; unsupported mixed-content ranges MUST be rejected.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-029",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Repository tests check the canonicalization/target restrictions in the Collaboration reference adapter. Independent Reader/Writer digest agreement and interoperability remain pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-030",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 222,
+      "statement": "A Spreadsheet Insert suggestion MUST provide both the target Record ID and the Field ID belonging to that Record's Table.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-030",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Cross-format repository conformance tests exercise this rule in the Collaboration reference adapter and Schematron. Independent consumer implementation interoperability remains pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
+      "id": "REQ-COLLAB-031",
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "line": 224,
+      "statement": "A Document Insert proposal block MUST NOT contain its proposed canonical UUID in an `id` attribute before Accept; the ID is carried only by `collab:content/@proposed-id` until acceptance.",
+      "candidateDiagnosticLinks": [],
+      "reviewedMappings": [],
+      "reviewedDispositions": [
+        {
+          "requirementId": "REQ-COLLAB-031",
+          "status": "partial-conformance-check",
+          "evidencePaths": [
+            "extensions/collaboration/1.0.0/specification.md",
+            "extensions/collaboration/1.0.0/schemas/collaboration.xsd",
+            "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+          ],
+          "testPaths": [
+            "tools/test_collaboration_conformance.py",
+            "tools/test_collaboration_schematron.py"
+          ],
+          "reviewNote": "Cross-format repository conformance tests exercise this rule in the Collaboration reference adapter and Schematron. Independent consumer implementation interoperability remains pending."
+        }
+      ],
+      "mappingStatus": "reviewed-disposition"
+    },
+    {
       "id": "REQ-REPORT-001",
       "source": "validation/reports/validation-report.md",
       "line": 11,
@@ -6806,6 +7628,11 @@
       "source": "extensions/spreadsheet/1.0.0/specification.md",
       "requirementIdCount": 31,
       "normativeKeywordOccurrences": 48
+    },
+    {
+      "source": "extensions/collaboration/1.0.0/specification.md",
+      "requirementIdCount": 31,
+      "normativeKeywordOccurrences": 112
     },
     {
       "source": "validation/reports/validation-report.md",

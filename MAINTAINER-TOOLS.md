@@ -24,6 +24,7 @@ An AI system that reads or edits `.fdocument` or `.fspreadsheet` files:
 | `validation_contract.py`, `validation_report.py` | Implement and test maintainer-side Validation Report construction/contract helpers. |
 | `core_compatibility.py` | Implement and test Core version-range compatibility helper logic. |
 | `document_semantics.py`, `spreadsheet_semantics.py` | Maintainer-side semantic validation/reference implementations. They do not replace normative specification text, XSD, or Schematron. |
+| `collaboration_conformance.py`, `collaboration_semantics.py` | Maintainer-side Collaboration operation and cleanup adapters exercised by cross-format conformance tests; not Application runtime code. |
 | `test_*.py` | Repository regression tests. They are not runtime conformance dependencies for AI consumers. |
 
 Generated JSON under `validation/rules/` is supporting audit/coverage evidence. It is informative unless a normative specification explicitly assigns it a contract role. The Error Code Registry, by contrast, is a published machine-readable contract and is referenced by the normative Validation Report specification.

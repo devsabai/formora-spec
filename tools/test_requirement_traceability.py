@@ -11,7 +11,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         generated = build()
         self.assertEqual(published, generated)
         self.assertEqual(published["status"], "audit-reviewed")
-        self.assertEqual(len(published["requirements"]), 152)
+        self.assertEqual(len(published["requirements"]), 183)
         self.assertEqual(published["duplicateRequirementIds"], [])
 
     def test_candidate_links_are_explicitly_unverified_and_paths_exist(self):
@@ -61,7 +61,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         requirements = {item["id"]: item for item in published["requirements"]}
         dispositions = reviewed["dispositions"]
         self.assertEqual(published["reviewedDispositionCount"], len(dispositions))
-        self.assertEqual(len(dispositions), 148)
+        self.assertEqual(len(dispositions), 179)
         for disposition in dispositions:
             requirement = requirements[disposition["requirementId"]]
             self.assertIn(disposition, requirement["reviewedDispositions"])
@@ -80,6 +80,8 @@ class RequirementTraceabilityTests(unittest.TestCase):
         by_id = {item["requirementId"]: item for item in dispositions}
         self.assertEqual(by_id["REQ-CORE-XML-002"]["status"], "partial-conformance-check")
         self.assertEqual(by_id["REQ-CORE-XML-006"]["status"], "implementation-pending")
+        self.assertEqual(by_id["REQ-COLLAB-027"]["status"], "partial-conformance-check")
+        self.assertIn("external Reader/Writer", by_id["REQ-COLLAB-027"]["reviewNote"])
         self.assertEqual(by_id["REQ-CORE-ROOT-005"]["status"], "implementation-pending")
         self.assertEqual(by_id["REQ-CORE-VERSION-001"]["status"], "verified-conformance-check")
         self.assertEqual(by_id["REQ-CORE-VERSION-002"]["status"], "partial-conformance-check")
@@ -115,6 +117,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
                 "core/1.0.0/specification.md": 75,
                 "extensions/document/1.0.0/specification.md": 32,
                 "extensions/spreadsheet/1.0.0/specification.md": 31,
+                "extensions/collaboration/1.0.0/specification.md": 31,
                 "validation/reports/validation-report.md": 14,
             },
         )

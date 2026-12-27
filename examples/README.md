@@ -12,3 +12,5 @@ Examples are illustrative unless a specification explicitly marks a fixture as n
 ## Collaboration
 
 - `collaboration/pending-suggestion.xml` is an illustrative Collaboration Extension 1.0 payload fragment. It is intended to be embedded after `core:extensions` in a Document or Spreadsheet root and is not a complete standalone Formora file.
+
+Cross-format Collaboration conformance fixtures and operation vectors are in `conformance/collaboration/`; run them with the maintainer test suite.

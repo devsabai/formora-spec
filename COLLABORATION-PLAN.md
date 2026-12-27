@@ -23,8 +23,8 @@ Define a versioned, shared collaboration contract that lets independent AI agent
 | WP-4 | Define Accept/Reject/Archive/Cleanup operations and atomicity | Complete (draft) |
 | WP-5 | Add versioned schemas, semantic assertions and examples | Complete (draft) |
 | WP-6 | Add AI authoring/interoperability guidance and index metadata | Complete (draft) |
-| WP-7 | Add conformance vectors and executable tests | Complete (initial) |
-| WP-8 | Run quality gates, review, commit and push | Complete (initial draft) |
+| WP-7 | Add conformance vectors and executable tests | Complete — cross-format reference suite |
+| WP-8 | Run quality gates, review, commit and push | In progress |
 
 ## Acceptance criteria
 - Both file formats can declare and carry the shared Collaboration extension without changing canonical content semantics.
@@ -51,3 +51,12 @@ Define a versioned, shared collaboration contract that lets independent AI agent
 - Quality gates passed: 134 Python tests; `tools/validate_repo.py`; `git diff --check`.
 - Published to `formora-spec` `main`: `a2ad4a9 feat(spec): define collaboration and suggestion lifecycle`.
 - Scope is an initial draft. Before calling the extension release-ready, broaden operation-specific Document/Spreadsheet fixtures and run preservation round-trip tests against real Reader/Writer implementations.
+
+### 2026-12-28 — Cross-format Collaboration conformance completed
+- Specified normative operation payload shapes for Document Insert/Replace/Format and Spreadsheet Insert/Replace/Format, plus Delete payload cardinality and snapshot-bound Unicode code-point offsets for Document text ranges.
+- Expanded the Collaboration XSD and Schematron. Schematron now uses the repository-supported XSLT 1.0 query binding and has negative coverage for all 20 assertions.
+- Added full Document and multi-Sheet Spreadsheet fixtures with a foreign metadata preservation sentinel, machine-readable `vectors.json`, and a conformance README.
+- Added reference operation semantics and tests for all four operations in both formats; Accept/Reject/Archive; stale and cross-Sheet targets; duplicate IDs; invalid payload shapes; Pending protection; resolved-only/explicit purge; Accept/Purge atomic failure; and Parse-Edit-Serialize-Reload preservation.
+- Added 31 Collaboration requirement IDs and partial-conformance dispositions. The audit now records 183 requirements with no duplicate IDs and no normative sources lacking stable IDs.
+- Quality gates: repository validator PASS; full Python suite PASS (159 tests); Schematron assertion inventory 112/112 covered; `git diff --check` PASS.
+- Limitation: round-trip checks exercise the specification reference adapter, not an independent Reader/Writer or the Formora Application. Collaboration remains Draft and must not be described as runtime interoperability certified.

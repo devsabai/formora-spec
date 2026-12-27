@@ -36,12 +36,12 @@ Each suggestion has:
 - `updated-at`: timezone-qualified XML date-time, required after any state transition.
 - `author`: non-empty participant identifier (human or agent); it is descriptive, not an authentication credential.
 - `target-kind` and `target-id`: typed stable identity of the canonical target. For `spreadsheet-cell`, `target-id` is omitted because the stable target is the composite Sheet ID + Record ID + Field ID; all other target kinds require `target-id`. For `document-text-range`, `target-id` identifies the containing stable Document node.
-- `snapshot-sha256`: lowercase SHA-256 digest of the canonical target snapshot at proposal creation.
+- `snapshot-sha256`: lowercase SHA-256 digest of the target snapshot at proposal creation. Implementations MUST canonicalize the target XML using Canonical XML 1.0 (inclusive, without comments), encode the canonical octets as UTF-8, and compute SHA-256 over those exact octets.
 - Optional `parent-id`, `sheet-id`, `table-id`, `record-id`, and `field-id` provide structural context for nested targets.
 - Optional `rationale` explains intent. It MUST NOT be interpreted as executable instructions.
 - Exactly one `collab:operation` describes the proposed change.
 
-Supported target kinds are `document-node`, `document-text-range`, `spreadsheet-sheet`, `spreadsheet-table`, `spreadsheet-field`, `spreadsheet-record`, and `spreadsheet-cell`. A text-range target MUST identify its containing stable document node through `target-id` and deterministic character offsets in the operation payload; free-form quote matching alone is not a stable anchor. A spreadsheet cell MUST be identified by stable Sheet, Record, and Field IDs, never by row/column coordinates or display names alone.
+Supported target kinds are `document-node`, `document-text-range`, `spreadsheet-sheet`, `spreadsheet-table`, `spreadsheet-field`, `spreadsheet-record`, and `spreadsheet-cell`. A text-range target MUST identify its containing stable paragraph or heading through `target-id` and deterministic character offsets in the operation payload; in Collaboration 1.0 the target MUST contain plain text only (no nested inline elements). Offsets are zero-based Unicode code-point indexes into that exact text snapshot. Mixed-content targets MUST be rejected rather than flattened or guessed; free-form quote matching alone is not a stable anchor. A spreadsheet cell MUST be identified by stable Sheet, Record, and Field IDs, never by row/column coordinates or display names alone.
 
 Document targets MUST use stable identifiers defined by the applicable Document version. Spreadsheet targets MUST use the stable UUID identities defined by Spreadsheet 1.x. Implementations MUST reject creation of a suggestion when the target cannot be uniquely and stably identified.
 
@@ -55,6 +55,19 @@ An operation has an `action` of `insert`, `delete`, `replace`, or `format`, and 
 - `format`: identifies the exact target and carries only the proposed formatting properties.
 
 For Spreadsheet, a cell proposal targets Sheet ID + Record ID + Field ID. Field/record/sheet structural changes target their own stable IDs and explicit parent/context IDs. Formula text in a cell is content; formula references MUST follow the Spreadsheet formula language and reference-rewrite rules. A proposal MUST NOT use a display coordinate as its sole target.
+
+### 4.1 Canonical operation payload mapping
+
+The following payload mapping is normative for Collaboration 1.0:
+
+- **Document Insert:** `target-kind="document-node"` and `target-id` identify the containing Section. The operation contains one `collab:content` wrapper with `proposed-id` (a new UUID v4) and exactly one Document block element. The block is appended as the last child of the target Section body in Collaboration 1.0; no implicit display-coordinate insertion position is defined. The block MUST NOT carry the `proposed-id` as an XML `id` while it is inside the proposal; the reviewer assigns that ID to the inserted canonical block on Accept.
+- **Document Delete:** `target-kind="document-node"` and `target-id` identify the exact addressable Document node; the operation has no content payload.
+- **Document Replace:** the same stable node target; one `collab:text` payload replaces the target paragraph/heading inline textual content. A text-range replacement additionally supplies deterministic zero-based Unicode code-point `start` and `end` offsets against the target snapshot.
+- **Document Format:** the same stable node target; one `collab:format` payload carries only attributes defined by Document `doc:format`.
+- **Spreadsheet Insert:** `target-kind="spreadsheet-record"`, `target-id` identifies the Record, and `field-id` identifies a Field in that Record's Table. One `collab:value` payload supplies the new cell value; the Field MUST belong to the Record Table and MUST NOT already have a value in that Record. Spreadsheet value XML order does not define display position; the Field schema order does.
+- **Spreadsheet Delete/Replace/Format:** `target-kind="spreadsheet-cell"` identifies the Sheet/Record/Field composite. Delete has no payload; Replace has one `collab:value`; Format has one `collab:format` whose attributes MUST be valid for Spreadsheet cell formatting.
+
+The operation element MUST have exactly one payload for Insert, Replace, and Format, and no payload for Delete. Payload children are proposal data, not canonical content until Accept. Implementations MUST preserve the proposal payload after resolution; inserted Document IDs are represented by `proposed-id` in the proposal to avoid duplicate canonical IDs while the suggestion remains stored.
 
 For Document, inline text replacement uses a stable containing node plus offsets in the exact snapshot. Implementations MUST reject ambiguous offsets, changed snapshots, or unsupported target kinds rather than guessing.
 
@@ -187,3 +200,25 @@ This extension follows semantic versioning. Patch releases clarify or correct be
 **REQ-COLLAB-019** Repeating an identical resolved-only cleanup MUST be idempotent and MUST NOT change canonical content digests.
 
 **REQ-COLLAB-020** Suggestion metadata MUST NOT be treated as authentication or authorization evidence.
+
+**REQ-COLLAB-021** Delete operations MUST contain no payload; Insert, Replace, and Format operations MUST contain exactly one payload.
+
+**REQ-COLLAB-022** A Document Insert proposal MUST carry a new proposed UUID in `collab:content/@proposed-id`; the proposal block MUST NOT duplicate that value in its own `id` attribute before acceptance.
+
+**REQ-COLLAB-023** Document text-range Replace MUST use zero-based Unicode code-point offsets against the exact target snapshot, with `0 <= start <= end <= snapshot text length`.
+
+**REQ-COLLAB-024** A Spreadsheet Insert proposal MUST identify an existing Record and a Field in that Record's Table, and MUST be rejected if that Field already has a value in the Record.
+
+**REQ-COLLAB-025** Document and Spreadsheet Insert, Replace, and Format payloads MUST use the namespace and payload shape defined in section 4.1.
+
+**REQ-COLLAB-026** A Spreadsheet cell target MUST resolve the specified Record as a descendant of the specified Sheet; a matching Record ID in another Sheet MUST NOT satisfy the target.
+
+**REQ-COLLAB-027** After every supported Collaboration operation, Parse-Edit-Serialize-Reload MUST preserve canonical content outside the intended operation, unrelated extension payloads, and unresolved suggestion data.
+
+**REQ-COLLAB-028** Snapshot digests MUST use inclusive Canonical XML 1.0 without comments, UTF-8 canonical octets, and SHA-256; implementations MUST NOT substitute implementation-specific XML serialization bytes.
+
+**REQ-COLLAB-029** Collaboration 1.0 text-range targets MUST be plain-text Paragraphs or Headings without nested inline elements; unsupported mixed-content ranges MUST be rejected.
+
+**REQ-COLLAB-030** A Spreadsheet Insert suggestion MUST provide both the target Record ID and the Field ID belonging to that Record's Table.
+
+**REQ-COLLAB-031** A Document Insert proposal block MUST NOT contain its proposed canonical UUID in an `id` attribute before Accept; the ID is carried only by `collab:content/@proposed-id` until acceptance.

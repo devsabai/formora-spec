@@ -3982,170 +3982,382 @@
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-ROOT-001",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-ROOT-002",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_conformance.py",
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_conformance.py",
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-SUG-001",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-SUG-002",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-SUG-003",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-SUG-004",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-SUG-005",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-SUG-006",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
     },
     {
       "code": "COLLAB-SUG-007",
       "owner": "validation",
       "severity": "error",
       "registryStatus": "active",
-      "coverageStatus": "implemented-untested",
+      "coverageStatus": "covered",
       "sourcePaths": [
         "extensions/collaboration/1.0.0/schematron/collaboration.sch"
       ],
-      "testPaths": [],
-      "directTestPaths": [],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
       "positivePaths": [],
       "negativePaths": [],
-      "vectorPaths": [],
-      "plannedWorkPackage": "WP-4",
-      "notes": "A validator/rule emits this code, but no direct conformance vector currently asserts it."
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-SUG-008",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-OP-001",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-OP-002",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-OP-003",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-OP-004",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-OP-005",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-OP-006",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-OP-007",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-SUG-009",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
+    },
+    {
+      "code": "COLLAB-OP-008",
+      "owner": "validation",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/collaboration/1.0.0/schematron/collaboration.sch"
+      ],
+      "testPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "directTestPaths": [
+        "tools/test_collaboration_schematron.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [],
+      "vectorPaths": []
     }
   ]
 }
