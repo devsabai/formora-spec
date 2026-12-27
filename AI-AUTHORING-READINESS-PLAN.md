@@ -82,3 +82,5 @@
 - Added full Document and Spreadsheet fixtures, 26+ machine-readable conformance vectors, 20 Schematron assertion negative cases, and reference tests for Insert/Delete/Replace/Format, lifecycle, conflicts, cleanup, atomicity, and round-trip preservation.
 - Current gates: 159 Python tests pass; repository validator passes; 112/112 Schematron assertions have registered coverage.
 - This is repository-level reference evidence only. Independent Reader/Writer and Application round-trip interoperability remains an explicit release-readiness gate.
+
+- Publication: `formora-spec/main` Commit `2692e49` contains the cross-format Collaboration conformance suite. Collaboration remains Draft until independent Reader/Writer and Application interoperability is demonstrated.

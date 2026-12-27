@@ -24,7 +24,7 @@ Define a versioned, shared collaboration contract that lets independent AI agent
 | WP-5 | Add versioned schemas, semantic assertions and examples | Complete (draft) |
 | WP-6 | Add AI authoring/interoperability guidance and index metadata | Complete (draft) |
 | WP-7 | Add conformance vectors and executable tests | Complete — cross-format reference suite |
-| WP-8 | Run quality gates, review, commit and push | In progress |
+| WP-8 | Run quality gates, review, commit and push | Complete — published |
 
 ## Acceptance criteria
 - Both file formats can declare and carry the shared Collaboration extension without changing canonical content semantics.
@@ -60,3 +60,9 @@ Define a versioned, shared collaboration contract that lets independent AI agent
 - Added 31 Collaboration requirement IDs and partial-conformance dispositions. The audit now records 183 requirements with no duplicate IDs and no normative sources lacking stable IDs.
 - Quality gates: repository validator PASS; full Python suite PASS (159 tests); Schematron assertion inventory 112/112 covered; `git diff --check` PASS.
 - Limitation: round-trip checks exercise the specification reference adapter, not an independent Reader/Writer or the Formora Application. Collaboration remains Draft and must not be described as runtime interoperability certified.
+
+### 2026-12-28 — Cross-format conformance published
+- Commit `2692e49 test(spec): add cross-format collaboration conformance` pushed to `formora-spec/main`.
+- Published 35 machine-readable vectors, Document/Spreadsheet fixtures, reference operation adapter, and positive/negative Schematron tests.
+- Quality gates at publication: 159 Python tests PASS; repository validator PASS; 112/112 repository Schematron assertions inventoried and covered; no duplicate requirement IDs; `git diff --check` PASS.
+- Collaboration 1.0 remains Draft pending independent Reader/Writer and Formora Application interoperability evidence.
