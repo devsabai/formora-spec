@@ -985,6 +985,7 @@
         "tools/document_semantics.py"
       ],
       "testPaths": [
+        "conformance/document/invalid-legacy-assets-prefix.fdocument",
         "conformance/document/invalid-unsafe-asset.fdocument",
         "conformance/document/semantic-vectors.json",
         "tools/test_document_semantics.py"
@@ -994,6 +995,7 @@
       ],
       "positivePaths": [],
       "negativePaths": [
+        "conformance/document/invalid-legacy-assets-prefix.fdocument",
         "conformance/document/invalid-unsafe-asset.fdocument"
       ],
       "vectorPaths": [

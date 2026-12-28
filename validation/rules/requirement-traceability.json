@@ -5377,7 +5377,7 @@
       "id": "REQ-DOC-016",
       "source": "extensions/document/1.0.0/specification.md",
       "line": 135,
-      "statement": "An Image references an external binary asset; image bytes are not embedded in Document XML. Asset paths are relative to the Project and MUST begin with assets/. Absolute paths, URI schemes, backslashes, traversal segments, and paths outside the Project asset area are prohibited. Supported formats are PNG, JPEG, GIF, WebP, and SVG. SVG is untrusted data and MUST be sanitized or rendered in a non-executable mode; scripts, external entities, external resources, and event handlers MUST NOT execute or be fetched.",
+      "statement": "An Image references an external binary asset; image bytes MUST NOT be embedded, Base64-encoded, or otherwise stored as binary payload in Document XML. Asset paths are relative to the Project Folder and MUST begin with images/, resolving beneath the Project Folder's top-level images/ directory. This directory is shared by all Documents and Spreadsheets in the Project; the same image file MAY be referenced by multiple content files. Absolute paths, URI schemes, backslashes, traversal segments, and paths resolving outside the Project Folder's images/ directory are prohibited. The referenced file is stored separately from XML, and the XML asset attribute contains only its Project-relative path (for example, images/architecture-diagram.png). Moving or copying the complete Project Folder preserves these references. Supported formats are PNG, JPEG, GIF, WebP, and SVG. SVG is untrusted data and MUST be sanitized or rendered in a non-executable mode; scripts, external entities, external resources, and event handlers MUST NOT execute or be fetched. A missing referenced file is an asset-resolution/runtime diagnostic and MUST NOT cause the Image element or its reference to be silently removed.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
       "reviewedDispositions": [
@@ -7622,7 +7622,7 @@
     {
       "source": "extensions/document/1.0.0/specification.md",
       "requirementIdCount": 32,
-      "normativeKeywordOccurrences": 53
+      "normativeKeywordOccurrences": 56
     },
     {
       "source": "extensions/spreadsheet/1.0.0/specification.md",

@@ -19,6 +19,10 @@ class DocumentSemanticTests(unittest.TestCase):
     def codes(self, root):
         return {code for code, _ in validate_document_semantics(root)}
 
+    def test_legacy_assets_prefix_is_rejected(self):
+        root = document('<doc:image asset="assets/legacy.png"/>')
+        self.assertIn("DOC-ASSET-001", self.codes(root))
+
     def test_rectangular_table_grid_is_valid(self):
         root = document(
             '<doc:table><doc:columns><doc:column index="1" width-mm="20"/>'
@@ -64,7 +68,7 @@ class DocumentSemanticTests(unittest.TestCase):
         self.assertIn("DOC-STYLE-007", self.codes(root))
 
     def test_unsafe_asset_path_and_missing_alt_are_rejected(self):
-        root = document('<doc:image asset="assets/../outside.png"/>')
+        root = document('<doc:image asset="images/../outside.png"/>')
         codes = self.codes(root)
         self.assertIn("DOC-ASSET-001", codes)
         self.assertIn("DOC-ASSET-002", codes)

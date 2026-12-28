@@ -69,6 +69,13 @@
       ]
     },
     {
+      "path": "document/invalid-legacy-assets-prefix.fdocument",
+      "expected": "invalid",
+      "rules": [
+        "DOC-ASSET-001"
+      ]
+    },
+    {
       "path": "document/valid-advanced.fdocument",
       "expected": "valid",
       "rules": [

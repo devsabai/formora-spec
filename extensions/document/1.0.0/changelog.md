@@ -1,5 +1,10 @@
 # Document Extension 1.0.0 Changelog
 
+## Unreleased
+
+- Standardize external image assets in the shared Project-level images/ directory and Project-relative images/... references.
+- Prohibit embedded/Base64 image payloads in Document XML and preserve references when an asset is missing.
+
 ## Draft — 2026-12-24
 
 - Initial public Document Extension candidate reconciled from the application repository's Document Format 1.0 design baseline.

@@ -229,9 +229,9 @@ def validate_document_semantics(root: Any) -> list[tuple[str, str]]:
         if tag == "image":
             asset = node.get("asset", "")
             path = PurePosixPath(asset)
-            if (not asset.startswith("assets/") or path.is_absolute() or "\\" in asset or ":" in asset
+            if (not asset.startswith("images/") or path.is_absolute() or "\\" in asset or ":" in asset
                     or "?" in asset or "#" in asset or any(part in ("", ".", "..") for part in asset.split("/"))):
-                add("DOC-ASSET-001", f"Image asset path is not a safe Project-relative assets path: {asset!r}.")
+                add("DOC-ASSET-001", f"Image asset path is not a safe Project-relative images path: {asset!r}.")
             if node.get("decorative") != "true" and not (node.get("alt") or "").strip():
                 add("DOC-ASSET-002", "A non-decorative Image requires non-empty alt text.")
             anchor_value = node.get("anchor", "inline")

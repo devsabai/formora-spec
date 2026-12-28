@@ -452,15 +452,17 @@
       "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
       "pattern": "images-and-text-boxes",
       "context": "doc:image",
-      "test": "starts-with(@asset,'assets/') and not(contains(concat('/',@asset,'/'),'/../')) and not(contains(@asset,'\\')) and not(contains(@asset,':'))",
-      "requirement": "Image assets MUST use safe Project-relative paths under assets/.",
+      "test": "starts-with(@asset,'images/') and not(contains(concat('/',@asset,'/'),'/../')) and not(contains(@asset,'\\')) and not(contains(@asset,':')) and not(starts-with(@asset,'/'))",
+      "requirement": "Image assets MUST use safe Project-relative paths under the shared Project images/ directory.",
       "coverageStatus": "covered",
       "testPaths": [
+        "conformance/document/invalid-legacy-assets-prefix.fdocument",
         "conformance/document/invalid-unsafe-asset.fdocument",
         "conformance/document/semantic-vectors.json",
         "tools/test_document_semantics.py"
       ],
       "negativePaths": [
+        "conformance/document/invalid-legacy-assets-prefix.fdocument",
         "conformance/document/invalid-unsafe-asset.fdocument"
       ],
       "plannedWorkPackage": null

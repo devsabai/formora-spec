@@ -92,7 +92,7 @@
             <doc:cell><doc:paragraph>B</doc:paragraph></doc:cell>
           </doc:row>
         </doc:table>
-        <doc:image id="00000000-0000-4000-8000-000000000009" asset="assets/diagram.png" alt="A sample architecture diagram" width-mm="80" height-mm="45"/>
+        <doc:image id="00000000-0000-4000-8000-000000000009" asset="images/diagram.png" alt="A sample architecture diagram" width-mm="80" height-mm="45"/>
         <doc:text-box id="00000000-0000-4000-8000-000000000010" width-mm="80" height-mm="30">
           <doc:paragraph>Text Box content</doc:paragraph>
         </doc:text-box>
