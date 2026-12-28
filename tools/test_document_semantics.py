@@ -67,6 +67,20 @@ class DocumentSemanticTests(unittest.TestCase):
         root.insert(0, styles)
         self.assertIn("DOC-STYLE-007", self.codes(root))
 
+    def test_project_images_asset_path_is_valid(self):
+        root = document('<doc:image asset="images/diagram.png" alt="Diagram"/>')
+        self.assertNotIn("DOC-ASSET-001", self.codes(root))
+
+    def test_unsafe_project_asset_path_variants_are_rejected(self):
+        for asset in (
+            "images//diagram.png", "images/./diagram.png", "images/../outside.png",
+            "/images/diagram.png", "images/C:/diagram.png", "images/diagram.png?download=1",
+            "images/diagram.png#fragment", "images\\diagram.png",
+        ):
+            with self.subTest(asset=asset):
+                root = document(f'<doc:image asset="{asset}" alt="Diagram"/>')
+                self.assertIn("DOC-ASSET-001", self.codes(root))
+
     def test_unsafe_asset_path_and_missing_alt_are_rejected(self):
         root = document('<doc:image asset="images/../outside.png"/>')
         codes = self.codes(root)
