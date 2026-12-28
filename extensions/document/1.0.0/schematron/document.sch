@@ -108,7 +108,7 @@
 
   <sch:pattern id="images-and-text-boxes">
     <sch:rule context="doc:image">
-      <sch:assert id="DOC-ASSET-001" test="starts-with(@asset,'images/') and not(contains(concat('/',@asset,'/'),'/../')) and not(contains(@asset,'\')) and not(contains(@asset,':')) and not(starts-with(@asset,'/'))">Image assets MUST use safe Project-relative paths under the shared Project images/ directory.</sch:assert>
+      <sch:assert id="DOC-ASSET-001" test="starts-with(@asset,'images/') and not(contains(concat('/',@asset,'/'),'/../')) and not(contains(@asset,'\')) and not(contains(@asset,':')) and not(contains(@asset,'?')) and not(contains(@asset,'#')) and not(contains(concat('/',@asset,'/'),'//')) and not(contains(concat('/',@asset,'/'),'/./')) and not(starts-with(@asset,'/'))">Image assets MUST use safe Project-relative paths under the shared Project images/ directory.</sch:assert>
       <sch:assert id="DOC-ASSET-002" test="@decorative='true' or string-length(normalize-space(@alt)) &gt; 0">Non-decorative images MUST have non-empty alternative text.</sch:assert>
       <sch:assert id="DOC-IMAGE-001" test="((not(@anchor) or @anchor='inline') and (not(@wrap) or @wrap='inline')) or ((@anchor='paragraph' or @anchor='page') and @wrap and @wrap!='inline')">Inline images use inline wrapping; positioned images use a non-inline wrapping mode.</sch:assert>
       <sch:assert id="DOC-IMAGE-002" test="not(@rotation-deg) or (number(@rotation-deg) &gt;= 0 and number(@rotation-deg) &lt; 360)">rotation-deg MUST be in the range 0 inclusive to 360 exclusive.</sch:assert>
