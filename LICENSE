@@ -1,0 +1,121 @@
+FORMORA-SPEC PROPRIETARY LICENSE
+
+Copyright (c) 2026 Sarankon Hiranphonkrit. All rights reserved.
+
+Effective date: 2026-12-31
+
+IMPORTANT: This is a proprietary license, not an open-source license. Public
+availability of this repository does not place its contents in the public
+domain and does not grant rights beyond those expressly stated below.
+
+1. DEFINITIONS
+
+"Specification Materials" means the documentation, normative requirements,
+XML schemas, Schematron rules, registries, machine-readable contracts,
+conformance vectors, examples, and other authored materials distributed in
+the Formora-Spec repository. It excludes independently created software and
+independently authored implementations that do not reproduce protected
+expression from the Specification Materials.
+
+"Formora Application" means the official Formora desktop application and its
+officially distributed builds, including successor versions published by or
+for the copyright holder.
+
+2. PUBLIC ACCESS
+
+The copyright holder permits anyone to access and read the publicly available
+Specification Materials. Public access alone does not grant permission to
+copy, modify, redistribute, sublicense, sell, or create derivative versions
+of the Specification Materials except as expressly permitted in this license
+or by separate written permission.
+
+3. LIMITED INTEROPERABILITY PERMISSION
+
+A person may read and refer to the Specification Materials to understand the
+Formora file formats and independently create software, services, agents, or
+AI systems that create, read, validate, or edit files interoperable with those
+formats. This permission covers implementation of the format requirements and
+necessary use of unprotected ideas, methods, facts, interfaces, and functional
+behavior. It does not permit reproducing or distributing substantial portions
+of the Specification Materials, republishing the specification as one's own,
+or making a competing specification-documentation distribution.
+
+An AI system or AI service may use the Specification Materials as input for
+the limited interoperability purpose above, and may generate Formora-compatible
+file content. This permission does not authorize the AI provider or operator
+to redistribute the Specification Materials, expose substantial protected
+text as a substitute for the repository, or claim ownership of them.
+
+4. FORMORA APPLICATION BUNDLING AND DISTRIBUTION
+
+The copyright holder grants the Formora Application maintainers a worldwide,
+royalty-free, non-exclusive permission to reproduce, package, and distribute
+the Specification Materials, including selected normative and validation
+artifacts, as part of or alongside official Formora Application installers,
+updates, portable packages, and official distribution channels.
+
+This permission includes the right to make the bundled materials available to
+Formora Application users solely as needed to install, operate, validate files,
+and use the interoperability features of the Formora Application. The
+maintainers may grant end users the limited pass-through permission necessary
+for those purposes. The materials must retain this copyright notice and this
+license, or a clear reference to them, in the distributed package.
+
+This bundling permission does not authorize distribution of the Specification
+Materials as a standalone product, specification mirror, documentation
+service, or separately marketed package.
+
+5. RESTRICTIONS
+
+Except for the permissions expressly granted above or separately authorized
+in writing by the copyright holder, no person may:
+
+- republish, mirror, sell, sublicense, or distribute the Specification
+  Materials or a substantial portion of them as a standalone collection;
+- modify and redistribute the Specification Materials or publish derivative
+  specification documentation;
+- remove or alter copyright, attribution, or license notices;
+- represent the Specification Materials or the Formora standard as owned by
+  that person or organization; or
+- use the copyright holder's name or Formora branding to imply endorsement.
+
+6. OWNERSHIP
+
+The Specification Materials remain the exclusive intellectual property of
+Sarankon Hiranphonkrit, except for third-party materials identified as such
+and subject to their own applicable terms. No ownership is transferred by
+this license. All rights not expressly granted are reserved.
+
+7. TERMINATION
+
+The permissions granted to a recipient terminate automatically if that
+recipient materially breaches this license. Upon termination, the recipient
+must stop the activities that are no longer authorized. Sections concerning
+ownership, restrictions, disclaimers, and limitation of liability survive
+termination.
+
+8. DISCLAIMER
+
+THE SPECIFICATION MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND
+NON-INFRINGEMENT. THE COPYRIGHT HOLDER DOES NOT WARRANT THAT THE MATERIALS
+ARE COMPLETE, ERROR-FREE, OR SUITABLE FOR ANY PARTICULAR IMPLEMENTATION.
+
+9. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL
+NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF,
+OR IN CONNECTION WITH THE SPECIFICATION MATERIALS OR THEIR USE, WHETHER IN
+CONTRACT, TORT, OR OTHERWISE.
+
+10. OTHER PERMISSIONS AND GOVERNING LAW
+
+Any permission not expressly granted requires prior written authorization
+from the copyright holder. If any provision is unenforceable, the remaining
+provisions remain in effect. This license is governed by the laws of Thailand,
+without regard to conflict-of-law principles, except where mandatory law
+provides otherwise.
+
+For written permissions or licensing questions, contact the copyright holder
+through the official Formora-Spec repository or its published project contact.

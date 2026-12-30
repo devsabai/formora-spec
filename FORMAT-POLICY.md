@@ -35,3 +35,10 @@ AI consumers work from the normative specification text and the linked XSD, Sche
 ## Superseded planning record
 
 [FORMAT-TRANSITION-PLAN.md](FORMAT-TRANSITION-PLAN.md) records the historical transition design, including migration proposals that were later rejected before stable release. This policy supersedes any legacy import or migration instructions in that historical record.
+
+
+## Intellectual property and permitted use
+
+The Specification Materials are proprietary and remain the intellectual property of Sarankon Hiranphonkrit. Public repository visibility permits access and reading, but is not an open-source grant. The [Proprietary License](LICENSE) expressly permits developers and AI systems to use the format requirements to independently implement interoperability, including creating, reading, validating, and editing compatible files. It does not permit redistributing substantial portions of the Specification Materials or publishing a derivative specification.
+
+The license separately authorizes the official Formora Application to bundle and distribute the selected normative and validation artifacts with its installers, updates, and official packages, with the required notices retained. Standalone redistribution of the Specification Materials is not included in that permission. Third-party materials, if any, remain subject to their own terms.

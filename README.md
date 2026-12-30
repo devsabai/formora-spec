@@ -1,7 +1,8 @@
 # Formora XML Specification
 
-Public, versioned XML format standards for Formora Document and Spreadsheet files. The only supported content-file extensions are `.fdocument` and `.fspreadsheet`.
+Publicly readable, proprietary XML format standards for Formora Document and Spreadsheet files. Copyright (c) 2026 Sarankon Hiranphonkrit. The only supported content-file extensions are `.fdocument` and `.fspreadsheet`. See [LICENSE](LICENSE) for permitted interoperability use and Formora Application bundling rights.
 
+- License and permitted use: [LICENSE](LICENSE) (Proprietary License)
 - Session hand-off and ownership boundaries: [SESSION-HANDOFF.md](SESSION-HANDOFF.md)
 - Human/AI entry point: [FORMORA.md](FORMORA.md)
 - Current file-extension and compatibility policy: [FORMAT-POLICY.md](FORMAT-POLICY.md)
