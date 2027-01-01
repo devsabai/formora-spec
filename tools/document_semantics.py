@@ -213,10 +213,31 @@ def validate_document_semantics(root: Any) -> list[tuple[str, str]]:
             definition_ref = node.get("definition-ref", "")
             if definition_ref not in definitions:
                 add("DOC-NUM-001", f"List definition-ref {definition_ref!r} does not resolve.")
+            else:
+                depth = 1
+                parent = parents.get(node)
+                while parent is not None:
+                    if _name(parent) == "list":
+                        depth += 1
+                    parent = parents.get(parent)
+                available_levels = _children(definitions[definition_ref], "level")
+                if depth > len(available_levels):
+                    add("DOC-NUM-009", f"List depth {depth} exceeds the {len(available_levels)} numbering levels in its definition.")
             if node.get("continue-from"):
                 prior = next((item for item in lists if item.get("id") == node.get("continue-from")), None)
                 if prior is None or list_positions[prior] >= list_positions[node]:
                     add("DOC-NUM-002", "continue-from MUST identify an earlier List instance.")
+                else:
+                    def list_depth(item: Any) -> int:
+                        depth_value = 1
+                        parent_value = parents.get(item)
+                        while parent_value is not None:
+                            if _name(parent_value) == "list":
+                                depth_value += 1
+                            parent_value = parents.get(parent_value)
+                        return depth_value
+                    if prior.get("definition-ref") != definition_ref or list_depth(prior) != list_depth(node):
+                        add("DOC-NUM-008", "continue-from MUST target an earlier List with the same numbering definition and structural depth.")
                 if node.get("restart") == "true" or node.get("start-at"):
                     add("DOC-NUM-007", "continue-from is mutually exclusive with restart and start-at.")
         if tag == "level":

@@ -6,9 +6,9 @@
     "extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch",
     "validation/reports/validation-report.sch"
   ],
-  "assertionCount": 112,
+  "assertionCount": 116,
   "coverageSummary": {
-    "covered": 112,
+    "covered": 116,
     "positive-only": 0,
     "implemented-untested": 0,
     "pending": 0,
@@ -633,6 +633,61 @@
       "plannedWorkPackage": null
     },
     {
+      "code": "DOC-NUM-007",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "list-numbering-references",
+      "context": "doc:list",
+      "test": "not(@continue-from) or (not(@start-at) and not(@restart='true'))",
+      "requirement": "continue-from is mutually exclusive with restart=true and start-at.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "tools/test_document_semantics.py"
+      ],
+      "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-NUM-008",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "list-numbering-references",
+      "context": "doc:list",
+      "test": "not(@continue-from) or count(preceding::doc:list[@id = current()/@continue-from and @definition-ref = current()/@definition-ref and count(ancestor::doc:list) = count(current()/ancestor::doc:list)]) = 1",
+      "requirement": "continue-from MUST target an earlier List with the same numbering definition and structural depth.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/document/invalid-list-continuation-definition.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "negativePaths": [
+        "conformance/document/invalid-list-continuation-definition.fdocument"
+      ],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-NUM-009",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "list-numbering-references",
+      "context": "doc:list",
+      "test": "count(//doc:numbering/doc:definition[@id = current()/@definition-ref]/doc:level) >= count(ancestor::doc:list) + 1",
+      "requirement": "The numbering definition MUST declare a level for the List's structural depth.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/document/invalid-list-depth.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "negativePaths": [
+        "conformance/document/invalid-list-depth.fdocument"
+      ],
+      "plannedWorkPackage": null
+    },
+    {
       "code": "DOC-NUM-006",
       "kind": "assert",
       "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
@@ -1102,6 +1157,26 @@
         "tools/test_document_schematron.py"
       ],
       "negativePaths": [],
+      "plannedWorkPackage": null
+    },
+    {
+      "code": "DOC-STYLE-008",
+      "kind": "assert",
+      "sourcePath": "extensions/document/1.0.0/schematron/document.sch",
+      "pattern": "styles-and-numbering",
+      "context": "doc:style/doc:format | doc:paragraph/doc:format | doc:heading/doc:format | doc:cell/doc:format",
+      "test": "not((parent::doc:style[@kind='character'] and (@alignment or @line-height or @spacing-before-mm or @spacing-after-mm or @indent-first-line-mm or @indent-left-mm or @indent-right-mm or @keep-with-next or @keep-lines-together or @background or @border-color or @border-width-mm or @border-style or @padding-mm)) or (parent::doc:style[@kind='paragraph'] and (@background or @border-color or @border-width-mm or @border-style or @padding-mm)) or (parent::doc:style[@kind='table'] and (@font-family or @font-fallback or @font-size-pt or @font-weight or @font-style or @color or @highlight-color or @underline or @letter-spacing-pt or @word-spacing-pt or @alignment or @line-height or @spacing-before-mm or @spacing-after-mm or @indent-first-line-mm or @indent-left-mm or @indent-right-mm or @keep-with-next or @keep-lines-together)) or (parent::doc:style[@kind='cell'] and (@line-height or @spacing-before-mm or @spacing-after-mm or @indent-first-line-mm or @indent-left-mm or @indent-right-mm or @keep-with-next or @keep-lines-together)) or ((parent::doc:paragraph or parent::doc:heading) and (@background or @border-color or @border-width-mm or @border-style or @padding-mm)) or (parent::doc:cell and (@line-height or @spacing-before-mm or @spacing-after-mm or @indent-first-line-mm or @indent-left-mm or @indent-right-mm or @keep-with-next or @keep-lines-together)))",
+      "requirement": "Format properties MUST be permitted by the owning Style or content kind.",
+      "coverageStatus": "covered",
+      "testPaths": [
+        "conformance/document/invalid-character-style-property.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "negativePaths": [
+        "conformance/document/invalid-character-style-property.fdocument"
+      ],
       "plannedWorkPackage": null
     },
     {

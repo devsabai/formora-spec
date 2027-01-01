@@ -148,6 +148,96 @@ class DocumentSemanticTests(unittest.TestCase):
         root = document('<doc:list continue-from="00000000-0000-4000-8000-000000000090" start-at="1"/>')
         self.assertIn("DOC-NUM-007", self.codes(root))
 
+    def test_nested_list_depth_uses_the_matching_numbering_level(self):
+        root = document('<doc:paragraph>outside</doc:paragraph>')
+        numbering = ET.SubElement(root, f"{{{D}}}numbering")
+        definition = ET.SubElement(numbering, f"{{{D}}}definition", {"id": "00000000-0000-4000-8000-000000000030", "name": "Two levels"})
+        ET.SubElement(definition, f"{{{D}}}level", {"level": "1", "format": "decimal"})
+        ET.SubElement(definition, f"{{{D}}}level", {"level": "2", "format": "lower-alpha"})
+        body = root.find(f".//{{{D}}}body")
+        outer = ET.SubElement(body, f"{{{D}}}list", {"id": "00000000-0000-4000-8000-000000000031", "definition-ref": "00000000-0000-4000-8000-000000000030"})
+        item = ET.SubElement(outer, f"{{{D}}}list-item")
+        ET.SubElement(item, f"{{{D}}}paragraph").text = "parent"
+        nested = ET.SubElement(item, f"{{{D}}}list", {"id": "00000000-0000-4000-8000-000000000032", "definition-ref": "00000000-0000-4000-8000-000000000030"})
+        nested_item = ET.SubElement(nested, f"{{{D}}}list-item")
+        ET.SubElement(nested_item, f"{{{D}}}paragraph").text = "child"
+        self.assertNotIn("DOC-NUM-009", self.codes(root))
+
+    def test_nested_list_depth_beyond_definition_is_rejected(self):
+        root = document('<doc:paragraph>outside</doc:paragraph>')
+        numbering = ET.SubElement(root, f"{{{D}}}numbering")
+        definition = ET.SubElement(numbering, f"{{{D}}}definition", {"id": "00000000-0000-4000-8000-000000000040", "name": "One level"})
+        ET.SubElement(definition, f"{{{D}}}level", {"level": "1", "format": "decimal"})
+        body = root.find(f".//{{{D}}}body")
+        outer = ET.SubElement(body, f"{{{D}}}list", {"definition-ref": "00000000-0000-4000-8000-000000000040"})
+        item = ET.SubElement(outer, f"{{{D}}}list-item")
+        nested = ET.SubElement(item, f"{{{D}}}list", {"definition-ref": "00000000-0000-4000-8000-000000000040"})
+        ET.SubElement(nested, f"{{{D}}}list-item")
+        self.assertIn("DOC-NUM-009", self.codes(root))
+
+    def test_continue_from_requires_same_definition_and_depth(self):
+        root = document('<doc:paragraph>outside</doc:paragraph>')
+        numbering = ET.SubElement(root, f"{{{D}}}numbering")
+        for ident in ("00000000-0000-4000-8000-000000000050", "00000000-0000-4000-8000-000000000051"):
+            definition = ET.SubElement(numbering, f"{{{D}}}definition", {"id": ident, "name": ident[-2:]})
+            ET.SubElement(definition, f"{{{D}}}level", {"level": "1", "format": "decimal"})
+        body = root.find(f".//{{{D}}}body")
+        prior = ET.SubElement(body, f"{{{D}}}list", {"id": "00000000-0000-4000-8000-000000000052", "definition-ref": "00000000-0000-4000-8000-000000000050"})
+        ET.SubElement(prior, f"{{{D}}}list-item")
+        current = ET.SubElement(body, f"{{{D}}}list", {"definition-ref": "00000000-0000-4000-8000-000000000051", "continue-from": "00000000-0000-4000-8000-000000000052"})
+        ET.SubElement(current, f"{{{D}}}list-item")
+        self.assertIn("DOC-NUM-008", self.codes(root))
+
+    def test_continue_from_same_definition_and_depth_is_valid(self):
+        root = document('<doc:paragraph>outside</doc:paragraph>')
+        numbering = ET.SubElement(root, f"{{{D}}}numbering")
+        definition = ET.SubElement(numbering, f"{{{D}}}definition", {"id": "00000000-0000-4000-8000-000000000053", "name": "Shared"})
+        ET.SubElement(definition, f"{{{D}}}level", {"level": "1", "format": "decimal"})
+        body = root.find(f".//{{{D}}}body")
+        prior = ET.SubElement(body, f"{{{D}}}list", {"id": "00000000-0000-4000-8000-000000000054", "definition-ref": definition.get("id")})
+        ET.SubElement(prior, f"{{{D}}}list-item")
+        current = ET.SubElement(body, f"{{{D}}}list", {"definition-ref": definition.get("id"), "continue-from": prior.get("id")})
+        ET.SubElement(current, f"{{{D}}}list-item")
+        self.assertNotIn("DOC-NUM-008", self.codes(root))
+
+    def test_continue_from_depth_mismatch_is_rejected(self):
+        root = document('<doc:paragraph>outside</doc:paragraph>')
+        numbering = ET.SubElement(root, f"{{{D}}}numbering")
+        definition = ET.SubElement(numbering, f"{{{D}}}definition", {"id": "00000000-0000-4000-8000-000000000055", "name": "Shared"})
+        ET.SubElement(definition, f"{{{D}}}level", {"level": "1", "format": "decimal"})
+        ET.SubElement(definition, f"{{{D}}}level", {"level": "2", "format": "lower-alpha"})
+        body = root.find(f".//{{{D}}}body")
+        prior = ET.SubElement(body, f"{{{D}}}list", {"id": "00000000-0000-4000-8000-000000000056", "definition-ref": definition.get("id")})
+        ET.SubElement(prior, f"{{{D}}}list-item")
+        outer = ET.SubElement(body, f"{{{D}}}list", {"definition-ref": definition.get("id")})
+        item = ET.SubElement(outer, f"{{{D}}}list-item")
+        current = ET.SubElement(item, f"{{{D}}}list", {"definition-ref": definition.get("id"), "continue-from": prior.get("id")})
+        ET.SubElement(current, f"{{{D}}}list-item")
+        self.assertIn("DOC-NUM-008", self.codes(root))
+
+    def test_style_property_matrix_is_enforced_for_each_kind(self):
+        root = document('<doc:paragraph>body</doc:paragraph>')
+        styles = ET.SubElement(root, f"{{{D}}}styles")
+        cases = (
+            ("character", {"alignment": "center"}),
+            ("paragraph", {"background": "#ffffff"}),
+            ("table", {"font-size-pt": "12"}),
+            ("cell", {"line-height": "1.2"}),
+        )
+        for index, (kind, properties) in enumerate(cases, 60):
+            style = ET.SubElement(styles, f"{{{D}}}style", {"id": f"00000000-0000-4000-8000-0000000000{index}", "name": f"Invalid {kind}", "kind": kind})
+            ET.SubElement(style, f"{{{D}}}format", properties)
+        self.assertIn("DOC-STYLE-008", self.codes(root))
+
+    def test_table_and_cell_style_property_sets_are_supported(self):
+        root = document('<doc:paragraph>body</doc:paragraph>')
+        styles = ET.SubElement(root, f"{{{D}}}styles")
+        table = ET.SubElement(styles, f"{{{D}}}style", {"id": "00000000-0000-4000-8000-000000000070", "name": "Table", "kind": "table"})
+        ET.SubElement(table, f"{{{D}}}format", {"background": "#eeeeee", "border-width-mm": "0.2"})
+        cell = ET.SubElement(styles, f"{{{D}}}style", {"id": "00000000-0000-4000-8000-000000000071", "name": "Cell", "kind": "cell"})
+        ET.SubElement(cell, f"{{{D}}}format", {"font-size-pt": "10", "alignment": "center", "padding-mm": "1"})
+        self.assertNotIn("DOC-STYLE-008", self.codes(root))
+
     def test_unsupported_style_format_property_has_stable_diagnostic(self):
         root = document('<doc:paragraph>body</doc:paragraph>')
         styles = ET.SubElement(root, f"{{{D}}}styles")

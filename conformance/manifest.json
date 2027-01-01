@@ -40,6 +40,34 @@
       ]
     },
     {
+      "path": "document/invalid-character-style-property.fdocument",
+      "expected": "invalid",
+      "rules": [
+        "DOC-STYLE-008"
+      ]
+    },
+    {
+      "path": "document/invalid-legacy-assets-prefix.fdocument",
+      "expected": "invalid",
+      "rules": [
+        "DOC-ASSET-001"
+      ]
+    },
+    {
+      "path": "document/invalid-list-continuation-definition.fdocument",
+      "expected": "invalid",
+      "rules": [
+        "DOC-NUM-008"
+      ]
+    },
+    {
+      "path": "document/invalid-list-depth.fdocument",
+      "expected": "invalid",
+      "rules": [
+        "DOC-NUM-009"
+      ]
+    },
+    {
       "path": "document/invalid-no-sections.fdocument",
       "expected": "invalid",
       "rules": [
@@ -69,13 +97,6 @@
       ]
     },
     {
-      "path": "document/invalid-legacy-assets-prefix.fdocument",
-      "expected": "invalid",
-      "rules": [
-        "DOC-ASSET-001"
-      ]
-    },
-    {
       "path": "document/valid-advanced.fdocument",
       "expected": "valid",
       "rules": [
@@ -90,6 +111,11 @@
       "rules": [
         "DOC-SEC-001"
       ]
+    },
+    {
+      "path": "document/valid-nested-list.fdocument",
+      "expected": "valid",
+      "rules": []
     },
     {
       "path": "preservation/unknown-content-roundtrip.xml",

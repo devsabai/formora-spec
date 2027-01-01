@@ -5153,7 +5153,7 @@
       "id": "REQ-DOC-010",
       "source": "extensions/document/1.0.0/specification.md",
       "line": 111,
-      "statement": "A List requires definition-ref and contains one or more List Items. List Items contain one or more supported nested blocks and may contain nested Lists. Nested List/Quote/Cell content excludes page-break, section-break, table-of-contents, index, and bibliography. Optional List attributes are id, style-ref, start-at, restart, and continue-from. continue-from MUST target an earlier List instance with an id; it is mutually exclusive with restart=true and start-at. start-at is used only when beginning or restarting a sequence. A List copy is a new instance and MUST NOT inherit the source instance id.",
+      "statement": "A List requires definition-ref and contains one or more List Items. List Items contain one or more supported nested blocks and may contain nested Lists. Nested List/Quote/Cell content excludes page-break, section-break, table-of-contents, index, and bibliography. Optional List attributes are id, style-ref, start-at, restart, and continue-from. A List's numbering level is its structural depth: one plus the number of ancestor List elements, regardless of intervening List Item, Quote, Table, Cell, or other permitted nested blocks. The selected level MUST exist in the referenced numbering definition. Each List instance is an independent numbering sequence; adjacency, shared definition, or matching style MUST NOT imply continuation. Its first ordinal is the List start-at when supplied, otherwise the selected numbering level's start-at (default 1). Each direct List Item advances that List's ordinal by one; nested List Items advance only their own List sequence. restart=true explicitly declares a new sequence and is equivalent to beginning from the selected level's start-at unless List start-at supplies another value. continue-from MUST target an earlier List instance with an id, using the same numbering definition and structural depth; its first ordinal is one greater than the target List's final ordinal. continue-from is mutually exclusive with restart=true and start-at. A List copy is a new instance and MUST NOT inherit the source instance id.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
         {
@@ -5196,7 +5196,7 @@
       "id": "REQ-DOC-011",
       "source": "extensions/document/1.0.0/specification.md",
       "line": 115,
-      "statement": "Styles are stored inside the Document. A custom style has required UUID id, name, kind (paragraph, character, table, cell), one format child, and optional based-on. Paragraph, Heading, List, TOC, and Index use paragraph styles; inline formatting wrappers, hyperlinks, references, cross-references, and index-entry use character styles; Table uses table styles; Cell uses cell styles. Image and Text Box do not use style-ref. Style names are unique within a kind. based-on resolves to exactly one custom style or one built-in style and inheritance MUST be acyclic.",
+      "statement": "Styles are stored inside the Document. A custom style has required UUID id, name, kind (paragraph, character, table, cell), one format child, and optional based-on. Paragraph, Heading, List, TOC, and Index use paragraph styles; inline formatting wrappers, hyperlinks, references, cross-references, and index-entry use character styles; Table uses table styles; Cell uses cell styles. Image and Text Box do not use style-ref. Style names are unique within a kind. based-on resolves to exactly one custom style or one built-in style of the same kind and inheritance MUST be acyclic. Built-in styles are paragraph styles only.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
         {
@@ -5304,7 +5304,7 @@
       "id": "REQ-DOC-013",
       "source": "extensions/document/1.0.0/specification.md",
       "line": 119,
-      "statement": "A format element contains only explicitly overridden properties. Supported properties are font-family, font-fallback, font-size-pt, font-weight (normal, bold, or 100–900), font-style (normal or italic), color, highlight-color, underline (none, single, double, dotted), alignment, line-height, letter-spacing-pt, word-spacing-pt, spacing-before-mm, spacing-after-mm, indent-first-line-mm, indent-left-mm, indent-right-mm, keep-with-next, keep-lines-together, background, border-color, border-width-mm, border-style, and padding-mm. Character-only, paragraph-only, table-only, and cell-only property applicability is defined by style kind; a validator MUST reject properties outside the style kind's allowed set.",
+      "statement": "A format element contains only explicitly overridden properties. The complete property-kind matrix is:",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
       "reviewedDispositions": [
@@ -5323,7 +5323,7 @@
     {
       "id": "REQ-DOC-014",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 125,
+      "line": 135,
       "statement": "A Table contains optional caption, optional table-properties, optional columns, and one or more rows. A table MUST contain at least one body row. Rows have required kind header, body, or footer; header rows precede body rows and footer rows follow all other rows. Only header rows may set repeat-on-pages=true. Row attributes include height-mm, allow-split, and repeat-on-pages.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -5356,7 +5356,7 @@
     {
       "id": "REQ-DOC-015",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 131,
+      "line": 141,
       "statement": "The table grid is evaluated top-to-bottom. Each cell occupies a rectangle of row-span by column-span beginning at the first unoccupied column in its row. Cell rectangles MUST NOT overlap, MUST remain within the table row/column bounds, and MUST NOT leave unoccupied holes in the rectangular grid. A row-span MUST NOT cross from header to body or body to footer. When columns are omitted, the grid width is the maximum occupied column count and every row MUST fill that grid through cells or active row spans. Nested Tables are permitted inside Cells.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5376,7 +5376,7 @@
     {
       "id": "REQ-DOC-016",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 135,
+      "line": 145,
       "statement": "An Image references an external binary asset; image bytes MUST NOT be embedded, Base64-encoded, or otherwise stored as binary payload in Document XML. Asset paths are relative to the Project Folder and MUST begin with images/, resolving beneath the Project Folder's top-level images/ directory. This directory is shared by all Documents and Spreadsheets in the Project; the same image file MAY be referenced by multiple content files. Absolute paths, URI schemes, backslashes, traversal segments, and paths resolving outside the Project Folder's images/ directory are prohibited. The referenced file is stored separately from XML, and the XML asset attribute contains only its Project-relative path (for example, images/architecture-diagram.png). Moving or copying the complete Project Folder preserves these references. Supported formats are PNG, JPEG, GIF, WebP, and SVG. SVG is untrusted data and MUST be sanitized or rendered in a non-executable mode; scripts, external entities, external resources, and event handlers MUST NOT execute or be fetched. A missing referenced file is an asset-resolution/runtime diagnostic and MUST NOT cause the Image element or its reference to be silently removed.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5396,7 +5396,7 @@
     {
       "id": "REQ-DOC-017",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 139,
+      "line": 149,
       "statement": "If an asset is missing, the Image element remains in the source and a diagnostic is reported; the element MUST NOT be silently deleted. Renderer geometry and crop rendering algorithms are implementation-defined, but the authored values remain canonical.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5416,7 +5416,7 @@
     {
       "id": "REQ-DOC-018",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 145,
+      "line": 155,
       "statement": "Attributes include id, style-ref, anchor (inline, paragraph, page), wrap, width-mm, height-mm, min-width-mm, max-width-mm, min-height-mm, max-height-mm, auto-fit, overflow (visible, clip, shrink), x-mm, y-mm, and z-index. Minimum dimensions MUST NOT exceed corresponding maximum dimensions. Positioned geometry is measured in millimeters. Collision resolution, text overflow and auto-fit algorithms are implementation-defined; the source attributes are not.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5436,7 +5436,7 @@
     {
       "id": "REQ-DOC-019",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 151,
+      "line": 161,
       "statement": "A page-setup contains zero or one of each: page-size, margins, column-layout, page-color, page-border, page-numbering. It MUST override at least one property. All lengths and positions use millimeters. Font sizes use points. Colors use #RRGGBB or #RRGGBBAA sRGB notation.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5456,7 +5456,7 @@
     {
       "id": "REQ-DOC-020",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 157,
+      "line": 167,
       "statement": "Landscape swaps width and height. If dimensions accompany a standard preset, they MUST equal the preset dimensions after orientation. Custom dimensions MUST be positive.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5476,7 +5476,7 @@
     {
       "id": "REQ-DOC-021",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 159,
+      "line": 169,
       "statement": "margins may override top-mm, right-mm, bottom-mm, left-mm, and gutter-mm independently. Values are nonnegative; effective content width and height MUST remain positive. column-layout has count 1–12 and spacing-mm. page-color is a color value. page-border has color, width-mm, style, and padding-mm. page-numbering has mode continue or restart, start-at, format decimal/lower-roman/upper-roman/lower-alpha/upper-alpha, visible, prefix, and suffix. restart requires start-at; continue forbids start-at.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5496,7 +5496,7 @@
     {
       "id": "REQ-DOC-022",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 161,
+      "line": 171,
       "statement": "A Section may contain page-rules. Each page-rule has selector first, odd, even, or boundary and one page-setup child. first/odd/even refer to page position within that Section. boundary requires boundary-ref to an identified page-break in the same Section and applies to the page following that break. Other selectors MUST NOT have boundary-ref. A selector may appear at most once; boundary targets MUST be unique. Matching precedence is boundary, then first, then odd/even. Page rules override the Section setup property-by-property.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5516,7 +5516,7 @@
     {
       "id": "REQ-DOC-023",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 167,
+      "line": 177,
       "statement": "Headers and Footers are separate from Body but reuse supported block and inline content. Each optional headers/footers container contains zero to four variants: default, first-page, odd-page, even-page. A variant MUST occur at most once per Section.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5536,7 +5536,7 @@
     {
       "id": "REQ-DOC-024",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 169,
+      "line": 179,
       "statement": "A header/footer has required variant and optional link-to-previous (default false). When link-to-previous=true, it MUST contain no local content, the Section MUST NOT be the first Section, and the immediately preceding Section MUST have the same variant in the corresponding header/footer container. When false or omitted, the region uses its own content; it does not implicitly inherit.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5556,7 +5556,7 @@
     {
       "id": "REQ-DOC-025",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 175,
+      "line": 185,
       "statement": "Footnotes are stored in a Section-level footnotes container after body. Each footnote has required UUID id and one or more supported non-Text-Box blocks; nested Text Boxes, page/section breaks, and generated TOC/index/bibliography blocks are prohibited. footnote-ref is an inline marker and MUST target a footnote in the same Section. Footnote content MUST NOT contain another footnote reference. Footnote numbering and placement are generated by layout; Endnotes are excluded from 1.0.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [
@@ -5588,7 +5588,7 @@
     {
       "id": "REQ-DOC-026",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 179,
+      "line": 189,
       "statement": "bibliography is a generated block with required style and optional title. It MUST NOT serialize generated bibliography entries as authoritative source content. Its entries are regenerated from citation-sources and in-text citations.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5608,7 +5608,7 @@
     {
       "id": "REQ-DOC-027",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 181,
+      "line": 191,
       "statement": "table-of-contents is a generated block with optional title, min-level (default 1), max-level (default 6), show-page-numbers (default true), hyperlinks (default true), and style-ref. It is generated from eligible headings. index is a generated block with optional title, locale, and style-ref; it is generated from explicit index-entry markers. Generated TOC, index, bibliography, and page numbers are derived output and MUST be refreshed from canonical source rather than treated as fixed authored page data.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5628,7 +5628,7 @@
     {
       "id": "REQ-DOC-028",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 189,
+      "line": 199,
       "statement": "The namespace URI of each extension child MUST be declared in core:extensions. Extension content MUST remain at its original extension point and preserve namespace URI, element/attribute names and values, significant text, child order, comments, processing instructions, and CDATA character content. Prefixes and insignificant whitespace may change only when semantics are unchanged. If a reader/writer cannot guarantee semantic preservation, it MUST refuse a potentially lossy save. Unknown content is never permission to discard data.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5648,7 +5648,7 @@
     {
       "id": "REQ-DOC-029",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 191,
+      "line": 201,
       "statement": "Foreign attributes from declared extensions may appear on Document elements. An implementation MUST preserve them even when it does not interpret them.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5668,7 +5668,7 @@
     {
       "id": "REQ-DOC-030",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 197,
+      "line": 207,
       "statement": "Stable Document diagnostics are registered in the public Error Code Registry. A validation report identifies the stable code, severity, message, and affected element/location. A missing asset or broken reference is retained in source and reported. Validation MUST NOT fetch external hyperlinks or assets.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5688,7 +5688,7 @@
     {
       "id": "REQ-DOC-031",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 201,
+      "line": 211,
       "statement": "Document versioning is independent of Core and Spreadsheet. A reader MUST verify the root core-version-range and the Document format-version before editing. A newer unsupported major, invalid version, or unsatisfied Core range prevents editing. A compatible older Document may be saved without changing format-version or introducing unsupported constructs.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -5708,7 +5708,7 @@
     {
       "id": "REQ-DOC-033",
       "source": "extensions/document/1.0.0/specification.md",
-      "line": 203,
+      "line": 213,
       "statement": "A conforming Formora Document file MUST use the `.fdocument` extension. Files with the former `.fdoc` extension are unsupported and MUST NOT be opened, imported, converted, renamed, or migrated as Formora Documents. No backward-compatibility path is defined.",
       "candidateDiagnosticLinks": [],
       "reviewedMappings": [],
@@ -7622,7 +7622,7 @@
     {
       "source": "extensions/document/1.0.0/specification.md",
       "requirementIdCount": 32,
-      "normativeKeywordOccurrences": 56
+      "normativeKeywordOccurrences": 62
     },
     {
       "source": "extensions/spreadsheet/1.0.0/specification.md",

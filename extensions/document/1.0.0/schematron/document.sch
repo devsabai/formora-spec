@@ -84,6 +84,9 @@
       <sch:assert id="DOC-NUM-003" test="not(@level = preceding-sibling::doc:level/@level)">Numbering levels MUST be unique within a definition.</sch:assert>
       <sch:assert id="DOC-NUM-004" test="number(@level) = count(preceding-sibling::doc:level) + 1">Numbering levels MUST be contiguous and start at level 1.</sch:assert>
     </sch:rule>
+    <sch:rule context="doc:style/doc:format | doc:paragraph/doc:format | doc:heading/doc:format | doc:cell/doc:format">
+      <sch:assert id="DOC-STYLE-008" test="not((parent::doc:style[@kind='character'] and (@alignment or @line-height or @spacing-before-mm or @spacing-after-mm or @indent-first-line-mm or @indent-left-mm or @indent-right-mm or @keep-with-next or @keep-lines-together or @background or @border-color or @border-width-mm or @border-style or @padding-mm)) or (parent::doc:style[@kind='paragraph'] and (@background or @border-color or @border-width-mm or @border-style or @padding-mm)) or (parent::doc:style[@kind='table'] and (@font-family or @font-fallback or @font-size-pt or @font-weight or @font-style or @color or @highlight-color or @underline or @letter-spacing-pt or @word-spacing-pt or @alignment or @line-height or @spacing-before-mm or @spacing-after-mm or @indent-first-line-mm or @indent-left-mm or @indent-right-mm or @keep-with-next or @keep-lines-together)) or (parent::doc:style[@kind='cell'] and (@line-height or @spacing-before-mm or @spacing-after-mm or @indent-first-line-mm or @indent-left-mm or @indent-right-mm or @keep-with-next or @keep-lines-together)) or ((parent::doc:paragraph or parent::doc:heading) and (@background or @border-color or @border-width-mm or @border-style or @padding-mm)) or (parent::doc:cell and (@line-height or @spacing-before-mm or @spacing-after-mm or @indent-first-line-mm or @indent-left-mm or @indent-right-mm or @keep-with-next or @keep-lines-together)))">Format properties MUST be permitted by the owning Style or content kind.</sch:assert>
+    </sch:rule>
   </sch:pattern>
 
   <sch:pattern id="references-and-citations">
@@ -176,6 +179,9 @@
     <sch:rule context="doc:list">
       <sch:assert id="DOC-NUM-001" test="count(//doc:numbering/doc:definition[@id = current()/@definition-ref]) = 1">list definition-ref MUST resolve to exactly one numbering definition.</sch:assert>
       <sch:assert id="DOC-NUM-002" test="not(@continue-from) or count(preceding::doc:list[@id = current()/@continue-from]) = 1">continue-from MUST reference an earlier list instance.</sch:assert>
+      <sch:assert id="DOC-NUM-007" test="not(@continue-from) or (not(@start-at) and not(@restart='true'))">continue-from is mutually exclusive with restart=true and start-at.</sch:assert>
+      <sch:assert id="DOC-NUM-008" test="not(@continue-from) or count(preceding::doc:list[@id = current()/@continue-from and @definition-ref = current()/@definition-ref and count(ancestor::doc:list) = count(current()/ancestor::doc:list)]) = 1">continue-from MUST target an earlier List with the same numbering definition and structural depth.</sch:assert>
+      <sch:assert id="DOC-NUM-009" test="count(//doc:numbering/doc:definition[@id = current()/@definition-ref]/doc:level) &gt;= count(ancestor::doc:list) + 1">The numbering definition MUST declare a level for the List's structural depth.</sch:assert>
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="custom-numbering-marker">

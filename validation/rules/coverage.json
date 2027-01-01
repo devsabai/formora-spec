@@ -1467,6 +1467,7 @@
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
       "testPaths": [
@@ -1478,6 +1479,62 @@
       "positivePaths": [],
       "negativePaths": [],
       "vectorPaths": []
+    },
+    {
+      "code": "DOC-NUM-008",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/invalid-list-continuation-definition.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/document/invalid-list-continuation-definition.fdocument"
+      ],
+      "vectorPaths": [
+        "conformance/document/semantic-vectors.json"
+      ]
+    },
+    {
+      "code": "DOC-NUM-009",
+      "owner": "document",
+      "severity": "error",
+      "registryStatus": "active",
+      "coverageStatus": "covered",
+      "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
+        "tools/document_semantics.py"
+      ],
+      "testPaths": [
+        "conformance/document/invalid-list-depth.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "directTestPaths": [
+        "tools/test_document_schematron.py",
+        "tools/test_document_semantics.py"
+      ],
+      "positivePaths": [],
+      "negativePaths": [
+        "conformance/document/invalid-list-depth.fdocument"
+      ],
+      "vectorPaths": [
+        "conformance/document/semantic-vectors.json"
+      ]
     },
     {
       "code": "DOC-ORDER-001",
@@ -2283,17 +2340,26 @@
       "registryStatus": "active",
       "coverageStatus": "covered",
       "sourcePaths": [
+        "extensions/document/1.0.0/schematron/document.sch",
         "tools/document_semantics.py"
       ],
       "testPaths": [
+        "conformance/document/invalid-character-style-property.fdocument",
+        "conformance/document/semantic-vectors.json",
+        "tools/test_document_schematron.py",
         "tools/test_document_semantics.py"
       ],
       "directTestPaths": [
+        "tools/test_document_schematron.py",
         "tools/test_document_semantics.py"
       ],
       "positivePaths": [],
-      "negativePaths": [],
-      "vectorPaths": []
+      "negativePaths": [
+        "conformance/document/invalid-character-style-property.fdocument"
+      ],
+      "vectorPaths": [
+        "conformance/document/semantic-vectors.json"
+      ]
     },
     {
       "code": "DOC-TABLE-001",

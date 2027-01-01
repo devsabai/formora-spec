@@ -132,6 +132,9 @@ def mutate(code: str):
         styles.find("doc:style", NS).set("based-on", "00000000-0000-4000-8000-000000000021")
     elif code == "DOC-STYLE-006":
         body.find("doc:paragraph", NS).set("style-ref", "00000000-0000-4000-8000-000000000021")
+    elif code == "DOC-STYLE-008":
+        character = styles.find("doc:style[@kind='character']/doc:format", NS)
+        character.set("alignment", "center")
     elif code == "DOC-NUM-001":
         body.find("doc:list", NS).set("definition-ref", "missing-definition")
     elif code == "DOC-NUM-002":
@@ -149,6 +152,18 @@ def mutate(code: str):
     elif code == "DOC-NUM-006":
         level = definition.find("doc:level", NS)
         level.set("marker-text", "custom")
+    elif code == "DOC-NUM-008":
+        current = body.find("doc:list", NS)
+        prior = etree.Element(f"{{{D}}}list", id="00000000-0000-4000-8000-000000000090", **{"definition-ref": "00000000-0000-4000-8000-000000000031"})
+        etree.SubElement(etree.SubElement(prior, f"{{{D}}}list-item"), f"{{{D}}}paragraph").text = "prior"
+        body.insert(body.index(current), prior)
+        current.set("continue-from", prior.get("id"))
+    elif code == "DOC-NUM-009":
+        current = body.find("doc:list", NS)
+        outer = etree.Element(f"{{{D}}}list", id="00000000-0000-4000-8000-000000000091", **{"definition-ref": current.get("definition-ref")})
+        item = etree.SubElement(outer, f"{{{D}}}list-item")
+        body.replace(current, outer)
+        item.append(current)
     elif code == "DOC-REF-002":
         body.find(".//doc:cross-reference", NS).set("target-ref", "00000000-0000-4000-8000-000000000011")
     elif code == "DOC-REF-003":
@@ -226,8 +241,8 @@ class DocumentSchematronDiagnosticTests(unittest.TestCase):
             "DOC-SEC-001", "DOC-SEC-002", "DOC-SEC-003", "DOC-SEC-004", "DOC-SEC-005", "DOC-SEC-006",
             "DOC-HEADER-001", "DOC-HEADER-002", "DOC-HEADER-003", "DOC-HEADER-004", "DOC-HEADER-005", "DOC-HEADER-006",
             "DOC-PAGE-002", "DOC-PAGE-003", "DOC-PAGE-004", "DOC-PAGE-005", "DOC-PAGE-006", "DOC-PAGE-007", "DOC-PAGE-008", "DOC-PAGE-009", "DOC-PAGE-010",
-            "DOC-STYLE-001", "DOC-STYLE-002", "DOC-STYLE-003", "DOC-STYLE-004", "DOC-STYLE-005", "DOC-STYLE-006",
-            "DOC-NUM-001", "DOC-NUM-002", "DOC-NUM-003", "DOC-NUM-004", "DOC-NUM-005", "DOC-NUM-006",
+            "DOC-STYLE-001", "DOC-STYLE-002", "DOC-STYLE-003", "DOC-STYLE-004", "DOC-STYLE-005", "DOC-STYLE-006", "DOC-STYLE-008",
+            "DOC-NUM-001", "DOC-NUM-002", "DOC-NUM-003", "DOC-NUM-004", "DOC-NUM-005", "DOC-NUM-006", "DOC-NUM-008", "DOC-NUM-009",
             "DOC-REF-002", "DOC-REF-003", "DOC-REF-004", "DOC-REF-005",
             "DOC-FOOTNOTE-001", "DOC-CITATION-001",
             "DOC-IMAGE-001", "DOC-IMAGE-002",

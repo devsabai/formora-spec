@@ -3,10 +3,57 @@
   "status": "draft",
   "description": "Document Extension semantic conformance fixtures. Structural validity is checked separately by XSD.",
   "cases": [
-    {"id": "document-advanced-valid", "fixture": "document/valid-advanced.fdocument", "expected": "valid"},
-    {"id": "document-broken-reference", "fixture": "document/invalid-broken-reference.fdocument", "expected": "invalid", "diagnostic": "DOC-REF-001"},
-    {"id": "document-unsafe-asset", "fixture": "document/invalid-unsafe-asset.fdocument", "expected": "invalid", "diagnostic": "DOC-ASSET-001"},
-    {"id": "document-style-inheritance-cycle", "fixture": "document/invalid-style-cycle.fdocument", "expected": "invalid", "diagnostic": "DOC-STYLE-007"},
-    {"id": "document-table-grid-span", "fixture": "document/invalid-table-grid.fdocument", "expected": "invalid", "diagnostic": "DOC-TABLE-011"}
+    {
+      "id": "document-advanced-valid",
+      "fixture": "document/valid-advanced.fdocument",
+      "expected": "valid"
+    },
+    {
+      "id": "document-broken-reference",
+      "fixture": "document/invalid-broken-reference.fdocument",
+      "expected": "invalid",
+      "diagnostic": "DOC-REF-001"
+    },
+    {
+      "id": "document-unsafe-asset",
+      "fixture": "document/invalid-unsafe-asset.fdocument",
+      "expected": "invalid",
+      "diagnostic": "DOC-ASSET-001"
+    },
+    {
+      "id": "document-style-inheritance-cycle",
+      "fixture": "document/invalid-style-cycle.fdocument",
+      "expected": "invalid",
+      "diagnostic": "DOC-STYLE-007"
+    },
+    {
+      "id": "document-table-grid-span",
+      "fixture": "document/invalid-table-grid.fdocument",
+      "expected": "invalid",
+      "diagnostic": "DOC-TABLE-011"
+    },
+    {
+      "id": "document-nested-list-valid",
+      "fixture": "document/valid-nested-list.fdocument",
+      "expected": "valid"
+    },
+    {
+      "id": "document-list-depth-exceeds-definition",
+      "fixture": "document/invalid-list-depth.fdocument",
+      "expected": "invalid",
+      "diagnostic": "DOC-NUM-009"
+    },
+    {
+      "id": "document-list-continuation-definition-mismatch",
+      "fixture": "document/invalid-list-continuation-definition.fdocument",
+      "expected": "invalid",
+      "diagnostic": "DOC-NUM-008"
+    },
+    {
+      "id": "document-character-style-property-kind",
+      "fixture": "document/invalid-character-style-property.fdocument",
+      "expected": "invalid",
+      "diagnostic": "DOC-STYLE-008"
+    }
   ]
 }

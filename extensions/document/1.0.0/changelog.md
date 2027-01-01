@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Specify the complete style-kind property matrix and deterministic style inheritance/direct-formatting precedence and reset semantics.
+- Define structural nested-list level selection, per-List numbering sequences, and same-definition/same-depth continue-from behavior; add semantic diagnostics and conformance fixtures.
 - Standardize external image assets in the shared Project-level images/ directory and Project-relative images/... references.
 - Prohibit embedded/Base64 image payloads in Document XML and preserve references when an asset is missing.
 

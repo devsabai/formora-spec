@@ -490,6 +490,20 @@
       "meaning": "A List uses continue-from together with restart or start-at."
     },
     {
+      "code": "DOC-NUM-008",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "continue-from MUST target an earlier List with the same numbering definition and structural depth."
+    },
+    {
+      "code": "DOC-NUM-009",
+      "severity": "error",
+      "status": "active",
+      "owner": "document",
+      "meaning": "List structural depth exceeds the number of levels in its numbering definition."
+    },
+    {
       "code": "DOC-ORDER-001",
       "severity": "error",
       "status": "active",
