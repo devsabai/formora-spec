@@ -5,7 +5,8 @@
 
 - Defined precision-preserving display formats for APA 7 webpage dates, MLA 8 bibliography dates, and Chicago 17 Author-Date webpage/access dates.
 - Clarified that APA 7 reference entries omit a terminal period after a DOI/URL.
-- Standardized the optional `thesis-type` field for APA, MLA and Chicago thesis references; the generic `edition` field is not a thesis designation.
+- Standardized citation field keys for thesis type, repository, version, and other contributors. The generic `edition` field is not a thesis designation.
+- Clarified that same-author/year disambiguation suffixes attach to the year component before date components.
 
 ## Unreleased
 

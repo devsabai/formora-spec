@@ -34,9 +34,20 @@ Bibliography date display is normative:
 - **MLA 8:** a full date renders `D Month YYYY`; year-month renders `Month YYYY`; year-only renders `YYYY`.
 - **Chicago 17 Author-Date webpage:** a full date renders `Month D, YYYY`; year-month renders `Month YYYY`; year-only renders `YYYY`. A supplied accessed date uses the same precision-preserving `Month D, YYYY` / `Month YYYY` / `YYYY` display after the label `Accessed`. Other Chicago 17 Author-Date source types render the year component only.
 
-Month names are English full month names. Day numbers are unpadded. These display rules do not change the canonical XML date value.
+Month names are English full month names. Day numbers are unpadded. Any same-author/year disambiguation suffix is attached directly to the year component before the month/day. These display rules do not change the canonical XML date value.
 
-### 1.3 Source type matrix
+### 1.3 Citation field keys
+
+The canonical `fields` map uses these keys when the corresponding value is available:
+- `thesis-type`: thesis designation such as `Doctoral dissertation` or `Master's thesis`; do not substitute `edition`.
+- `repository`: repository or data repository name.
+- `version`: dataset or source version label.
+- `other-contributors`: other contributors in the citation's display order, as a single preserved string.
+- `number`: a source/container number when the selected style requires one.
+
+These keys supplement source-specific keys such as `publisher`, `institution`, `report-number`, `container-title`, `volume`, `issue`, `pages`, `edition`, `doi`, `url`, `issued`, and `accessed`. Consumers MUST preserve unknown field keys for lossless round-trip.
+
+### 1.4 Source type matrix
 
 The following table is normative. “Supported” means the renderer has a defined entry template and in-text behavior. “Diagnostic only” means the source remains valid canonical data but MUST NOT produce a fabricated formatted entry.
 
