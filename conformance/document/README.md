@@ -15,3 +15,15 @@
 | invalid-table-grid.fdocument | invalid | Row-span crossing row groups and grid occupancy |
 
 semantic-vectors.json publishes expected semantic outcomes. XSD validates structural content; Schematron and tools/document_semantics.py enforce style-kind property applicability, nested-list level availability, continuation target compatibility, references, graph rules and table-grid occupancy. Numbering sequence values are derived from the explicit List sequence rules in REQ-DOC-010.
+
+
+## Session 11 — structured citation metadata
+
+The Document 1.0 draft now accepts both legacy literal author/editor values and structured personal/corporate names. Citation date precision is preserved as year, year-month, or full date. The normative source-type/style matrix and output rules are in ../../extensions/document/1.0.0/citation-style-rules.md.
+
+The reference semantic validator tests:
+- structured personal and corporate names;
+- rejection of empty or mixed structured/literal author records;
+- partial date precision and invalid calendar dates.
+
+The style companion explicitly identifies diagnostic-only source/style combinations. A diagnostic-only source remains valid canonical metadata but MUST NOT be emitted using a guessed generic formatter.

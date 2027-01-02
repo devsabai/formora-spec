@@ -248,5 +248,49 @@ class DocumentSemanticTests(unittest.TestCase):
         self.assertIn("DOC-STYLE-008", self.codes(root))
 
 
+    def test_structured_personal_and_corporate_citation_names_are_valid(self):
+        root = document("<doc:p>Text</doc:p>")
+        sources = ET.Element(f"{{{D}}}citation-sources")
+        source = ET.SubElement(sources, f"{{{D}}}source", {
+            "id": "00000000-0000-4000-8000-000000000002", "type": "book"
+        })
+        author = ET.SubElement(source, f"{{{D}}}author")
+        person = ET.SubElement(author, f"{{{D}}}person-name")
+        ET.SubElement(person, f"{{{D}}}given").text = "Ada"
+        ET.SubElement(person, f"{{{D}}}family").text = "Lovelace"
+        editor = ET.SubElement(source, f"{{{D}}}editor")
+        ET.SubElement(editor, f"{{{D}}}corporate-name").text = "Analytical Society"
+        ET.SubElement(source, f"{{{D}}}title").text = "Notes"
+        ET.SubElement(source, f"{{{D}}}issued").text = "1843"
+        root.insert(0, sources)
+        self.assertNotIn("DOC-CITATION-002", self.codes(root))
+        self.assertNotIn("DOC-CITATION-003", self.codes(root))
+
+    def test_empty_and_mixed_structured_citation_names_are_rejected(self):
+        root = document("<doc:p>Text</doc:p>")
+        sources = ET.Element(f"{{{D}}}citation-sources")
+        source = ET.SubElement(sources, f"{{{D}}}source", {
+            "id": "00000000-0000-4000-8000-000000000002", "type": "book"
+        })
+        ET.SubElement(source, f"{{{D}}}author")
+        author = ET.SubElement(source, f"{{{D}}}author")
+        author.text = "ambiguous literal"
+        ET.SubElement(author, f"{{{D}}}corporate-name").text = "Acme"
+        ET.SubElement(source, f"{{{D}}}title").text = "Notes"
+        root.insert(0, sources)
+        self.assertIn("DOC-CITATION-002", self.codes(root))
+
+    def test_partial_citation_dates_are_validated_without_inventing_precision(self):
+        root = document("<doc:p>Text</doc:p>")
+        sources = ET.Element(f"{{{D}}}citation-sources")
+        source = ET.SubElement(sources, f"{{{D}}}source", {
+            "id": "00000000-0000-4000-8000-000000000002", "type": "book"
+        })
+        ET.SubElement(source, f"{{{D}}}title").text = "Notes"
+        ET.SubElement(source, f"{{{D}}}issued").text = "1843-02"
+        ET.SubElement(source, f"{{{D}}}accessed").text = "1843-02-29"
+        root.insert(0, sources)
+        self.assertIn("DOC-CITATION-003", self.codes(root))
+
 if __name__ == "__main__":
     unittest.main()

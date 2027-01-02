@@ -104,6 +104,9 @@
     <sch:rule context="doc:footnote-ref">
       <sch:assert id="DOC-FOOTNOTE-001" test="count(ancestor::doc:section[1]/doc:footnotes/doc:footnote[@id = current()/@target-ref]) = 1">footnote-ref MUST target a footnote in the same Section.</sch:assert>
     </sch:rule>
+    <sch:rule context="doc:source/doc:author | doc:source/doc:editor">
+      <sch:assert id="DOC-CITATION-002" test="(not(*) and string-length(normalize-space(.)) &gt; 0) or (count(*)=1 and not(normalize-space(text())) and ((doc:person-name and not(doc:corporate-name) and string-length(normalize-space(doc:person-name/doc:family)) &gt; 0) or (doc:corporate-name and not(doc:person-name) and string-length(normalize-space(doc:corporate-name)) &gt; 0)))">Author/editor MUST be a non-empty legacy literal or exactly one complete structured personal/corporate name.</sch:assert>
+    </sch:rule>
     <sch:rule context="doc:citation">
       <sch:assert id="DOC-CITATION-001" test="count(//doc:citation-sources/doc:source[@id = current()/@source-ref]) = 1">citation source-ref MUST resolve to exactly one citation source.</sch:assert>
     </sch:rule>
@@ -120,6 +123,8 @@
       <sch:assert id="DOC-TEXTBOX-001" test="not(.//doc:text-box)">Nested Text Boxes are not supported in Document 1.0.</sch:assert>
       <sch:assert id="DOC-TEXTBOX-002" test="not(@min-width-mm) or not(@max-width-mm) or number(@min-width-mm) &lt;= number(@max-width-mm)">min-width-mm MUST NOT exceed max-width-mm.</sch:assert>
       <sch:assert id="DOC-TEXTBOX-003" test="not(@min-height-mm) or not(@max-height-mm) or number(@min-height-mm) &lt;= number(@max-height-mm)">min-height-mm MUST NOT exceed max-height-mm.</sch:assert>
+      <sch:assert id="DOC-TEXTBOX-004" test="(@anchor='inline' and (not(@wrap) or @wrap='inline') and not(@x-mm) and not(@y-mm) and not(@z-index)) or ((not(@anchor) or @anchor='paragraph' or @anchor='page') and @wrap!='inline')">Inline Text Boxes MUST use inline wrapping and MUST NOT declare positioned offsets or stacking; positioned Text Boxes MUST use a non-inline wrap mode.</sch:assert>
+      <sch:assert id="DOC-TEXTBOX-005" test="not(@wrap) or @wrap='inline' or @wrap='square' or @wrap='tight' or @wrap='top-bottom' or @wrap='behind-text' or @wrap='in-front-of-text'">Text Box wrap MUST use a defined Document 1.0 mode.</sch:assert>
     </sch:rule>
   </sch:pattern>
 

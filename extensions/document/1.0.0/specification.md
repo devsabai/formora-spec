@@ -152,7 +152,27 @@ Image attributes include asset (required), alt, decorative, width-mm, height-mm,
 
 A Text Box is a block container, not a scalar string. It contains one or more paragraph, heading, list, quote, image, table, or extension-content blocks. Nested Text Boxes, page-break, section-break, footnote, table-of-contents, index, and bibliography are prohibited inside a Text Box.
 
-**REQ-DOC-018** Attributes include id, style-ref, anchor (inline, paragraph, page), wrap, width-mm, height-mm, min-width-mm, max-width-mm, min-height-mm, max-height-mm, auto-fit, overflow (visible, clip, shrink), x-mm, y-mm, and z-index. Minimum dimensions MUST NOT exceed corresponding maximum dimensions. Positioned geometry is measured in millimeters. Collision resolution, text overflow and auto-fit algorithms are implementation-defined; the source attributes are not.
+**REQ-DOC-018** Attributes include id, style-ref, anchor (inline, paragraph, page), wrap (inline, square, tight, top-bottom, behind-text, in-front-of-text), width-mm, height-mm, min-width-mm, max-width-mm, min-height-mm, max-height-mm, auto-fit, overflow (visible, clip, shrink), x-mm, y-mm, and z-index. Minimum dimensions MUST NOT exceed corresponding maximum dimensions. Positioned geometry is measured in millimeters. The normative positioning, wrapping, overlap, stacking, clipping and print projection algorithms are defined below; implementations MUST NOT substitute platform-dependent collision or auto-fit behavior.
+
+### 10.1 Text Box positioning and flow
+
+A Text Box with anchor=inline participates in normal block flow, MUST use wrap=inline, and MUST NOT use x-mm, y-mm or z-index. A Text Box with anchor=paragraph or anchor=page is positioned. For positioned Text Boxes, omitted x-mm and y-mm are zero; omitted z-index is zero. The resolved width is width-mm when present, otherwise the containing column content width. The resolved height is height-mm when present, otherwise the intrinsic content height measured by the Document layout engine. Minimum and maximum dimensions constrain the resolved dimensions; an impossible constraint produces a diagnostic and MUST NOT silently alter authored attributes.
+
+The page content box is the page rectangle after page margins and gutter have been applied. Its top-left corner is the coordinate origin. Positive x extends right and positive y extends down. For anchor=page, x-mm and y-mm are offsets from the page content box top-left. For anchor=paragraph, the anchor origin is the top-left of the first line box of the anchor paragraph; x-mm and y-mm are offsets from that point. The anchor paragraph remains in normal flow. If a paragraph-anchored Text Box cannot resolve its anchor paragraph or line box, it MUST produce a missing-anchor diagnostic and MUST NOT be placed at an arbitrary location.
+
+### 10.2 Wrapping and text exclusion
+
+wrap=inline is valid only with anchor=inline. Positioned Text Boxes MUST use one of square, tight, top-bottom, behind-text, or in-front-of-text. For 1.0, square and tight both use the rectangular Text Box bounds; tight MUST NOT infer a content contour. top-bottom excludes the full Text Box width from text flow before and after the object. square and tight exclude the rectangle from subsequent text flow on the same page and column. The exclusion boundary is expanded by a fixed 2 mm gap on all sides. The anchor paragraph itself is laid out normally and is not reflowed around its own Text Box. behind-text and in-front-of-text do not exclude text from flow.
+
+The Text Box is not split across columns or pages. It remains associated with the page containing its anchor and is clipped to the page content box. Content outside the clipping rectangle remains in canonical XML and MUST remain editable; clipping is a rendering operation only.
+
+### 10.3 Overlap, stacking and output parity
+
+Text Boxes MAY overlap each other and normal document content. The layout engine MUST NOT move, resize, or reorder an authored Text Box to resolve overlap. It MUST report an overlap diagnostic for intersecting positioned Text Box rectangles on the same page; overlap with normal text is governed by the selected wrap mode and is not itself an error.
+
+Stacking is page-local. Lower z-index values paint first and higher values paint later. For equal z-index, source document order is the tie-breaker and later document order paints later. A positioned Text Box is clipped at the page content box. Its visual stacking order MUST NOT change its canonical reading/accessibility order, which remains source document order.
+
+Editor, Print Preview and PDF MUST consume the same resolved Text Box geometry, clipping rectangle, wrapping exclusion and paint order. A renderer MUST NOT independently recalculate or override these values. Resolved geometry is derived output and MUST NOT be written back to authored x-mm, y-mm or dimension attributes.
 
 ## 11. Page setup and layout inheritance
 
@@ -184,7 +204,7 @@ Header/Footer blocks are paragraph, heading, list, quote, image, text-box, table
 
 **REQ-DOC-025** Footnotes are stored in a Section-level footnotes container after body. Each footnote has required UUID id and one or more supported non-Text-Box blocks; nested Text Boxes, page/section breaks, and generated TOC/index/bibliography blocks are prohibited. footnote-ref is an inline marker and MUST target a footnote in the same Section. Footnote content MUST NOT contain another footnote reference. Footnote numbering and placement are generated by layout; Endnotes are excluded from 1.0.
 
-citation-sources is a Document-level collection. Each source has required UUID id, required type (book, journal-article, webpage, conference-paper, report, thesis, dataset, other), required title, and optional author, editor, container-title, publisher, publisher-place, issued, accessed, volume, issue, pages, edition, doi, url, isbn, issn, institution, report-number, language, note, and short-title. A citation source is canonical data; citation output is derived. In-text citation uses source-ref, optional locator, prefix, suffix, and suppress-author. Initial citation styles are apa-7, mla-8, chicago-17-author-date, and custom.
+citation-sources is a Document-level collection. Each source has required UUID id, required type (book, journal-article, webpage, conference-paper, report, thesis, dataset, other), required title, and optional author, editor, container-title, publisher, publisher-place, issued, accessed, volume, issue, pages, edition, doi, url, isbn, issn, institution, report-number, language, note, and short-title. Author/editor values MAY use legacy literal character data or the structured personal/corporate name model. Issued/accessed dates preserve year, year-month, or full-date precision. A citation source is canonical data; citation output is derived. In-text citation uses source-ref, optional locator, prefix, suffix, and suppress-author. Initial citation styles are apa-7, mla-8, chicago-17-author-date, and custom. The normative data model, source-type support matrix, in-text rules, bibliography templates, sorting and diagnostics are defined in [Citation Model and Style Rules 1.0.0](citation-style-rules.md).
 
 **REQ-DOC-026** bibliography is a generated block with required style and optional title. It MUST NOT serialize generated bibliography entries as authoritative source content. Its entries are regenerated from citation-sources and in-text citations.
 
@@ -218,6 +238,7 @@ The former migration requirement REQ-DOC-032 was withdrawn before any stable rel
 
 - Document XSD: schemas/document.xsd
 - Document Schematron: schematron/document.sch
+- Citation model and style rules: citation-style-rules.md
 - Example: examples/basic.fdocument
 - Conformance fixtures: ../../../conformance/document/README.md
 - Changelog: changelog.md

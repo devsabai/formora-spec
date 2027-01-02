@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from pathlib import PurePosixPath
+from datetime import date
+import re
 from typing import Any
 
 DOC = "{urn:formora:document:1}"
@@ -206,6 +208,43 @@ def validate_document_semantics(root: Any) -> list[tuple[str, str]]:
             footnotes = _children(_children(section, "footnotes")[0], "footnote") if section is not None and _children(section, "footnotes") else []
             if sum(1 for item in footnotes if item.get("id") == target_ref) != 1:
                 add("DOC-FOOTNOTE-001", f"Footnote reference {target_ref!r} does not resolve in its Section.")
+        if tag in ("author", "editor") and ancestor(node, "source") is not None:
+            children = list(node)
+            if not children:
+                if not (node.text or "").strip():
+                    add("DOC-CITATION-002", "Legacy author/editor literal MUST NOT be empty.")
+            elif (len(children) != 1 or _name(children[0]) not in ("person-name", "corporate-name")
+                  or (node.text or "").strip() or any((child.tail or "").strip() for child in children)):
+                add("DOC-CITATION-002", "Author/editor MUST contain one structured name and no mixed literal text.")
+            elif _name(children[0]) == "person-name":
+                person = children[0]
+                family = _children(person, "family")
+                given = _children(person, "given")
+                suffix = _children(person, "suffix")
+                if len(family) != 1 or not (family[0].text or "").strip() or len(given) > 1 or len(suffix) > 1:
+                    add("DOC-CITATION-002", "Structured personal names require one non-empty family name and at most one given name and suffix.")
+                elif any(not (part.text or "").strip() for part in given + suffix):
+                    add("DOC-CITATION-002", "Structured given name and suffix values MUST NOT be empty.")
+            elif not (children[0].text or "").strip() or list(children[0]):
+                add("DOC-CITATION-002", "Structured corporate names MUST contain non-empty text only.")
+        if tag == "source":
+            for field in ("issued", "accessed"):
+                values = _children(node, field)
+                for value_node in values:
+                    raw = (value_node.text or "").strip()
+                    if not re.fullmatch(r"[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?", raw):
+                        add("DOC-CITATION-003", f"{field} MUST use YYYY, YYYY-MM, or YYYY-MM-DD precision.")
+                        continue
+                    try:
+                        parts = [int(part) for part in raw.split("-")]
+                        if parts[0] < 1:
+                            raise ValueError
+                        if len(parts) == 2:
+                            date(parts[0], parts[1], 1)
+                        elif len(parts) == 3:
+                            date(parts[0], parts[1], parts[2])
+                    except ValueError:
+                        add("DOC-CITATION-003", f"{field} contains an invalid calendar date.")
         if tag == "citation" and node.get("source-ref") not in sources:
             add("DOC-CITATION-001", f"Citation source {node.get('source-ref')!r} is not declared.")
 
