@@ -1,5 +1,12 @@
 # Document Extension 1.0.0 Changelog
 
+
+## Citation formatting clarification
+
+- Defined precision-preserving display formats for APA 7 webpage dates, MLA 8 bibliography dates, and Chicago 17 Author-Date webpage/access dates.
+- Clarified that APA 7 reference entries omit a terminal period after a DOI/URL.
+- Standardized the optional `thesis-type` field for APA, MLA and Chicago thesis references; the generic `edition` field is not a thesis designation.
+
 ## Unreleased
 
 - Specify the complete style-kind property matrix and deterministic style inheritance/direct-formatting precedence and reset semantics.

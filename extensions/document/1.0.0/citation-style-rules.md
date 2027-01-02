@@ -29,6 +29,13 @@ The `issued` and `accessed` values use XML Schema `xs:date` lexical form for ful
 
 Date precision is preserved. Style renderers MUST NOT invent missing month/day values. APA 7 and Chicago 17 Author-Date render the year component for in-text citation. MLA 8 does not use publication date as the default in-text key. Bibliography rendering uses only the date components required by the selected source type and style. Missing issued date is represented according to each style's explicit no-date rule; a consumer MUST NOT invent a date.
 
+Bibliography date display is normative:
+- **APA 7 webpage:** full date renders `(YYYY, Month D)`; year-month renders `(YYYY, Month)`; year-only renders `(YYYY)`. Other APA 7 source types render the year component only.
+- **MLA 8:** a full date renders `D Month YYYY`; year-month renders `Month YYYY`; year-only renders `YYYY`.
+- **Chicago 17 Author-Date webpage:** a full date renders `Month D, YYYY`; year-month renders `Month YYYY`; year-only renders `YYYY`. A supplied accessed date uses the same precision-preserving `Month D, YYYY` / `Month YYYY` / `YYYY` display after the label `Accessed`. Other Chicago 17 Author-Date source types render the year component only.
+
+Month names are English full month names. Day numbers are unpadded. These display rules do not change the canonical XML date value.
+
 ### 1.3 Source type matrix
 
 The following table is normative. “Supported” means the renderer has a defined entry template and in-text behavior. “Diagnostic only” means the source remains valid canonical data but MUST NOT produce a fabricated formatted entry.
@@ -83,11 +90,11 @@ APA 7 entries use author, date, title and source in that order. Structured perso
 - **webpage:** Author. (Full date when available; otherwise year or n.d.). Page title. Site name when distinct from author. URL. Access date is omitted unless the content is designed to change over time.
 - **conference-paper:** Author. (Year). Paper title. In *Proceedings title* (pages when present). Publisher/organizer when present. DOI/URL when present.
 - **report:** Author or institution. (Year). *Report title* (report number when present). Publisher only when distinct from author. DOI/URL when present.
-- **thesis:** Author. (Year). *Title* [Doctoral dissertation or Master's thesis, Institution]. Repository when present. URL when present.
+- **thesis:** Author. (Year). *Title* [thesis type, Institution]. Repository when present. URL when present. The optional `thesis-type` field supplies the designation (for example, `Doctoral dissertation` or `Master's thesis`); when absent, use `Thesis`. The `edition` field MUST NOT be used as a thesis designation.
 - **dataset:** Author. (Year). *Dataset title* [Data set]. Repository/publisher. DOI/URL when present.
 - **other:** unsupported; emit a diagnostic and no formatted entry.
 
-Missing elements are omitted. Do not output empty punctuation placeholders. Publisher place is not rendered. DOI is rendered as an https://doi.org/ URL. When both DOI and URL exist, DOI takes precedence.
+Missing elements are omitted. Do not output empty punctuation placeholders. Publisher place is not rendered. DOI is rendered as an https://doi.org/ URL. When both DOI and URL exist, DOI takes precedence. If the final source element is a DOI/URL, APA 7 MUST NOT append a terminal period after that URL.
 
 ## 4. MLA 8
 
@@ -109,7 +116,7 @@ MLA 8 uses core elements in this order when applicable: author, title of source,
 - **webpage:** Author. “Page Title.” *Website*, publisher when distinct, date, URL. Access date only when needed to identify an unstable or undated page.
 - **conference-paper:** Author. “Paper Title.” *Proceedings/Conference Title*, other contributors when supplied, publisher, date, pages, DOI/URL.
 - **report:** Author/institution. *Report Title*. Publisher, report number, date, URL.
-- **thesis:** Author. *Title*. Institution, year. Thesis designation and repository are included as other contributor/container information when supplied.
+- **thesis:** Author. *Title*. Institution, year. The optional `thesis-type` field supplies the designation; when present, it and the repository are included as other contributor/container information. The `edition` field MUST NOT be used as a thesis designation.
 - **dataset:** Author. *Dataset Title*. Repository, version when supplied, date, DOI/URL.
 - **other:** assemble supplied core elements in the defined order; if title is absent (the schema requires it) or no meaningful source/container identity can be formed, emit a diagnostic.
 
@@ -136,7 +143,7 @@ Structured personal names render as Family, Given. Only the first author is inve
 - **webpage:** Author. Year. “Page Title.” *Website*. Month Day, Year when available. URL. If no date is available, use `n.d.` and include accessed date when supplied.
 - **conference-paper:** Author. Year. “Paper Title.” Paper presented at Conference Name, location/date when supplied. Proceedings/publisher and DOI/URL when available.
 - **report:** Institution/author. Year. *Report Title*. Report number. Publisher. URL.
-- **thesis:** Author. Year. “Title.” Thesis type, Institution. Repository/URL when available.
+- **thesis:** Author. Year. “Title.” Thesis type, Institution. Repository/URL when available. The optional `thesis-type` field supplies the designation; when absent, use `Thesis`. The `edition` field MUST NOT be used as a thesis designation.
 - **dataset:** diagnostic only.
 - **other:** diagnostic only.
 
