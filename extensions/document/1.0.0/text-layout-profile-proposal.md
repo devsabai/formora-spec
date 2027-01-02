@@ -1,8 +1,6 @@
 # Document Text Layout Profile — Draft Proposal
 
-<aside>
 **Status: Non-normative design proposal.** The Document Extension 1.0.0 artifacts remain Draft. This proposal is not yet referenced by `spec-index.json` and MUST NOT be treated as an implemented or conformant requirement. It records the Product Owner's selection of a bundled deterministic shaping/layout engine and the normative work needed before release.
-</aside>
 
 ## 1. Product decision and objective
 
@@ -21,9 +19,9 @@ The initial implementation baseline evaluated in the Application proof of concep
 | Line-break opportunities | Unicode 18.0 / UAX #14 | Determine legal line-break boundaries |
 | Complex-script line segmentation | ICU4X 2.4.0, `LineSegmenter.createAuto()` | Dictionary-backed segmentation for Thai, Lao, Khmer and Myanmar, as well as standard Unicode line breaks |
 | OpenType shaping | HarfBuzz 15.0.0 | Resolve glyph substitutions, positioning, advances and offsets for each script/language/direction run |
-| Initial font assets | Noto Sans 2.015 and Noto Sans Thai 2.002 | Versioned font registry candidates; both SIL OFL 1.1 |
+| Initial font assets | Noto Sans 2.015, Noto Sans Thai 2.002, Noto Sans Arabic 2.013 and Noto Sans Hebrew 3.001 | Versioned font registry candidates; all SIL OFL 1.1 |
 
-The Application proof of concept verified English and Thai break opportunities, Latin ligature shaping, mixed Latin/Hebrew/digit bidi levels and non-zero positioned glyph advances. This is feasibility evidence only; it does not establish Document conformance or complete script coverage.
+The Application proof of concept verified English and Thai break opportunities, Latin ligature shaping, Arabic RTL shaping, Hebrew mixed-run bidi order, Devanagari shaping, missing-glyph diagnostics and non-zero positioned glyph advances. This is feasibility evidence only; it does not establish Document conformance or complete script coverage.
 
 ## 3. Proposed normative model
 
