@@ -32,3 +32,4 @@
 - Define deterministic Text Box coordinates, paragraph/page anchor origins, rectangular wrap exclusion with a 2 mm gap, page-local stacking, overlap diagnostics, page clipping, and shared Editor/Print/PDF geometry.
 - Add the Citation Model and Style Rules 1.0.0 companion, including structured personal/corporate names, partial dates, an explicit eight-source-type support matrix, style-specific in-text/bibliography behavior, sorting, disambiguation, and unsupported-combination diagnostics.
 - Extend the Document XSD to accept structured author/editor records while retaining legacy literal values and year/year-month/full-date precision.
+- Clarify that a paragraph-anchored Text Box binds to the nearest preceding Paragraph in its Section Body and that page-anchored objects use the page content origin and width.
