@@ -123,7 +123,7 @@
       <sch:assert id="DOC-TEXTBOX-001" test="not(.//doc:text-box)">Nested Text Boxes are not supported in Document 1.0.</sch:assert>
       <sch:assert id="DOC-TEXTBOX-002" test="not(@min-width-mm) or not(@max-width-mm) or number(@min-width-mm) &lt;= number(@max-width-mm)">min-width-mm MUST NOT exceed max-width-mm.</sch:assert>
       <sch:assert id="DOC-TEXTBOX-003" test="not(@min-height-mm) or not(@max-height-mm) or number(@min-height-mm) &lt;= number(@max-height-mm)">min-height-mm MUST NOT exceed max-height-mm.</sch:assert>
-      <sch:assert id="DOC-TEXTBOX-004" test="(@anchor='inline' and (not(@wrap) or @wrap='inline') and not(@x-mm) and not(@y-mm) and not(@z-index)) or ((not(@anchor) or @anchor='paragraph' or @anchor='page') and @wrap!='inline')">Inline Text Boxes MUST use inline wrapping and MUST NOT declare positioned offsets or stacking; positioned Text Boxes MUST use a non-inline wrap mode.</sch:assert>
+      <sch:assert id="DOC-TEXTBOX-004" test="(@anchor='inline' and (not(@wrap) or @wrap='inline') and not(@x-mm) and not(@y-mm) and not(@z-index)) or ((not(@anchor) or @anchor='paragraph' or @anchor='page') and (not(@wrap) or @wrap!='inline'))">Inline Text Boxes MUST use inline wrapping and MUST NOT declare positioned offsets or stacking; positioned Text Boxes MUST use a non-inline wrap mode.</sch:assert>
       <sch:assert id="DOC-TEXTBOX-005" test="not(@wrap) or @wrap='inline' or @wrap='square' or @wrap='tight' or @wrap='top-bottom' or @wrap='behind-text' or @wrap='in-front-of-text'">Text Box wrap MUST use a defined Document 1.0 mode.</sch:assert>
     </sch:rule>
   </sch:pattern>
